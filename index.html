@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202b26">
+  <title>نظام صيانة سيفا جراند بيتش</title>
+</head>
+<body>
+<div id="siva-maintenance-app" dir="rtl">
+  <style>
+    #siva-maintenance-app {
+      --navy: #202b26;
+      --navy-2: #34443b;
+      --sea: #13865f;
+      --gold: #36b37e;
+      --gold-bright: #8be0b8;
+      --gold-soft: rgba(19, 134, 95, 0.12);
+      --bg: #f1f5f2;
+      --card: #ffffff;
+      --text: #1b2721;
+      --muted: #64736a;
+      --border: #dbe5de;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --ok: #13865f;
+      --ok-bg: #d9f5e7;
+      --wa: #128c7e;
+      --radius: 18px;
+
+      position: relative;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 5% 2%, rgba(19, 134, 95, 0.12), transparent 38%),
+        radial-gradient(circle at 96% 13%, rgba(52, 68, 59, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(19, 134, 95, 0.18);
+      max-width: 1280px;
+      margin: 12px auto;
+      box-shadow: 0 18px 42px rgba(7, 29, 49, 0.12);
+    }
+
+    #siva-maintenance-app *, #siva-maintenance-app *::before, #siva-maintenance-app *::after {
+      box-sizing: border-box;
+    }
+
+    #siva-maintenance-app::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.06;
+      background-repeat: repeat;
+      background-size: 340px 220px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='220' viewBox='0 0 340 220'%3E%3Cg fill='none' stroke='%23071d31' stroke-width='2'%3E%3Cpath d='M170 24 L207 62 L170 100 L133 62 Z'/%3E%3Ccircle cx='170' cy='62' r='11'/%3E%3C/g%3E%3Ctext x='170' y='132' text-anchor='middle' font-family='Georgia, serif' font-size='24' font-weight='700' letter-spacing='4' fill='%23071d31'%3ESIVA GRAND%3C/text%3E%3Ctext x='170' y='156' text-anchor='middle' font-family='Tahoma, sans-serif' font-size='12' fill='%23b0843c'%3EBEACH RESORT%3C/text%3E%3C/svg%3E");
+    }
+
+    #siva-maintenance-app > * { position: relative; z-index: 1; }
+
+    .siva-top {
+      background: linear-gradient(125deg, #17211c, #26382e 60%, #176b4e);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(27, 55, 41, 0.16);
+    }
+
+    .siva-brand { display: flex; align-items: center; gap: 12px; }
+    .siva-emblem {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(139, 224, 184, 0.12);
+      border: 1px solid rgba(139, 224, 184, 0.7);
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.035);
+      display: grid; place-items: center; color: #b8f1d2;
+      font-weight: 900; font-size: 15px; flex-shrink: 0;
+    }
+    .siva-brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
+    .siva-brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.86); }
+
+    .siva-nav { display: flex; gap: 7px; flex-wrap: wrap; }
+    .siva-tab {
+      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12);
+      color: #fff; padding: 10px 14px; min-height: 40px; border-radius: 11px;
+      cursor: pointer; font-size: 13px; font-weight: 700; white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .siva-tab:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.2); }
+    .siva-tab.active {
+      background: linear-gradient(135deg, #b8f1d2, #62d39b);
+      color: #173326;
+      border-color: #b8f1d2;
+      box-shadow: 0 5px 15px rgba(8, 41, 26, 0.2);
+    }
+
+    .sv-ribbon {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: linear-gradient(110deg, #202b26, #2d3d34);
+      box-shadow: 0 7px 18px rgba(27, 55, 41, 0.11);
+      color: #e6f1f8; border-radius: 12px; padding: 9px 14px; margin-bottom: 16px; font-size: 12px;
+    }
+    .sv-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.08); font-weight: 700;
+    }
+    .sv-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.13); }
+
+    .siva-panel { display: none; }
+    .siva-panel.active { display: block; animation: siva-panel-in 260ms ease both; }
+    .siva-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .siva-kpi {
+      background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--sea);
+      border-radius: var(--radius); padding: 14px;
+      box-shadow: 0 8px 24px rgba(26, 49, 36, 0.055);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+      animation: siva-rise-in 380ms ease both;
+    }
+    .siva-kpi:hover { border-color: rgba(19, 134, 95, 0.26); box-shadow: 0 12px 28px rgba(26, 49, 36, 0.09); }
+    .siva-kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .siva-kpi .val { font-size: 25px; font-weight: 900; color: var(--navy); margin-top: 4px; }
+
+    .siva-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(26, 49, 36, 0.055);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+      animation: siva-rise-in 360ms ease both;
+    }
+    .siva-card:hover { border-color: rgba(19, 134, 95, 0.26); box-shadow: 0 12px 28px rgba(26, 49, 36, 0.09); }
+    .siva-card-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .siva-card h2 { margin: 0; font-size: 16px; color: var(--navy); font-weight: 800; }
+
+    .siva-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+    .siva-field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    .siva-field input, .siva-field select, .siva-field textarea {
+      width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 14px; background: #fff; color: var(--text);
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+    .siva-field textarea { min-height: 76px; resize: vertical; }
+
+    .siva-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 10px 16px; min-height: 40px;
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+    }
+    .siva-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 15px rgba(32, 43, 38, 0.13); }
+    .siva-btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    .siva-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .siva-btn-navy { background: linear-gradient(135deg, #202b26, #34443b); color: #fff; }
+    .siva-btn-gold, .siva-btn-ok { background: linear-gradient(135deg, #169768, #0d7652); color: #fff; }
+    .siva-btn-wa { background: var(--wa); color: #fff; }
+    .siva-btn-ghost { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .siva-btn-sm { padding: 6px 10px; min-height: 34px; font-size: 12px; border-radius: 8px; }
+    .sv-stop { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.25); }
+
+    .siva-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .siva-toolbar input, .siva-toolbar select {
+      width: auto; min-width: 145px; flex: 1 1 145px; padding: 9px 12px; min-height: 38px;
+      border: 1px solid var(--border); border-radius: 10px; background: #fff;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    .siva-table-wrap {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 12px; background: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .siva-table-wrap table { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 13px; }
+    .siva-table-wrap th, .siva-table-wrap td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    .siva-table-wrap th { background: #edf5ef; color: #25372d; font-weight: 800; white-space: nowrap; }
+    .siva-table-wrap tbody tr { transition: background-color 150ms ease; }
+    .siva-table-wrap tbody tr:hover { background: #f3faf5; }
+
+    .siva-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .bg-urgent { background: var(--danger-bg); color: var(--danger); }
+    .bg-normal { background: #dcf4e8; color: #116443; }
+    .bg-planned { background: #edf0ed; color: #46534b; }
+    .bg-new { background: var(--warn-bg); color: var(--warn); }
+    .bg-progress { background: #e2f1e9; color: #176b4e; }
+    .bg-done { background: #d9f5e7; color: #0e704c; }
+    .bg-stop { background: var(--danger-bg); color: var(--danger); }
+
+    .sv-reason-tag { display: block; margin-top: 4px; font-size: 11px; color: var(--danger); font-weight: 700; cursor: pointer; max-width: 210px; white-space: normal; text-decoration: underline dotted; }
+    .siva-lock {
+      max-width: 440px; margin: 20px auto; background: var(--card); border: 1px solid var(--border);
+      border-top: 4px solid var(--sea); border-radius: 16px; padding: 22px; text-align: center;
+      box-shadow: 0 8px 24px rgba(26, 49, 36, 0.055); animation: siva-rise-in 320ms ease both;
+    }
+    .siva-lock h3 { margin: 0 0 6px; color: var(--navy); font-size: 18px; }
+    .siva-lock p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .siva-err { color: var(--danger); font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 8px; }
+
+    .siva-report {
+      border: 1px solid var(--border); border-right: 4px solid var(--sea); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px; background: #fbfdfb;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .siva-report:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(26, 49, 36, 0.08); }
+    .siva-report-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .siva-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .sv-dash { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+    .sv-ring { width: 126px; height: 126px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; transition: background 350ms ease; }
+    .sv-ring b { width: 94px; height: 94px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 22px; color: var(--navy); }
+    .sv-bars { flex: 1; min-width: 220px; }
+    .sv-bar { display: grid; grid-template-columns: 105px 1fr 34px; gap: 8px; align-items: center; font-size: 12px; margin: 7px 0; }
+    .sv-bar i { display: block; height: 10px; border-radius: 9px; background: linear-gradient(270deg, #16865f, #8be0b8); transition: width 350ms ease; }
+
+    .sv-toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 99999;
+      background: #202b26; color: #fff; border-bottom: 3px solid #55c994; padding: 11px 20px;
+      border-radius: 12px; font: 700 13px system-ui; direction: rtl;
+      box-shadow: 0 12px 30px rgba(12, 27, 19, 0.24); animation: siva-toast-in 220ms ease-out both;
+    }
+    .sv-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(6, 24, 41, 0.55); z-index: 99990;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      animation: siva-fade-in 150ms ease both;
+    }
+    .sv-modal {
+      background: #fff; border-radius: 16px; border-top: 4px solid var(--sea); padding: 20px;
+      width: 100%; max-width: 410px; direction: rtl;
+      box-shadow: 0 24px 70px rgba(8, 25, 16, 0.22); animation: siva-modal-in 220ms ease-out both;
+    }
+    .sv-modal select, .sv-modal input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; margin-top: 8px; font-size: 13px; }
+    .sv-modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+    .siva-muted { color: var(--muted); font-size: 12px; }
+    .siva-mt { margin-top: 12px; }
+    .siva-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .siva-field input:focus, .siva-field select:focus, .siva-field textarea:focus,
+    .siva-toolbar input:focus, .siva-toolbar select:focus,
+    #reqSourceFilter:focus {
+      outline: none; border-color: #15976a; box-shadow: 0 0 0 3px rgba(21, 151, 106, 0.14);
+    }
+    #siva-maintenance-app :where(button, input, select, textarea):focus-visible {
+      outline: 3px solid rgba(21, 151, 106, 0.5); outline-offset: 2px;
+    }
+
+    @keyframes siva-rise-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes siva-panel-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes siva-toast-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes siva-fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes siva-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (max-width: 640px) {
+      #siva-maintenance-app { padding: 10px; border-radius: 14px; }
+      .siva-top { padding: 14px; border-radius: 14px; }
+      .siva-brand h1 { font-size: 16px; }
+      .siva-nav { width: 100%; }
+      .siva-tab { flex: 1 1 auto; padding: 9px 10px; white-space: normal; }
+      .siva-card { padding: 14px; }
+      .siva-card-head { align-items: flex-start; }
+      .siva-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+      .sv-bars { min-width: 100%; }
+      .siva-table-wrap table { min-width: 850px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #siva-maintenance-app *, #siva-maintenance-app *::before, #siva-maintenance-app *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important; transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <div class="siva-top">
+    <div class="siva-brand">
+      <div class="siva-emblem">SIVA</div>
+      <div>
+        <h1>سيفا جراند بيتش — نظام الصيانة المتكامل</h1>
+        <p>Firebase Auth + Firestore • مقدّمو الأوردرات • مهندس الوردية • مدير الصيانة</p>
+      </div>
+    </div>
+    <nav class="siva-nav" aria-label="أقسام النظام">
+      <button type="button" class="siva-tab active" data-tab="requesters">1. مقدّمو الأوردرات</button>
+      <button type="button" class="siva-tab" data-tab="engineer">2. مهندس الوردية 🔒</button>
+      <button type="button" class="siva-tab" data-tab="manager">3. مدير الصيانة 🔒</button>
+    </nav>
+  </div>
+
+  <div class="sv-ribbon">
+    <div class="siva-actions">
+      <span class="sv-pill"><i class="sv-dot" id="dbDot"></i> <span id="dbStatus">محلي (بانتظار Firebase)</span></span>
+      <span class="sv-pill" id="liveClock">--:--</span>
+      <span class="sv-pill" id="authUserLabel">غير مسجل دخول</span>
+    </div>
+    <div class="siva-actions" id="ribbonStats"></div>
+  </div>
+
+  <!-- تسجيل دخول Firebase Auth -->
+  <div class="siva-card" id="firebaseAuthCard">
+    <div class="siva-card-head">
+      <h2>دخول حساب النظام (Firebase Auth)</h2>
+      <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="fbLogoutBtn" style="display:none">خروج من الحساب</button>
+    </div>
+    <form id="fbLoginForm" class="siva-grid" novalidate>
+      <div class="siva-field">
+        <label for="fbEmail">البريد الإلكتروني</label>
+        <input id="fbEmail" type="email" autocomplete="username" placeholder="staff@sivagrand.com" />
+      </div>
+      <div class="siva-field">
+        <label for="fbPassword">كلمة مرور الحساب</label>
+        <input id="fbPassword" type="password" autocomplete="current-password" placeholder="••••••••" />
+      </div>
+      <div class="siva-field" style="display:flex;align-items:flex-end">
+        <button type="submit" class="siva-btn siva-btn-navy" id="fbLoginBtn" style="width:100%">دخول للقاعدة</button>
+      </div>
+    </form>
+    <div class="siva-err" id="fbAuthErr" role="alert"></div>
+  </div>
+
+  <!-- 1. مقدّمو الأوردرات -->
+  <section id="requesters" class="siva-panel active">
+    <div class="siva-card">
+      <div class="siva-card-head">
+        <h2>فتح أوردر صيانة جديد</h2>
+        <span class="siva-muted">هاوس كيبنج • ريسبشن • أوردر تيكر • ديوتي</span>
+      </div>
+      <form id="orderForm">
+        <div class="siva-grid">
+          <div class="siva-field">
+            <label for="source">مصدر الطلب</label>
+            <select id="source" required>
+              <option value="هاوس كيبنج">هاوس كيبنج</option>
+              <option value="ريسبشن">ريسبشن</option>
+              <option value="أوردر تيكر">أوردر تيكر</option>
+              <option value="ديوتي">ديوتي</option>
+            </select>
+          </div>
+          <div class="siva-field">
+            <label for="shift">الوردية</label>
+            <select id="shift" required>
+              <option value="صباحي">صباحي</option>
+              <option value="مسائي">مسائي</option>
+              <option value="ليلي">ليلي</option>
+            </select>
+          </div>
+          <div class="siva-field">
+            <label for="locationSelect">رقم الغرفة / القسم</label>
+            <select id="locationSelect" required></select>
+          </div>
+          <div class="siva-field" id="customLocationWrap" style="display:none">
+            <label for="locationCustom">إدخال يدوي</label>
+            <input id="locationCustom" placeholder="مثال: ممر الدور الثالث" />
+          </div>
+          <div class="siva-field">
+            <label for="roomStatus">حالة الغرفة</label>
+            <select id="roomStatus">
+              <option value="شاغرة">شاغرة (Vacant)</option>
+              <option value="مشغولة">مشغولة (Occupied)</option>
+              <option value="مغلقة صيانة">مغلقة صيانة (OOO)</option>
+            </select>
+          </div>
+          <div class="siva-field">
+            <label for="trade">التخصص الرئيسي</label>
+            <select id="trade" required>
+              <option value="كهرباء">كهرباء</option>
+              <option value="تبريد وتكييف">تبريد وتكييف</option>
+              <option value="نجارة">نجارة</option>
+              <option value="نقاشة">نقاشة</option>
+              <option value="لحام">لحام</option>
+              <option value="عمالة">عمالة</option>
+            </select>
+          </div>
+          <div class="siva-field">
+            <label for="priority">الأولوية</label>
+            <select id="priority">
+              <option value="عادي">عادي</option>
+              <option value="طارئ">طارئ</option>
+              <option value="مجدول">مجدول</option>
+            </select>
+          </div>
+        </div>
+        <div class="siva-field siva-mt">
+          <label for="description">وصف العطل / المطلوب</label>
+          <textarea id="description" required></textarea>
+        </div>
+        <div class="siva-actions siva-mt">
+          <button type="submit" class="siva-btn siva-btn-navy">إرسال الأوردر الآن</button>
+          <button type="reset" class="siva-btn siva-btn-ghost">تفريغ</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="siva-card">
+      <div class="siva-card-head">
+        <h2>متابعة الأوردرات المرسلة</h2>
+        <select id="reqSourceFilter" aria-label="تصفية حسب المصدر" style="width:auto;min-width:160px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
+          <option value="">كل المصادر</option>
+          <option value="هاوس كيبنج">هاوس كيبنج</option>
+          <option value="ريسبشن">ريسبشن</option>
+          <option value="أوردر تيكر">أوردر تيكر</option>
+          <option value="ديوتي">ديوتي</option>
+        </select>
+      </div>
+      <div class="siva-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الأوردر</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الفني</th>
+            </tr>
+          </thead>
+          <tbody id="reqTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. مهندس الوردية -->
+  <section id="engineer" class="siva-panel">
+    <div id="engLock" class="siva-lock">
+      <h3>فتح إدارة مهندس الوردية</h3>
+      <p>سجّل الدخول بحساب مُسند إليه دور مهندس أو مدير في Firestore.</p>
+      <div id="engErr" class="siva-err" role="alert"></div>
+      <button type="button" id="engUnlockBtn" class="siva-btn siva-btn-navy" style="width:100%">فتح الإدارة</button>
+    </div>
+
+    <div id="engContent" style="display:none">
+      <div class="siva-kpis" id="engKpis"></div>
+      <div class="siva-card">
+        <div class="siva-card-head">
+          <h2>تشغيل وتوجيه الأوردرات</h2>
+          <div class="siva-actions">
+            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="manageTechsBtn">إدارة الفنيين</button>
+            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="engLockBtn">قفل الإدارة</button>
+          </div>
+        </div>
+        <div class="siva-toolbar">
+          <select id="engShiftFilter" aria-label="تصفية حسب الوردية"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
+          <select id="engTradeFilter" aria-label="تصفية حسب التخصص"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
+          <select id="engStatusFilter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="جديد">جديد</option><option value="جاري العمل">جاري العمل</option><option value="متوقف">متوقف</option><option value="تم الإنجاز">تم الإنجاز</option></select>
+        </div>
+        <datalist id="sivaTechList"></datalist>
+        <div class="siva-table-wrap">
+          <table>
+            <thead>
+              <tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr>
+            </thead>
+            <tbody id="engTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="siva-card">
+        <h2>تقفيل الوردية وإرسال التقرير</h2>
+        <div class="siva-grid">
+          <div class="siva-field"><label for="closeShiftName">الوردية</label><select id="closeShiftName"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select></div>
+          <div class="siva-field"><label for="engineerName">اسم المهندس</label><input id="engineerName" placeholder="م. محمود" /></div>
+        </div>
+        <div class="siva-field siva-mt"><label for="handoverNotes">ملاحظات التسليم</label><textarea id="handoverNotes"></textarea></div>
+        <div class="siva-mt"><button type="button" id="closeShiftBtn" class="siva-btn siva-btn-gold">اعتماد وتقفيل الوردية</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. مدير الصيانة -->
+  <section id="manager" class="siva-panel">
+    <div id="mgrLock" class="siva-lock">
+      <h3>فتح إدارة مدير الصيانة</h3>
+      <p>سجّل الدخول بحساب مُسند إليه دور مدير في Firestore.</p>
+      <div id="mgrErr" class="siva-err" role="alert"></div>
+      <button type="button" id="mgrUnlockBtn" class="siva-btn siva-btn-navy" style="width:100%">فتح الإدارة</button>
+    </div>
+
+    <div id="mgrContent" style="display:none">
+      <div class="siva-kpis" id="mgrKpis"></div>
+      <div class="siva-card">
+        <div class="siva-card-head">
+          <h2>مؤشرات الأداء</h2>
+          <div class="siva-actions">
+            <button type="button" class="siva-btn siva-btn-gold siva-btn-sm" id="exportCsvBtn">تصدير Excel</button>
+            <button type="button" class="siva-btn siva-btn-wa siva-btn-sm" id="sendAllWaBtn">إرسال الكل واتساب</button>
+          </div>
+        </div>
+        <div class="sv-dash"><div class="sv-ring" id="perfRing"><b>0%</b></div><div class="sv-bars" id="perfBars"></div></div>
+      </div>
+
+      <div class="siva-card">
+        <div class="siva-card-head">
+          <h2>رؤية شاملة لكل الطلبات</h2>
+          <div class="siva-actions">
+            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="printBtn">طباعة / PDF</button>
+            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="mgrLockBtn">قفل الإدارة</button>
+          </div>
+        </div>
+        <div class="siva-toolbar">
+          <input id="mgrSearch" placeholder="بحث برقم الأوردر أو الغرفة..." />
+          <select id="mgrShiftFilter" aria-label="تصفية الوردية"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
+          <select id="mgrTradeFilter" aria-label="تصفية التخصص"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
+        </div>
+        <div class="siva-table-wrap">
+          <table>
+            <thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th></tr></thead>
+            <tbody id="mgrTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="siva-card">
+        <h2>تقارير كل شفت (Shift Reports)</h2>
+        <div id="shiftReportsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, updateDoc, onSnapshot,
+      query, orderBy, getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "PUT_API_KEY",
+      authDomain: "siva-maintenance.firebaseapp.com",
+      projectId: "siva-maintenance",
+      storageBucket: "siva-maintenance.firebasestorage.app",
+      messagingSenderId: "PUT_SENDER_ID",
+      appId: "PUT_APP_ID"
+    };
+
+    const WA_PHONE = "201101115851";
+    const CACHE_KEY = "siva_grand_fb_cache_v9";
+
+    const root = document.getElementById("siva-maintenance-app");
+    const $ = s => root.querySelector(s);
+
+    const defaultTechs = ["فني كهرباء - مناوب", "فني تبريد وتكييف - مناوب", "فني نجارة - مناوب", "فني نقاشة - مناوب", "فني لحام - مناوب", "عامل خدمات - مناوب"];
+    const publicAreas = ["المطبخ الرئيسي", "اللوبي والاستقبال", "المطعم الرئيسي", "حمام السباحة (Pool)", "الجيم والسبا", "المغسلة (Laundry)", "الشاطئ والبار"];
+
+    let state = { counter: 1000, orders: [], reports: [], technicians: [...defaultTechs] };
+    let unlocked = { engineer: false, manager: false };
+    let currentUser = null;
+    let currentRole = null;
+    let authGeneration = 0;
+    let unsubOrders = null;
+    let unsubReports = null;
+    let unsubTechs = null;
+
+    let app = null, auth = null, db = null, firebaseReady = false;
+    try {
+      const hasPlaceholders = Object.values(FIREBASE_CONFIG).some(v => typeof v === "string" && v.startsWith("PUT_"));
+      if (!hasPlaceholders) {
+        app = initializeApp(FIREBASE_CONFIG);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        firebaseReady = true;
+      }
+    } catch {}
+
+    function loadCache() {
+      if (firebaseReady) return;
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        state = {
+          counter: Number(p.counter) || 1000,
+          orders: Array.isArray(p.orders) ? p.orders : [],
+          reports: Array.isArray(p.reports) ? p.reports : [],
+          technicians: Array.isArray(p.technicians) && p.technicians.length ? [...new Set(p.technicians)] : [...defaultTechs]
+        };
+      } catch {}
+    }
+
+    function saveCache() {
+      if (firebaseReady) return;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function clearCache() {
+      try { localStorage.removeItem(CACHE_KEY); } catch {}
+    }
+
+    function resetState() {
+      state = { counter: 1000, orders: [], reports: [], technicians: [...defaultTechs] };
+      clearCache();
+    }
+
+    function cleanupSubscriptions() {
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubReports) { unsubReports(); unsubReports = null; }
+      if (unsubTechs) { unsubTechs(); unsubTechs = null; }
+    }
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function toast(msg) {
+      document.querySelectorAll(".sv-toast").forEach(el => el.remove());
+      const t = document.createElement("div");
+      t.className = "sv-toast";
+      t.textContent = msg;
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2600);
+    }
+
+    function openModal({ title, bodyHtml, onConfirm, confirmLabel = "حفظ" }) {
+      document.querySelectorAll(".sv-modal-backdrop").forEach(el => el.remove());
+      const backdrop = document.createElement("div");
+      backdrop.className = "sv-modal-backdrop";
+      backdrop.innerHTML = `
+        <div class="sv-modal" role="dialog" aria-modal="true">
+          <h3 style="margin:0 0 8px;color:var(--navy)">${esc(title)}</h3>
+          ${bodyHtml}
+          <div class="sv-modal-actions">
+            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="svCancel">إلغاء</button>
+            <button type="button" class="siva-btn siva-btn-navy siva-btn-sm" id="svSave">${esc(confirmLabel)}</button>
+          </div>
+        </div>`;
+      document.body.appendChild(backdrop);
+
+      const close = () => {
+        document.removeEventListener("keydown", onKey);
+        backdrop.remove();
+      };
+      const onKey = e => { if (e.key === "Escape") close(); };
+      document.addEventListener("keydown", onKey);
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) close(); });
+      backdrop.querySelector("#svCancel").onclick = close;
+      backdrop.querySelector("#svSave").onclick = () => onConfirm(backdrop, close);
+      return backdrop;
+    }
+
+    function buildRoomList() {
+      const rooms = [];
+      for (let f = 1; f <= 5; f++) for (let n = 1; n <= 20; n++) rooms.push(`غرفة ${f}${String(n).padStart(2, "0")}`);
+      return [...rooms, ...publicAreas];
+    }
+
+    const locSelect = $("#locationSelect");
+    const locCustomWrap = $("#customLocationWrap");
+    const locCustom = $("#locationCustom");
+    locSelect.innerHTML = buildRoomList().map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("") + `<option value="__custom__">إدخال يدوي</option>`;
+    locSelect.addEventListener("change", () => {
+      const c = locSelect.value === "__custom__";
+      locCustomWrap.style.display = c ? "block" : "none";
+      locCustom.required = c;
+    });
+
+    function renderTechDatalist() {
+      $("#sivaTechList").innerHTML = state.technicians.map(t => `<option value="${esc(t)}"></option>`).join("");
+    }
+
+    function syncAuthViews() {
+      $("#engLock").style.display = unlocked.engineer ? "none" : "block";
+      $("#engContent").style.display = unlocked.engineer ? "block" : "none";
+      $("#mgrLock").style.display = unlocked.manager ? "none" : "block";
+      $("#mgrContent").style.display = unlocked.manager ? "block" : "none";
+    }
+
+    function setDbBadge(connected, label) {
+      $("#dbStatus").textContent = label;
+      $("#dbDot").style.background = connected ? "#22c55e" : "#f59e0b";
+    }
+
+    function subscribeFirestore(gen) {
+      if (!firebaseReady || !currentUser) return;
+      const subscribedUid = currentUser.uid;
+      cleanupSubscriptions();
+
+      unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
+        if (gen !== authGeneration || auth.currentUser?.uid !== subscribedUid) return;
+        state.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const maxNum = state.orders.reduce((m, o) => {
+          const n = parseInt(String(o.id || "").replace(/\D+/g, ""), 10);
+          return Number.isFinite(n) && n > m ? n : m;
+        }, 1000);
+        state.counter = Math.max(state.counter, maxNum);
+        renderAll();
+      }, error => {
+        if (gen === authGeneration) $("#fbAuthErr").textContent = "تعذر تحميل الأوردرات: " + error.message;
+      });
+
+      if (currentRole === "engineer" || currentRole === "manager") {
+        unsubReports = onSnapshot(query(collection(db, "shift_reports"), orderBy("createdAt", "desc")), snap => {
+          if (gen !== authGeneration || auth.currentUser?.uid !== subscribedUid) return;
+          state.reports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderManager();
+        }, error => {
+          if (gen === authGeneration) $("#fbAuthErr").textContent = "تعذر تحميل تقارير الورديات: " + error.message;
+        });
+
+        unsubTechs = onSnapshot(doc(db, "config", "technicians"), snap => {
+          if (gen !== authGeneration || auth.currentUser?.uid !== subscribedUid) return;
+          if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length) {
+            state.technicians = [...new Set(snap.data().list)];
+            renderTechDatalist();
+            renderEngineer();
+          }
+        }, error => {
+          if (gen === authGeneration) $("#fbAuthErr").textContent = "تعذر تحميل قائمة الفنيين: " + error.message;
+        });
+      } else {
+        getDoc(doc(db, "config", "technicians")).then(snap => {
+          if (gen !== authGeneration || auth.currentUser?.uid !== subscribedUid) return;
+          if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length) {
+            state.technicians = [...new Set(snap.data().list)];
+            renderTechDatalist();
+          }
+        }).catch(() => {});
+      }
+    }
+
+    if (firebaseReady) {
+      clearCache();
+      onAuthStateChanged(auth, async user => {
+        const gen = ++authGeneration;
+        cleanupSubscriptions();
+        currentUser = user;
+        currentRole = null;
+        unlocked = { engineer: false, manager: false };
+        resetState();
+        renderTechDatalist();
+        syncAuthViews();
+        $("#fbAuthErr").textContent = "";
+
+        if (user) {
+          $("#fbLoginForm").style.display = "none";
+          $("#fbLogoutBtn").style.display = "inline-flex";
+          $("#authUserLabel").textContent = user.email || user.uid;
+          setDbBadge(true, "متصل بـ Firestore");
+          let roleReadFailed = false;
+          try {
+            const uSnap = await getDoc(doc(db, "users", user.uid));
+            currentRole = uSnap.exists() ? uSnap.data().role : null;
+          } catch (error) {
+            roleReadFailed = true;
+            $("#fbAuthErr").textContent = "تعذر التحقق من دور الحساب: " + error.message;
+          }
+          if (gen !== authGeneration || auth.currentUser?.uid !== user.uid) return;
+          if (!roleReadFailed) $("#fbAuthErr").textContent = "";
+          subscribeFirestore(gen);
+        } else {
+          $("#fbLoginForm").style.display = "grid";
+          $("#fbLogoutBtn").style.display = "none";
+          $("#authUserLabel").textContent = "غير مسجل دخول";
+          setDbBadge(false, "بانتظار تسجيل الدخول");
+        }
+        renderAll();
+      });
+    } else {
+      setDbBadge(false, "وضع محلي (أدخل Firebase Config)");
+    }
+
+    $("#fbLoginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("#fbAuthErr").textContent = "";
+      if (!firebaseReady) { $("#fbAuthErr").textContent = "أدخل بيانات FIREBASE_CONFIG أولاً."; return; }
+      const email = $("#fbEmail").value.trim();
+      const password = $("#fbPassword").value;
+      if (!email || !password) { $("#fbAuthErr").textContent = "أدخل البريد الإلكتروني وكلمة المرور."; return; }
+      const button = $("#fbLoginBtn");
+      button.disabled = true;
+      button.textContent = "جاري تسجيل الدخول...";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        $("#fbAuthErr").textContent = "فشل الدخول: " + (err.code || err.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "دخول للقاعدة";
+      }
+    });
+
+    $("#fbLogoutBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+      } catch (error) {
+        $("#fbAuthErr").textContent = "تعذر تسجيل الخروج: " + error.message;
+      }
+    });
+
+    function unlockDept(dept, errId) {
+      if (firebaseReady && !currentUser) {
+        $(errId).textContent = "سجّل الدخول بحساب النظام أولاً.";
+        return;
+      }
+      if (firebaseReady) {
+        const allowed = dept === "engineer"
+          ? currentRole === "engineer" || currentRole === "manager"
+          : currentRole === "manager";
+        if (!allowed) {
+          $(errId).textContent = "حسابك غير مُسند إليه الدور المطلوب في Firestore.";
+          return;
+        }
+      }
+      unlocked[dept] = true;
+      $(errId).textContent = "";
+      syncAuthViews();
+      renderAll();
+    }
+
+    $("#engUnlockBtn").addEventListener("click", () => unlockDept("engineer", "#engErr"));
+    $("#mgrUnlockBtn").addEventListener("click", () => unlockDept("manager", "#mgrErr"));
+    $("#engLockBtn").addEventListener("click", () => { unlocked.engineer = false; syncAuthViews(); });
+    $("#mgrLockBtn").addEventListener("click", () => { unlocked.manager = false; syncAuthViews(); });
+    $("#printBtn").addEventListener("click", () => window.print());
+
+    root.querySelectorAll(".siva-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll(".siva-tab").forEach(b => b.classList.remove("active"));
+        root.querySelectorAll(".siva-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("#" + btn.dataset.tab).classList.add("active");
+        syncAuthViews();
+        renderAll();
+      });
+    });
+
+    $("#orderForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (firebaseReady && !currentUser) {
+        toast("سجّل الدخول إلى حساب النظام أولاً");
+        return;
+      }
+      const location = locSelect.value === "__custom__" ? locCustom.value.trim() : locSelect.value;
+      const description = $("#description").value.trim();
+      if (!location || !description) return;
+      const id = "SIVA-" + (++state.counter);
+      const order = {
+        id,
+        date: new Date().toISOString().slice(0, 10),
+        createdAt: Date.now(),
+        source: $("#source").value,
+        shift: $("#shift").value,
+        location,
+        roomStatus: $("#roomStatus").value,
+        trade: $("#trade").value,
+        priority: $("#priority").value,
+        description,
+        status: "جديد",
+        tech: "",
+        stopReason: ""
+      };
+      const form = e.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const originalLabel = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = "جاري إرسال الأوردر...";
+      try {
+        if (firebaseReady) {
+          await setDoc(doc(db, "orders", id), order);
+        } else {
+          state.orders.unshift(order);
+          saveCache();
+        }
+        form.reset();
+        locCustomWrap.style.display = "none";
+        renderAll();
+        toast("تم إرسال الأوردر " + id);
+      } catch (error) {
+        toast("تعذر إرسال الأوردر: " + (error.code || error.message));
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    });
+
+    async function updateOrder(id, patch) {
+      if (!unlocked.engineer) return false;
+      const current = state.orders.find(x => x.id === id);
+      if (!current) return false;
+      const next = { ...patch };
+      if (next.status === "تم الإنجاز" || next.status === "جاري العمل") next.stopReason = "";
+
+      const unchanged = Object.keys(next).every(k => next[k] === current[k]);
+      if (unchanged) return true;
+
+      const techName = typeof next.tech === "string" ? next.tech.trim() : "";
+      const newTech = techName && !state.technicians.includes(techName);
+      try {
+        if (firebaseReady) {
+          await updateDoc(doc(db, "orders", id), next);
+        } else {
+          Object.assign(current, next);
+          saveCache();
+        }
+      } catch (error) {
+        toast("تعذر تحديث الأوردر: " + (error.code || error.message));
+        return false;
+      }
+      if (newTech) {
+        const updatedList = [...new Set([techName, ...state.technicians])];
+        state.technicians = updatedList;
+        renderTechDatalist();
+        if (firebaseReady) {
+          try {
+            await setDoc(doc(db, "config", "technicians"), { list: updatedList }, { merge: true });
+          } catch (error) {
+            toast("تم تحديث الأوردر، لكن تعذر حفظ قائمة الفنيين: " + (error.code || error.message));
+          }
+        }
+      }
+      renderAll();
+      return true;
+    }
+
+    function askStopReason(id) {
+      if (!unlocked.engineer) return;
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      const backdrop = openModal({
+        title: `سبب إيقاف ${id}`,
+        bodyHtml: `
+          <select id="svReasonPreset">
+            <option value="انتظار خامات / قطع غيار">انتظار خامات / قطع غيار</option>
+            <option value="انتظار إخلاء الغرفة">انتظار إخلاء الغرفة</option>
+            <option value="بانتظار تصريح عمل / أمان">بانتظار تصريح عمل / أمان</option>
+            <option value="__custom__">سبب آخر</option>
+          </select>
+          <input id="svReasonCustom" placeholder="اكتب السبب..." style="display:none" />`,
+        onConfirm: async (el, close) => {
+          const sel = el.querySelector("#svReasonPreset");
+          const inp = el.querySelector("#svReasonCustom");
+          const stopReason = (sel.value === "__custom__" ? inp.value : sel.value).trim() || "انتظار خامات / قطع غيار";
+          const saveButton = el.querySelector("#svSave");
+          saveButton.disabled = true;
+          const saved = await updateOrder(id, { status: "متوقف", stopReason });
+          if (saved) close();
+          else saveButton.disabled = false;
+        }
+      });
+      const sel = backdrop.querySelector("#svReasonPreset");
+      const inp = backdrop.querySelector("#svReasonCustom");
+      sel.onchange = () => { inp.style.display = sel.value === "__custom__" ? "block" : "none"; };
+    }
+
+    $("#manageTechsBtn").addEventListener("click", () => {
+      if (!unlocked.engineer) return;
+      openModal({
+        title: "إدارة قائمة الفنيين",
+        bodyHtml: `<input id="svNewTech" placeholder="اسم الفني أو العامل..." value="" /><p class="siva-muted siva-mt">الحاليون: ${esc(state.technicians.join(" • "))}</p>`,
+        confirmLabel: "إضافة",
+        onConfirm: async (el, close) => {
+          const name = el.querySelector("#svNewTech").value.trim();
+          if (!name) return;
+          if (!state.technicians.includes(name)) {
+            const updatedList = [...new Set([name, ...state.technicians])];
+            state.technicians = updatedList;
+            renderTechDatalist();
+            if (firebaseReady) {
+              try {
+                await setDoc(doc(db, "config", "technicians"), { list: updatedList }, { merge: true });
+              } catch (error) {
+                toast("تعذر حفظ الفني: " + (error.code || error.message));
+                return;
+              }
+            }
+            renderEngineer();
+            toast("تمت إضافة الفني");
+          }
+          close();
+        }
+      });
+    });
+
+    $("#closeShiftBtn").addEventListener("click", async () => {
+      if (!unlocked.engineer) return;
+      const button = $("#closeShiftBtn");
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = "جاري حفظ التقرير...";
+      const shift = $("#closeShiftName").value;
+      const engineer = $("#engineerName").value.trim() || "مهندس الوردية";
+      const notes = $("#handoverNotes").value.trim();
+      const shiftOrders = state.orders.filter(o => o.shift === shift);
+      const stoppedOrders = shiftOrders.filter(o => o.status === "متوقف");
+      const byTrade = {};
+      shiftOrders.forEach(o => { byTrade[o.trade] = (byTrade[o.trade] || 0) + 1; });
+      const repId = "SH-" + Date.now();
+      const rep = {
+        id: repId, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(), shift, engineer,
+        total: shiftOrders.length, done: shiftOrders.filter(o => o.status === "تم الإنجاز").length,
+        pending: shiftOrders.filter(o => o.status !== "تم الإنجاز").length,
+        stoppedCount: stoppedOrders.length,
+        stoppedItems: stoppedOrders.map(o => `${o.id} (${o.location}: ${o.stopReason || "غير محدد"})`),
+        byTrade, notes
+      };
+      try {
+        if (firebaseReady) {
+          await setDoc(doc(db, "shift_reports", repId), rep);
+        } else {
+          state.reports.unshift(rep);
+          saveCache();
+        }
+        $("#handoverNotes").value = "";
+        renderManager();
+        toast("تم حفظ تقرير الوردية");
+      } catch (error) {
+        toast("تعذر حفظ تقرير الوردية: " + (error.code || error.message));
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    });
+
+    function downloadCsv(filename, list) {
+      const head = ["الأوردر", "التاريخ", "الوردية", "المصدر", "الموقع", "التخصص", "الأولوية", "الفني", "الحالة", "سبب الإيقاف"];
+      const cell = v => `"${(/^[=+\-@]/.test(String(v)) ? "'" + v : String(v)).replace(/"/g, '""')}"`;
+      const rows = list.map(o => [o.id, o.date, o.shift, o.source, o.location, o.trade, o.priority, o.tech || "", o.status, o.status === "متوقف" ? (o.stopReason || "غير محدد") : ""]);
+      const csv = "\uFEFF" + [head, ...rows].map(r => r.map(cell).join(",")).join("\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function openWa(text) {
+      const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) toast("يرجى السماح بالنوافذ المنبثقة لفتح واتساب");
+    }
+
+    function sendReportWhatsapp(rep) {
+      const list = state.orders.filter(o => o.shift === rep.shift);
+      downloadCsv(`siva-shift-${rep.date}-${rep.shift}.csv`, list);
+      const msg = [
+        "*تقرير صيانة فندق سيفا جراند بيتش*",
+        `التاريخ: ${rep.date} | الوردية: ${rep.shift} | المهندس: ${rep.engineer}`,
+        `الإجمالي: ${rep.total} | المنجز: ${rep.done} | المرحّل: ${rep.pending}`,
+        `المتوقف (${rep.stoppedCount || 0}): ${(rep.stoppedItems || []).join(" • ") || "لا يوجد"}`,
+        rep.notes ? `ملاحظات: ${rep.notes}` : ""
+      ].filter(Boolean).join("\n");
+      openWa(msg);
+    }
+
+    function badge(text, cls) { return `<span class="siva-badge ${cls}">${esc(text)}</span>`; }
+    function pBadge(p) { return badge(p, p === "طارئ" ? "bg-urgent" : p === "عادي" ? "bg-normal" : "bg-planned"); }
+    function sBadge(s) { return badge(s, s === "تم الإنجاز" ? "bg-done" : s === "جاري العمل" ? "bg-progress" : s === "متوقف" ? "bg-stop" : "bg-new"); }
+
+    function renderRequesters() {
+      const src = $("#reqSourceFilter").value;
+      const rows = state.orders.filter(o => !src || o.source === src);
+      $("#reqTable").innerHTML = rows.map(o => `<tr><td><strong>${esc(o.id)}</strong></td><td>${esc(o.source)}</td><td>${esc(o.location)}</td><td>${esc(o.trade)}</td><td>${pBadge(o.priority)}</td><td>${sBadge(o.status)}</td><td>${esc(o.tech || "—")}</td></tr>`).join("") || `<tr><td colspan="7" class="siva-muted">لا توجد أوردرات</td></tr>`;
+    }
+
+    function renderEngineer() {
+      if (!unlocked.engineer) return;
+      const total = state.orders.length;
+      const stopped = state.orders.filter(o => o.status === "متوقف").length;
+      const urgent = state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length;
+      $("#engKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${total}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">طوارئ</div><div class="val" style="color:var(--danger)">${urgent}</div></div>`;
+      const sf = $("#engShiftFilter").value, tf = $("#engTradeFilter").value, stf = $("#engStatusFilter").value;
+      const rows = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!stf || o.status === stf));
+      const techOpts = [`<option value="">اختر فنيًا...</option>`, ...state.technicians.map(t => `<option value="${esc(t)}">${esc(t)}</option>`)].join("");
+      const tbody = $("#engTable");
+      tbody.innerHTML = rows.map(o => `
+        <tr data-id="${esc(o.id)}">
+          <td><strong>${esc(o.id)}</strong></td><td>${esc(o.shift)} / ${esc(o.source)}</td><td>${esc(o.location)}</td><td>${esc(o.trade)}</td><td>${pBadge(o.priority)}</td>
+          <td><select class="tech-select" style="width:165px;padding:5px;border:1px solid var(--border);border-radius:8px">${techOpts}</select><input class="tech-input" list="sivaTechList" style="width:165px;margin-top:4px;padding:5px;border:1px solid var(--border);border-radius:8px" value="${esc(o.tech)}" /></td>
+          <td>${sBadge(o.status)}${o.status === "متوقف" ? `<span class="sv-reason-tag">السبب: ${esc(o.stopReason || "غير محدد")}</span>` : ""}</td>
+          <td class="siva-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm act-run">تشغيل</button><button type="button" class="siva-btn siva-btn-ok siva-btn-sm act-done">إنجاز</button><button type="button" class="siva-btn siva-btn-sm sv-stop act-stop">إيقاف</button></td>
+        </tr>`).join("") || `<tr><td colspan="8" class="siva-muted">لا توجد أوردرات</td></tr>`;
+      tbody.querySelectorAll("tr[data-id]").forEach(tr => {
+        const id = tr.dataset.id, o = state.orders.find(x => x.id === id);
+        const sel = tr.querySelector(".tech-select"), inp = tr.querySelector(".tech-input");
+        if (o && state.technicians.includes(o.tech)) sel.value = o.tech;
+        sel.onchange = () => { if (sel.value) updateOrder(id, { tech: sel.value, status: o?.status === "جديد" ? "جاري العمل" : o?.status }); };
+        inp.onchange = () => updateOrder(id, { tech: inp.value.trim(), status: inp.value.trim() && o?.status === "جديد" ? "جاري العمل" : o?.status });
+        tr.querySelector(".act-run").onclick = () => updateOrder(id, { status: "جاري العمل" });
+        tr.querySelector(".act-done").onclick = () => updateOrder(id, { status: "تم الإنجاز" });
+        tr.querySelector(".act-stop").onclick = () => askStopReason(id);
+        const tag = tr.querySelector(".sv-reason-tag");
+        if (tag) tag.onclick = () => askStopReason(id);
+      });
+    }
+
+    function renderManager() {
+      if (!unlocked.manager) return;
+      const q = $("#mgrSearch").value.trim().toLowerCase(), sf = $("#mgrShiftFilter").value, tf = $("#mgrTradeFilter").value;
+      const filtered = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!q || o.id.toLowerCase().includes(q) || o.location.toLowerCase().includes(q)));
+      const done = state.orders.filter(o => o.status === "تم الإنجاز").length, stopped = state.orders.filter(o => o.status === "متوقف").length;
+      $("#mgrKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${state.orders.length}</div></div><div class="siva-kpi"><div class="lbl">المنجز</div><div class="val" style="color:var(--ok)">${done}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">التقارير</div><div class="val">${state.reports.length}</div></div>`;
+      const pct = filtered.length ? Math.round(filtered.filter(o => o.status === "تم الإنجاز").length * 100 / filtered.length) : 0;
+      $("#perfRing").style.background = `conic-gradient(var(--ok) ${pct}%, #e2e8f0 0)`;
+      $("#perfRing b").textContent = pct + "%";
+      const count = {}; filtered.forEach(o => { count[o.trade] = (count[o.trade] || 0) + 1; });
+      const max = Math.max(1, ...Object.values(count));
+      $("#perfBars").innerHTML = Object.entries(count).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="sv-bar"><span>${esc(k)}</span><div><i style="width:${v * 100 / max}%"></i></div><strong>${v}</strong></div>`).join("");
+      $("#mgrTable").innerHTML = filtered.map(o => `<tr><td><strong>${esc(o.id)}</strong></td><td>${esc(o.date)} • ${esc(o.shift)}</td><td>${esc(o.source)}</td><td>${esc(o.location)}</td><td>${esc(o.trade)}</td><td>${pBadge(o.priority)}</td><td>${esc(o.tech || "—")}</td><td>${sBadge(o.status)}</td><td style="color:var(--danger);font-weight:700">${o.status === "متوقف" ? esc(o.stopReason || "غير محدد") : "—"}</td></tr>`).join("") || `<tr><td colspan="9" class="siva-muted">لا توجد نتائج</td></tr>`;
+      const list = $("#shiftReportsList");
+      list.innerHTML = state.reports.map((r, idx) => `<div class="siva-report"><div class="siva-report-head"><strong>تقرير شفت ${esc(r.shift)} — ${esc(r.date)} (${esc(r.engineer)})</strong><button type="button" class="siva-btn siva-btn-wa siva-btn-sm wa-send-btn" data-idx="${idx}">إرسال واتساب</button></div><div class="siva-chips">${badge("الإجمالي: " + r.total, "bg-normal")}${badge("المنجز: " + r.done, "bg-done")}${badge("متوقف: " + (r.stoppedCount || 0), "bg-stop")}</div>${r.notes ? `<div class="siva-mt">${esc(r.notes)}</div>` : ""}</div>`).join("") || `<p class="siva-muted">لا توجد تقارير بعد.</p>`;
+      list.querySelectorAll(".wa-send-btn").forEach(btn => { btn.onclick = () => sendReportWhatsapp(state.reports[Number(btn.dataset.idx)]); });
+    }
+
+    function renderAll() {
+      $("#ribbonStats").innerHTML = `<span class="sv-pill">الأوردرات: ${state.orders.length}</span><span class="sv-pill">طوارئ: ${state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length}</span><span class="sv-pill">متوقف: ${state.orders.filter(o => o.status === "متوقف").length}</span>`;
+      renderRequesters(); renderEngineer(); renderManager();
+    }
+
+    $("#exportCsvBtn").onclick = () => downloadCsv("siva-orders-all.csv", state.orders);
+    $("#sendAllWaBtn").onclick = () => {
+      downloadCsv("siva-orders-all.csv", state.orders);
+      openWa(`ملخص صيانة سيفا جراند بيتش: إجمالي ${state.orders.length}`);
+    };
+    ["reqSourceFilter", "engShiftFilter", "engTradeFilter", "engStatusFilter", "mgrSearch", "mgrShiftFilter", "mgrTradeFilter"].forEach(id => $("#" + id).addEventListener("input", renderAll));
+
+    const updateClock = () => { $("#liveClock").textContent = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); };
+    setInterval(updateClock, 30000);
+    updateClock();
+
+    loadCache();
+    renderTechDatalist();
+    syncAuthViews();
+    renderAll();
+  </script>
+</div>
+</body>
+</html>

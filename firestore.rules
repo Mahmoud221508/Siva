@@ -1,0 +1,82 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    function isEngineer() {
+      return hasRole('engineer');
+    }
+
+    function isManager() {
+      return hasRole('manager');
+    }
+
+    function canManage() {
+      return isEngineer() || isManager();
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isManager());
+      allow write: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'id', 'date', 'createdAt', 'source', 'shift', 'location',
+          'roomStatus', 'trade', 'priority', 'description', 'status',
+          'tech', 'stopReason'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'date', 'createdAt', 'source', 'shift', 'location',
+          'roomStatus', 'trade', 'priority', 'description', 'status',
+          'tech', 'stopReason'
+        ])
+        && request.resource.data.id == orderId
+        && request.resource.data.source in ['هاوس كيبنج', 'ريسبشن', 'أوردر تيكر', 'ديوتي']
+        && request.resource.data.shift in ['صباحي', 'مسائي', 'ليلي']
+        && request.resource.data.roomStatus in ['شاغرة', 'مشغولة', 'مغلقة صيانة']
+        && request.resource.data.trade in ['كهرباء', 'تبريد وتكييف', 'نجارة', 'نقاشة', 'لحام', 'عمالة']
+        && request.resource.data.priority in ['عادي', 'طارئ', 'مجدول']
+        && request.resource.data.location is string
+        && request.resource.data.location.size() > 0
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.status == 'جديد'
+        && request.resource.data.tech == ''
+        && request.resource.data.stopReason == '';
+      allow update: if canManage()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'stopReason', 'tech'])
+        && request.resource.data.status in ['جديد', 'جاري العمل', 'متوقف', 'تم الإنجاز']
+        && request.resource.data.stopReason is string
+        && request.resource.data.tech is string
+        && (request.resource.data.status == 'متوقف'
+          ? request.resource.data.stopReason.size() > 0
+          : request.resource.data.stopReason == '');
+      allow delete: if isManager();
+    }
+
+    match /shift_reports/{reportId} {
+      allow read: if isEngineer() || isManager();
+      allow create: if (isEngineer() || isManager())
+        && request.resource.data.id == reportId;
+      allow update, delete: if isManager();
+    }
+
+    match /config/{docId} {
+      allow read: if signedIn();
+      allow write: if canManage();
+    }
+  }
+}
