@@ -175,6 +175,44 @@
     @keyframes siva-panel-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 
+  <style id="sv-fx">
+    #siva-maintenance-app .siva-gate{animation:fxPop .7s cubic-bezier(.2,1.4,.4,1) both}
+    #siva-maintenance-app .siva-gate .siva-emblem{background:#17352a;animation:fxFloat 3s ease-in-out infinite}
+    #siva-maintenance-app .siva-top{background-size:220% 220%;animation:fxFlow 10s ease-in-out infinite alternate;box-shadow:0 14px 30px rgba(23,80,58,.25)}
+    #siva-maintenance-app .siva-panel.active :is(.siva-card,.siva-lock){animation:fxUp .55s cubic-bezier(.2,.8,.2,1) backwards}
+    #siva-maintenance-app .siva-panel.active .siva-card:nth-of-type(2){animation-delay:.1s}
+    #siva-maintenance-app .siva-panel.active .siva-card:nth-of-type(n+3){animation-delay:.2s}
+    #siva-maintenance-app :is(.siva-card,.siva-kpi,.siva-report,.siva-btn,.siva-tab){transition:transform .2s,box-shadow .2s,filter .2s,background-color .2s}
+    #siva-maintenance-app :is(.siva-kpi,.siva-report):hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(19,134,95,.18)}
+    #siva-maintenance-app :is(.siva-btn,.siva-tab):hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+    #siva-maintenance-app :is(.siva-btn,.siva-tab):active:not(:disabled){transform:scale(.96)}
+    #siva-maintenance-app :is(input,select,textarea):focus{outline:none;border-color:#15976a;box-shadow:0 0 0 4px rgba(21,151,106,.18)}
+    #siva-maintenance-app tbody tr:hover td{background:#eef9f2}
+    #siva-maintenance-app tr.fx-new td{animation:fxFlash 2.5s ease}
+    #siva-maintenance-app .bg-urgent{animation:fxUrgent 1.5s ease-in-out infinite}
+    #siva-maintenance-app .sv-dot{animation:fxPing 2s infinite}
+    #siva-maintenance-app .sv-ring.fx-spin{animation:fxSpin .8s cubic-bezier(.2,.8,.2,1)}
+    #siva-maintenance-app .sv-ring.fx-spin b{animation:fxSpin .8s cubic-bezier(.2,.8,.2,1) reverse}
+    #siva-maintenance-app .sv-bar i{transform-origin:right;animation:fxGrow .8s cubic-bezier(.2,.8,.2,1)}
+    #siva-maintenance-app .fx-shake{animation:fxShake .4s}
+    .sv-modal-backdrop{backdrop-filter:blur(5px);animation:fxFade .2s}
+    .sv-modal{animation:fxPop .35s cubic-bezier(.2,1.4,.4,1)}
+    .sv-toast{animation:fxFade .35s}
+    @keyframes fxPop{from{opacity:0;transform:scale(.85) translateY(20px)}}
+    @keyframes fxFloat{50%{transform:translateY(-7px);box-shadow:0 12px 24px rgba(19,134,95,.35)}}
+    @keyframes fxFlow{from{background-position:0 50%}to{background-position:100% 50%}}
+    @keyframes fxUp{from{opacity:0;transform:translateY(24px)}}
+    @keyframes fxFlash{0%,35%{background:#b7efd0}}
+    @keyframes fxUrgent{50%{box-shadow:0 0 0 5px rgba(185,28,28,.2)}}
+    @keyframes fxPing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+    @keyframes fxSpin{from{transform:rotate(-180deg) scale(.8)}}
+    @keyframes fxGrow{from{transform:scaleX(0)}}
+    @keyframes fxFade{from{opacity:0}}
+    @keyframes fxShake{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+    @media (prefers-reduced-motion:reduce){#siva-maintenance-app *,.sv-modal,.sv-toast{animation:none!important;transition:none!important}}
+    @media print{#siva-maintenance-app *{animation:none!important}}
+  </style>
+
   <!-- شاشة قفل الصفحة -->
   <form id="pageGate" class="siva-gate">
     <div class="siva-emblem" style="margin:0 auto 12px">SIVA</div>
@@ -237,12 +275,9 @@
               </select>
             </div>
             <div class="siva-field">
-              <label for="locationSelect">رقم الغرفة / القسم</label>
-              <select id="locationSelect" required></select>
-            </div>
-            <div class="siva-field" id="customLocationWrap" style="display:none">
-              <label for="locationCustom">إدخال يدوي</label>
-              <input id="locationCustom" placeholder="مثال: ممر الدور الثالث" />
+              <label for="location">رقم الغرفة / المكان</label>
+              <input id="location" list="sivaAreaList" placeholder="اكتب رقم الغرفة (مثال: 312) أو القسم..." required />
+              <datalist id="sivaAreaList"></datalist>
             </div>
             <div class="siva-field">
               <label for="roomStatus">حالة الغرفة</label>
@@ -279,56 +314,6 @@
           <div class="siva-actions siva-mt">
             <button type="submit" class="siva-btn siva-btn-navy">إرسال الأوردر الآن</button>
             <button type="reset" class="siva-btn siva-btn-ghost">تفريغ</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- طلب شراء قطعة غيار مع ملاحظات -->
-      <div class="siva-card">
-        <div class="siva-card-head">
-          <h2>طلب شراء قطعة غيار</h2>
-          <span class="siva-muted">إضافة طلب شراء مع ملاحظات فنية</span>
-        </div>
-        <form id="partsForm">
-          <div class="siva-grid">
-            <div class="siva-field">
-              <label for="partOrderId">رقم الأوردر المرتبط (اختياري)</label>
-              <input id="partOrderId" placeholder="مثال: SIVA-1001" />
-            </div>
-            <div class="siva-field">
-              <label for="partName">اسم / رقم قطعة الغيار</label>
-              <input id="partName" required placeholder="مثال: كباستور 45uF / محبس" />
-            </div>
-            <div class="siva-field">
-              <label for="partQty">الكمية</label>
-              <input id="partQty" type="number" min="1" value="1" required />
-            </div>
-            <div class="siva-field">
-              <label for="partTrade">التخصص</label>
-              <select id="partTrade">
-                <option value="كهرباء">كهرباء</option>
-                <option value="تبريد وتكييف">تبريد وتكييف</option>
-                <option value="نجارة">نجارة</option>
-                <option value="نقاشة">نقاشة</option>
-                <option value="لحام">لحام</option>
-                <option value="عمالة">عمالة</option>
-              </select>
-            </div>
-            <div class="siva-field">
-              <label for="partUrgency">الأولوية</label>
-              <select id="partUrgency">
-                <option value="عادي">عادي</option>
-                <option value="طارئ">طارئ</option>
-                <option value="مجدول">مجدول</option>
-              </select>
-            </div>
-          </div>
-          <div class="siva-field siva-mt">
-            <label for="partNotes">ملاحظات الشراء</label>
-            <textarea id="partNotes" placeholder="ملاحظات المواصفات أو المورد أو الاستعجال..."></textarea>
-          </div>
-          <div class="siva-actions siva-mt">
-            <button type="submit" class="siva-btn siva-btn-gold">إرسال طلب الشراء</button>
           </div>
         </form>
       </div>
@@ -394,8 +379,53 @@
         </div>
 
         <div class="siva-card">
-          <h2>طلبات شراء قطع الغيار</h2>
-          <div class="siva-table-wrap">
+          <div class="siva-card-head">
+            <h2>طلبات شراء قطع الغيار — مهندس الوردية</h2>
+            <span class="siva-muted">إضافة طلب مباشر مع ملاحظات واعتماد</span>
+          </div>
+          <form id="engPartsForm">
+            <div class="siva-grid">
+              <div class="siva-field">
+                <label for="engPartOrderId">رقم الأوردر المرتبط (اختياري)</label>
+                <input id="engPartOrderId" placeholder="مثال: SIVA-1001" />
+              </div>
+              <div class="siva-field">
+                <label for="engPartName">اسم / رقم قطعة الغيار</label>
+                <input id="engPartName" required placeholder="مثال: كباستور 45uF / رومان بلي" />
+              </div>
+              <div class="siva-field">
+                <label for="engPartQty">الكمية</label>
+                <input id="engPartQty" type="number" min="1" value="1" required />
+              </div>
+              <div class="siva-field">
+                <label for="engPartTrade">التخصص</label>
+                <select id="engPartTrade">
+                  <option value="كهرباء">كهرباء</option>
+                  <option value="تبريد وتكييف">تبريد وتكييف</option>
+                  <option value="نجارة">نجارة</option>
+                  <option value="نقاشة">نقاشة</option>
+                  <option value="لحام">لحام</option>
+                  <option value="عمالة">عمالة</option>
+                </select>
+              </div>
+              <div class="siva-field">
+                <label for="engPartUrgency">الأولوية</label>
+                <select id="engPartUrgency">
+                  <option value="عادي">عادي</option>
+                  <option value="طارئ">طارئ</option>
+                  <option value="مجدول">مجدول</option>
+                </select>
+              </div>
+            </div>
+            <div class="siva-field siva-mt">
+              <label for="engPartNotes">ملاحظات الشراء</label>
+              <textarea id="engPartNotes" placeholder="الموديل، المورد المقترح، أو ملاحظات التسليم..."></textarea>
+            </div>
+            <div class="siva-actions siva-mt">
+              <button type="submit" class="siva-btn siva-btn-gold">إضافة طلب شراء</button>
+            </div>
+          </form>
+          <div class="siva-table-wrap siva-mt">
             <table>
               <thead>
                 <tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الحالة</th><th>الملاحظات</th><th>إجراء</th></tr>
@@ -513,7 +543,7 @@
     const $ = s => root.querySelector(s);
 
     const defaultTechs = ["فني كهرباء - مناوب", "فني تبريد وتكييف - مناوب", "فني نجارة - مناوب", "فني نقاشة - مناوب", "فني لحام - مناوب", "عامل خدمات - مناوب"];
-    const publicAreas = ["المطبخ الرئيسي", "اللوبي والاستقبال", "المطعم الرئيسي", "حمام السباحة (Pool)", "الجيم والسبا", "المغسلة (Laundry)", "الشاطئ والبار"];
+    const publicAreas = ["المطبخ الرئيسي", "اللوبي والاستقبال", "المطعم الرئيسي", "حمام السباحة (Pool)", "الجيم والسبا", "المغسلة (Laundry)", "الشاطئ والبار", "ممر الأدوار", "غرفة الكهرباء", "غرفة المضخات"];
 
     let state = { counter: 1000, partCounter: 100, orders: [], parts: [], reports: [], technicians: [...defaultTechs] };
     let unlocked = { engineer: false, manager: false };
@@ -628,11 +658,7 @@
       renderAll();
     };
 
-    const locSelect = $("#locationSelect"), locCustomWrap = $("#customLocationWrap"), locCustom = $("#locationCustom");
-    const rooms = [];
-    for (let f = 1; f <= 5; f++) for (let n = 1; n <= 20; n++) rooms.push(`غرفة ${f}${String(n).padStart(2, "0")}`);
-    locSelect.innerHTML = [...rooms, ...publicAreas].map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("") + `<option value="__custom__">إدخال يدوي</option>`;
-    locSelect.onchange = () => { const c = locSelect.value === "__custom__"; locCustomWrap.style.display = c ? "block" : "none"; locCustom.required = c; };
+    $("#sivaAreaList").innerHTML = publicAreas.map(r => `<option value="${esc(r)}"></option>`).join("");
 
     const renderTechDatalist = () => { $("#sivaTechList").innerHTML = state.technicians.map(t => `<option value="${esc(t)}"></option>`).join(""); };
     const syncViews = () => {
@@ -680,7 +706,8 @@
 
     $("#orderForm").onsubmit = async e => {
       e.preventDefault();
-      const location = locSelect.value === "__custom__" ? locCustom.value.trim() : locSelect.value;
+      const rawLoc = $("#location").value.trim();
+      const location = /^\d+$/.test(rawLoc) ? `غرفة ${rawLoc}` : rawLoc;
       const description = $("#description").value.trim();
       if (!location || !description) return;
       const id = "SIVA-" + (++state.counter);
@@ -694,28 +721,29 @@
         try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "orders", id), order); }
         catch (err) { toast("تعذر الحفظ في القاعدة: " + err.code); return; }
       } else { state.orders.unshift(order); saveCache(); }
-      e.target.reset(); locCustomWrap.style.display = "none";
+      e.target.reset();
       renderAll(); toast("تم إرسال الأوردر " + id);
     };
 
-    $("#partsForm").onsubmit = async e => {
+    $("#engPartsForm").onsubmit = async e => {
       e.preventDefault();
-      const partName = $("#partName").value.trim();
+      if (!unlocked.engineer) return;
+      const partName = $("#engPartName").value.trim();
       if (!partName) return;
       const id = "PRT-" + (++state.partCounter) + "-" + String(Date.now()).slice(-4);
       const item = {
         id, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(),
-        orderId: $("#partOrderId").value.trim() || "—",
-        partName, qty: Math.max(1, Number($("#partQty").value) || 1),
-        trade: $("#partTrade").value, urgency: $("#partUrgency").value,
-        notes: $("#partNotes").value.trim(), status: "قيد المراجعة"
+        orderId: $("#engPartOrderId").value.trim() || "—",
+        partName, qty: Math.max(1, Number($("#engPartQty").value) || 1),
+        trade: $("#engPartTrade").value, urgency: $("#engPartUrgency").value,
+        notes: $("#engPartNotes").value.trim(), requestedBy: "مهندس الوردية", status: "قيد المراجعة"
       };
       if (firebaseReady) {
         try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "spare_parts", id), item); }
         catch (err) { toast("تعذر حفظ طلب الشراء: " + err.code); return; }
       } else { state.parts.unshift(item); saveCache(); }
-      e.target.reset(); $("#partQty").value = "1";
-      renderEngineer(); renderManager(); renderAll(); toast("تم إرسال طلب الشراء " + id);
+      e.target.reset(); $("#engPartQty").value = "1";
+      renderEngineer(); renderManager(); renderAll(); toast("تم إضافة طلب الشراء " + id);
     };
 
     async function updateOrder(id, patch) {
@@ -891,6 +919,189 @@
     setInterval(updateClock, 30000); updateClock();
 
     loadCache(); renderTechDatalist(); syncViews(); renderAll();
+  </script>
+
+  <script>
+    (() => {
+      const app = document.getElementById("siva-maintenance-app");
+      if (!app) return;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const watch = (sel, fn) => {
+        const el = app.querySelector(sel);
+        if (el) new MutationObserver(() => fn(el)).observe(el, { childList: true, subtree: true, characterData: true });
+      };
+      const last = {};
+      ["#engKpis", "#mgrKpis"].forEach(sel => watch(sel, box => box.querySelectorAll(".val").forEach((v, i) => {
+        const k = sel + i, to = +v.textContent || 0, from = last[k] || 0;
+        last[k] = to;
+        if (still || from === to) return;
+        v.textContent = from;
+        const t0 = performance.now();
+        const step = t => {
+          const p = Math.max(0, Math.min(1, (t - t0) / 800));
+          v.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3));
+          if (p < 1 && v.isConnected) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      })));
+      ["#reqTable", "#engTable", "#mgrTable", "#engPartsTable", "#mgrPartsTable"].forEach(sel => {
+        let seen = new Set();
+        watch(sel, body => {
+          const rows = [...body.rows].filter(r => /^(SIVA|PRT)-/.test(r.cells[0]?.textContent));
+          const fresh = rows.filter(r => !seen.has(r.cells[0].textContent));
+          if (fresh.length <= 3) fresh.forEach(r => r.classList.add("fx-new"));
+          rows.forEach(r => seen.add(r.cells[0].textContent));
+        });
+      });
+      let pct = "";
+      const ring = app.querySelector("#perfRing");
+      watch("#perfRing b", b => {
+        if (!ring || b.textContent === pct) return;
+        pct = b.textContent;
+        ring.classList.remove("fx-spin");
+        void ring.offsetWidth;
+        ring.classList.add("fx-spin");
+      });
+      app.querySelectorAll(".siva-err").forEach(e => new MutationObserver(() => {
+        const f = e.closest("form");
+        if (!f || !e.textContent) return;
+        f.classList.remove("fx-shake");
+        void f.offsetWidth;
+        f.classList.add("fx-shake");
+      }).observe(e, { childList: true, subtree: true, characterData: true }));
+    })();
+  </script>
+
+  <script id="sv-extra">
+    (() => {
+      const app = document.getElementById("siva-maintenance-app");
+      if (!app) return;
+      const q = s => app.querySelector(s);
+      const el = (tag, text, cls) => {
+        const e = document.createElement(tag);
+        if (text) e.textContent = text;
+        if (cls) e.className = cls;
+        return e;
+      };
+      const watch = (sel, fn) => {
+        const target = q(sel);
+        if (target) new MutationObserver(fn).observe(target, { childList: true });
+      };
+
+      /* تنبيه صوتي للأوردر الطارئ */
+      let ctx = null, muted = false;
+      const unlock = () => {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
+      };
+      document.addEventListener("click", unlock);
+      const beep = () => {
+        if (!ctx || muted) return;
+        [0, .35, .7].forEach(d => {
+          const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + d;
+          o.frequency.value = 880;
+          g.gain.setValueAtTime(.3, t);
+          g.gain.exponentialRampToValueAtTime(.001, t + .28);
+          o.connect(g).connect(ctx.destination);
+          o.start(t);
+          o.stop(t + .3);
+        });
+      };
+      const lockBtn = q("#engLockBtn");
+      if (lockBtn) {
+        const mute = el("button", "🔔 الصوت شغال", "siva-btn siva-btn-ghost siva-btn-sm");
+        mute.type = "button";
+        mute.onclick = () => {
+          muted = !muted;
+          mute.textContent = muted ? "🔕 الصوت مقفول" : "🔔 الصوت شغال";
+          if (!muted) { unlock(); beep(); }
+        };
+        lockBtn.before(mute);
+      }
+      const seen = new Set();
+      let initialized = false;
+      watch("#reqTable", () => {
+        const body = q("#reqTable");
+        if (!body) return;
+        const rows = [...body.rows].filter(r => /^(SIVA)-/.test(r.cells[0]?.textContent || ""));
+        if (!initialized) {
+          rows.forEach(r => seen.add(r.cells[0].textContent));
+          initialized = true;
+          return;
+        }
+        let urgent = null;
+        rows.forEach(r => {
+          const id = r.cells[0]?.textContent;
+          if (!id || seen.has(id)) return;
+          seen.add(id);
+          if (r.querySelector(".bg-urgent")) urgent = id + " — " + (r.cells[2]?.textContent || "");
+        });
+        const engActive = q("#engineer")?.classList.contains("active");
+        if (urgent && engActive) {
+          beep();
+          const t = el("div", "🚨 أوردر طارئ: " + urgent, "sv-toast");
+          app.appendChild(t);
+          t.style.position = "fixed";
+          t.style.zIndex = 99999;
+          setTimeout(() => t.remove(), 8000);
+        }
+      });
+
+      /* سجل الغرف والأعطال المتكررة */
+      const mgrContent = q("#mgrContent");
+      if (mgrContent) {
+        const card = el("div", "", "siva-card");
+        const input = el("input");
+        input.placeholder = "رقم الغرفة أو المكان (مثال: 312)";
+        input.style.cssText = "width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px";
+        const repeated = el("div", "", "siva-chips"), list = el("div");
+        card.append(
+          el("h2", "سجل الغرف والأعطال المتكررة"),
+          el("p", "المتكرر: 3 أعطال أو أكتر من نفس التخصص في آخر 30 يوم", "siva-muted"),
+          repeated, input, list
+        );
+        mgrContent.append(card);
+
+        let all = [];
+        const draw = () => {
+          const since = Date.now() - 30 * 864e5, count = {};
+          all.filter(o => Date.parse(o.date) >= since).forEach(o => {
+            const k = o.place + "|" + o.trade;
+            count[k] = (count[k] || 0) + 1;
+          });
+          repeated.replaceChildren(...Object.entries(count).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
+            const [place, trade] = k.split("|");
+            const b = el("button", `⚠️ ${place} • ${trade} (${n})`, "siva-btn siva-btn-sm sv-stop");
+            b.type = "button";
+            b.onclick = () => { input.value = place; draw(); };
+            return b;
+          }));
+          if (!repeated.children.length) repeated.append(el("span", "لا توجد أعطال متكررة", "siva-muted"));
+
+          let v = input.value.trim();
+          if (/^\d+$/.test(v)) v = "غرفة " + v;
+          const hits = v ? all.filter(o => o.place === v) : [];
+          list.replaceChildren(...hits.map(o => el("div", `${o.date} • ${o.id} • ${o.trade} • ${o.status}`, "siva-report")));
+          if (v && !hits.length) list.append(el("p", "لا يوجد سجل لهذا المكان", "siva-muted"));
+        };
+        input.oninput = draw;
+        watch("#mgrTable", () => {
+          if (q("#mgrSearch")?.value || q("#mgrShiftFilter")?.value || q("#mgrTradeFilter")?.value) return;
+          const body = q("#mgrTable");
+          if (!body) return;
+          all = [...body.rows]
+            .filter(r => r.cells.length > 7 && /^SIVA-/.test(r.cells[0]?.textContent || ""))
+            .map(r => ({
+              id: r.cells[0].textContent.trim(),
+              date: r.cells[1].textContent.trim().slice(0, 10),
+              place: r.cells[3].textContent.trim(),
+              trade: r.cells[4].textContent.trim(),
+              status: r.cells[7].textContent.trim()
+            }));
+          draw();
+        });
+      }
+    })();
   </script>
 </div>
 </body>
