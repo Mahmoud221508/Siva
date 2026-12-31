@@ -52,27 +52,30 @@
 
     #siva-maintenance-app > * { position: relative; z-index: 1; }
 
+    .siva-gate {
+      max-width: 430px; margin: 40px auto; background: var(--card);
+      border: 1px solid var(--border); border-top: 4px solid var(--sea);
+      border-radius: 18px; padding: 24px; text-align: center;
+      box-shadow: 0 14px 32px rgba(27, 55, 41, 0.12);
+    }
+    .siva-gate h2 { margin: 0 0 6px; color: var(--navy); font-size: 20px; }
+    .siva-gate input {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--border);
+      border-radius: 10px; margin: 12px 0 8px; font-size: 15px; text-align: center;
+    }
+
     .siva-top {
       background: linear-gradient(125deg, #17211c, #26382e 60%, #176b4e);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      border-bottom: 3px solid var(--gold);
+      color: #fff; border-radius: var(--radius); padding: 18px 20px;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; border-bottom: 3px solid var(--gold);
     }
 
     .siva-brand { display: flex; align-items: center; gap: 12px; }
     .siva-emblem {
       width: 52px; height: 52px; border-radius: 14px;
-      background: rgba(139, 224, 184, 0.12);
-      border: 1px solid rgba(139, 224, 184, 0.7);
-      display: grid; place-items: center; color: #b8f1d2;
-      font-weight: 900; font-size: 15px; flex-shrink: 0;
+      background: rgba(139, 224, 184, 0.12); border: 1px solid rgba(139, 224, 184, 0.7);
+      display: grid; place-items: center; color: #b8f1d2; font-weight: 900; font-size: 15px; flex-shrink: 0;
     }
     .siva-brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
     .siva-brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.86); }
@@ -147,7 +150,7 @@
 
     .sv-reason-tag { display: block; margin-top: 4px; font-size: 11px; color: var(--danger); font-weight: 700; cursor: pointer; text-decoration: underline dotted; }
     .siva-lock { max-width: 440px; margin: 20px auto; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sea); border-radius: 16px; padding: 22px; text-align: center; }
-    .siva-lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-size: 14px; }
+    .siva-lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-size: 14px; text-align: center; }
     .siva-err { color: var(--danger); font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 8px; }
     .siva-report { border: 1px solid var(--border); border-right: 4px solid var(--sea); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #fbfdfb; }
     .siva-report-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -172,297 +175,309 @@
     @keyframes siva-panel-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 
-  <div class="siva-top">
-    <div class="siva-brand">
-      <div class="siva-emblem">SIVA</div>
-      <div>
-        <h1>سيفا جراند بيتش — نظام الصيانة المتكامل</h1>
-        <p>Firebase Firestore • مقدّمو الأوردرات • مهندس الوردية • مدير الصيانة</p>
-      </div>
-    </div>
-    <nav class="siva-nav" aria-label="أقسام النظام">
-      <button type="button" class="siva-tab active" data-tab="requesters">1. مقدّمو الأوردرات</button>
-      <button type="button" class="siva-tab" data-tab="engineer">2. مهندس الوردية 🔒</button>
-      <button type="button" class="siva-tab" data-tab="manager">3. مدير الصيانة 🔒</button>
-    </nav>
-  </div>
+  <!-- شاشة قفل الصفحة -->
+  <form id="pageGate" class="siva-gate">
+    <div class="siva-emblem" style="margin:0 auto 12px">SIVA</div>
+    <h2>دخول نظام سيفا جراند بيتش</h2>
+    <p class="siva-muted">أدخل كلمة مرور الصفحة للمتابعة</p>
+    <input id="pagePass" type="password" autocomplete="current-password" placeholder="••••" required />
+    <div id="pageGateErr" class="siva-err" role="alert"></div>
+    <button type="submit" class="siva-btn siva-btn-navy" style="width:100%">دخول للنظام</button>
+  </form>
 
-  <div class="sv-ribbon">
-    <div class="siva-actions">
-      <span class="sv-pill"><i class="sv-dot" id="dbDot"></i> <span id="dbStatus">جاري الاتصال...</span></span>
-      <span class="sv-pill" id="liveClock">--:--</span>
-      <span class="sv-pill" id="authUserLabel">وضع الوردية</span>
-    </div>
-    <div class="siva-actions" id="ribbonStats"></div>
-  </div>
-
-  <!-- 1. مقدّمو الأوردرات -->
-  <section id="requesters" class="siva-panel active">
-    <div class="siva-card">
-      <div class="siva-card-head">
-        <h2>فتح أوردر صيانة جديد</h2>
-        <span class="siva-muted">هاوس كيبنج • ريسبشن • أوردر تيكر • ديوتي</span>
+  <div id="appShell" style="display:none">
+    <div class="siva-top">
+      <div class="siva-brand">
+        <div class="siva-emblem">SIVA</div>
+        <div>
+          <h1>سيفا جراند بيتش — نظام الصيانة المتكامل</h1>
+          <p>Firebase Firestore • مقدّمو الأوردرات • مهندس الوردية • مدير الصيانة</p>
+        </div>
       </div>
-      <form id="orderForm">
-        <div class="siva-grid">
-          <div class="siva-field">
-            <label for="source">مصدر الطلب</label>
-            <select id="source" required>
-              <option value="هاوس كيبنج">هاوس كيبنج</option>
-              <option value="ريسبشن">ريسبشن</option>
-              <option value="أوردر تيكر">أوردر تيكر</option>
-              <option value="ديوتي">ديوتي</option>
-            </select>
-          </div>
-          <div class="siva-field">
-            <label for="shift">الوردية</label>
-            <select id="shift" required>
-              <option value="صباحي">صباحي</option>
-              <option value="مسائي">مسائي</option>
-              <option value="ليلي">ليلي</option>
-            </select>
-          </div>
-          <div class="siva-field">
-            <label for="locationSelect">رقم الغرفة / القسم</label>
-            <select id="locationSelect" required></select>
-          </div>
-          <div class="siva-field" id="customLocationWrap" style="display:none">
-            <label for="locationCustom">إدخال يدوي</label>
-            <input id="locationCustom" placeholder="مثال: ممر الدور الثالث" />
-          </div>
-          <div class="siva-field">
-            <label for="roomStatus">حالة الغرفة</label>
-            <select id="roomStatus">
-              <option value="شاغرة">شاغرة (Vacant)</option>
-              <option value="مشغولة">مشغولة (Occupied)</option>
-              <option value="مغلقة صيانة">مغلقة صيانة (OOO)</option>
-            </select>
-          </div>
-          <div class="siva-field">
-            <label for="trade">التخصص الرئيسي</label>
-            <select id="trade" required>
-              <option value="كهرباء">كهرباء</option>
-              <option value="تبريد وتكييف">تبريد وتكييف</option>
-              <option value="نجارة">نجارة</option>
-              <option value="نقاشة">نقاشة</option>
-              <option value="لحام">لحام</option>
-              <option value="عمالة">عمالة</option>
-            </select>
-          </div>
-          <div class="siva-field">
-            <label for="priority">الأولوية</label>
-            <select id="priority">
-              <option value="عادي">عادي</option>
-              <option value="طارئ">طارئ</option>
-              <option value="مجدول">مجدول</option>
-            </select>
-          </div>
-        </div>
-        <div class="siva-field siva-mt">
-          <label for="description">وصف العطل / المطلوب</label>
-          <textarea id="description" required></textarea>
-        </div>
-        <div class="siva-actions siva-mt">
-          <button type="submit" class="siva-btn siva-btn-navy">إرسال الأوردر الآن</button>
-          <button type="reset" class="siva-btn siva-btn-ghost">تفريغ</button>
-        </div>
-      </form>
+      <nav class="siva-nav" aria-label="أقسام النظام">
+        <button type="button" class="siva-tab active" data-tab="requesters">1. مقدّمو الأوردرات</button>
+        <button type="button" class="siva-tab" data-tab="engineer">2. مهندس الوردية 🔒</button>
+        <button type="button" class="siva-tab" data-tab="manager">3. مدير الصيانة 🔒</button>
+      </nav>
     </div>
 
-    <!-- طلب شراء قطعة غيار مع ملاحظات -->
-    <div class="siva-card">
-      <div class="siva-card-head">
-        <h2>طلب شراء قطعة غيار</h2>
-        <span class="siva-muted">إضافة طلب شراء مع ملاحظات فنية</span>
+    <div class="sv-ribbon">
+      <div class="siva-actions">
+        <span class="sv-pill"><i class="sv-dot" id="dbDot"></i> <span id="dbStatus">جاري الاتصال...</span></span>
+        <span class="sv-pill" id="liveClock">--:--</span>
+        <span class="sv-pill" id="authUserLabel">وضع الوردية</span>
       </div>
-      <form id="partsForm">
-        <div class="siva-grid">
-          <div class="siva-field">
-            <label for="partOrderId">رقم الأوردر المرتبط (اختياري)</label>
-            <input id="partOrderId" placeholder="مثال: SIVA-1001" />
-          </div>
-          <div class="siva-field">
-            <label for="partName">اسم / رقم قطعة الغيار</label>
-            <input id="partName" required placeholder="مثال: كباستور 45uF / محبس" />
-          </div>
-          <div class="siva-field">
-            <label for="partQty">الكمية</label>
-            <input id="partQty" type="number" min="1" value="1" required />
-          </div>
-          <div class="siva-field">
-            <label for="partTrade">التخصص</label>
-            <select id="partTrade">
-              <option value="كهرباء">كهرباء</option>
-              <option value="تبريد وتكييف">تبريد وتكييف</option>
-              <option value="نجارة">نجارة</option>
-              <option value="نقاشة">نقاشة</option>
-              <option value="لحام">لحام</option>
-              <option value="عمالة">عمالة</option>
-            </select>
-          </div>
-          <div class="siva-field">
-            <label for="partUrgency">الأولوية</label>
-            <select id="partUrgency">
-              <option value="عادي">عادي</option>
-              <option value="طارئ">طارئ</option>
-              <option value="مجدول">مجدول</option>
-            </select>
-          </div>
-        </div>
-        <div class="siva-field siva-mt">
-          <label for="partNotes">ملاحظات الشراء</label>
-          <textarea id="partNotes" placeholder="ملاحظات المواصفات أو المورد أو الاستعجال..."></textarea>
-        </div>
-        <div class="siva-actions siva-mt">
-          <button type="submit" class="siva-btn siva-btn-gold">إرسال طلب الشراء</button>
-        </div>
-      </form>
+      <div class="siva-actions" id="ribbonStats"></div>
     </div>
 
-    <div class="siva-card">
-      <div class="siva-card-head">
-        <h2>متابعة الأوردرات المرسلة</h2>
-        <select id="reqSourceFilter" aria-label="تصفية حسب المصدر" style="width:auto;min-width:160px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
-          <option value="">كل المصادر</option>
-          <option value="هاوس كيبنج">هاوس كيبنج</option>
-          <option value="ريسبشن">ريسبشن</option>
-          <option value="أوردر تيكر">أوردر تيكر</option>
-          <option value="ديوتي">ديوتي</option>
-        </select>
-      </div>
-      <div class="siva-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>رقم الأوردر</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الفني</th>
-            </tr>
-          </thead>
-          <tbody id="reqTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. مهندس الوردية -->
-  <section id="engineer" class="siva-panel">
-    <form id="engLock" class="siva-lock">
-      <h3>دخول مهندس الوردية</h3>
-      <p class="siva-muted">أدخل كلمة المرور لفتح لوحة التشغيل</p>
-      <input id="engPass" type="password" autocomplete="current-password" placeholder="كلمة مرور المهندس" required />
-      <div id="engErr" class="siva-err" role="alert"></div>
-      <button type="submit" class="siva-btn siva-btn-navy" style="width:100%">فتح الإدارة</button>
-    </form>
-
-    <div id="engContent" style="display:none">
-      <div class="siva-kpis" id="engKpis"></div>
+    <!-- 1. مقدّمو الأوردرات -->
+    <section id="requesters" class="siva-panel active">
       <div class="siva-card">
         <div class="siva-card-head">
-          <h2>تشغيل وتوجيه الأوردرات</h2>
-          <div class="siva-actions">
-            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="manageTechsBtn">إدارة الفنيين</button>
-            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="engLockBtn">قفل الإدارة</button>
+          <h2>فتح أوردر صيانة جديد</h2>
+          <span class="siva-muted">هاوس كيبنج • ريسبشن • أوردر تيكر • ديوتي</span>
+        </div>
+        <form id="orderForm">
+          <div class="siva-grid">
+            <div class="siva-field">
+              <label for="source">مصدر الطلب</label>
+              <select id="source" required>
+                <option value="هاوس كيبنج">هاوس كيبنج</option>
+                <option value="ريسبشن">ريسبشن</option>
+                <option value="أوردر تيكر">أوردر تيكر</option>
+                <option value="ديوتي">ديوتي</option>
+              </select>
+            </div>
+            <div class="siva-field">
+              <label for="shift">الوردية</label>
+              <select id="shift" required>
+                <option value="صباحي">صباحي</option>
+                <option value="مسائي">مسائي</option>
+                <option value="ليلي">ليلي</option>
+              </select>
+            </div>
+            <div class="siva-field">
+              <label for="locationSelect">رقم الغرفة / القسم</label>
+              <select id="locationSelect" required></select>
+            </div>
+            <div class="siva-field" id="customLocationWrap" style="display:none">
+              <label for="locationCustom">إدخال يدوي</label>
+              <input id="locationCustom" placeholder="مثال: ممر الدور الثالث" />
+            </div>
+            <div class="siva-field">
+              <label for="roomStatus">حالة الغرفة</label>
+              <select id="roomStatus">
+                <option value="شاغرة">شاغرة (Vacant)</option>
+                <option value="مشغولة">مشغولة (Occupied)</option>
+                <option value="مغلقة صيانة">مغلقة صيانة (OOO)</option>
+              </select>
+            </div>
+            <div class="siva-field">
+              <label for="trade">التخصص الرئيسي</label>
+              <select id="trade" required>
+                <option value="كهرباء">كهرباء</option>
+                <option value="تبريد وتكييف">تبريد وتكييف</option>
+                <option value="نجارة">نجارة</option>
+                <option value="نقاشة">نقاشة</option>
+                <option value="لحام">لحام</option>
+                <option value="عمالة">عمالة</option>
+              </select>
+            </div>
+            <div class="siva-field">
+              <label for="priority">الأولوية</label>
+              <select id="priority">
+                <option value="عادي">عادي</option>
+                <option value="طارئ">طارئ</option>
+                <option value="مجدول">مجدول</option>
+              </select>
+            </div>
           </div>
+          <div class="siva-field siva-mt">
+            <label for="description">وصف العطل / المطلوب</label>
+            <textarea id="description" required></textarea>
+          </div>
+          <div class="siva-actions siva-mt">
+            <button type="submit" class="siva-btn siva-btn-navy">إرسال الأوردر الآن</button>
+            <button type="reset" class="siva-btn siva-btn-ghost">تفريغ</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- طلب شراء قطعة غيار مع ملاحظات -->
+      <div class="siva-card">
+        <div class="siva-card-head">
+          <h2>طلب شراء قطعة غيار</h2>
+          <span class="siva-muted">إضافة طلب شراء مع ملاحظات فنية</span>
         </div>
-        <div class="siva-toolbar">
-          <select id="engShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
-          <select id="engTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
-          <select id="engStatusFilter"><option value="">كل الحالات</option><option value="جديد">جديد</option><option value="جاري العمل">جاري العمل</option><option value="متوقف">متوقف</option><option value="تم الإنجاز">تم الإنجاز</option></select>
+        <form id="partsForm">
+          <div class="siva-grid">
+            <div class="siva-field">
+              <label for="partOrderId">رقم الأوردر المرتبط (اختياري)</label>
+              <input id="partOrderId" placeholder="مثال: SIVA-1001" />
+            </div>
+            <div class="siva-field">
+              <label for="partName">اسم / رقم قطعة الغيار</label>
+              <input id="partName" required placeholder="مثال: كباستور 45uF / محبس" />
+            </div>
+            <div class="siva-field">
+              <label for="partQty">الكمية</label>
+              <input id="partQty" type="number" min="1" value="1" required />
+            </div>
+            <div class="siva-field">
+              <label for="partTrade">التخصص</label>
+              <select id="partTrade">
+                <option value="كهرباء">كهرباء</option>
+                <option value="تبريد وتكييف">تبريد وتكييف</option>
+                <option value="نجارة">نجارة</option>
+                <option value="نقاشة">نقاشة</option>
+                <option value="لحام">لحام</option>
+                <option value="عمالة">عمالة</option>
+              </select>
+            </div>
+            <div class="siva-field">
+              <label for="partUrgency">الأولوية</label>
+              <select id="partUrgency">
+                <option value="عادي">عادي</option>
+                <option value="طارئ">طارئ</option>
+                <option value="مجدول">مجدول</option>
+              </select>
+            </div>
+          </div>
+          <div class="siva-field siva-mt">
+            <label for="partNotes">ملاحظات الشراء</label>
+            <textarea id="partNotes" placeholder="ملاحظات المواصفات أو المورد أو الاستعجال..."></textarea>
+          </div>
+          <div class="siva-actions siva-mt">
+            <button type="submit" class="siva-btn siva-btn-gold">إرسال طلب الشراء</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="siva-card">
+        <div class="siva-card-head">
+          <h2>متابعة الأوردرات المرسلة</h2>
+          <select id="reqSourceFilter" aria-label="تصفية حسب المصدر" style="width:auto;min-width:160px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
+            <option value="">كل المصادر</option>
+            <option value="هاوس كيبنج">هاوس كيبنج</option>
+            <option value="ريسبشن">ريسبشن</option>
+            <option value="أوردر تيكر">أوردر تيكر</option>
+            <option value="ديوتي">ديوتي</option>
+          </select>
         </div>
-        <datalist id="sivaTechList"></datalist>
         <div class="siva-table-wrap">
           <table>
             <thead>
-              <tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr>
+              <tr>
+                <th>رقم الأوردر</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الفني</th>
+              </tr>
             </thead>
-            <tbody id="engTable"></tbody>
+            <tbody id="reqTable"></tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <div class="siva-card">
-        <h2>طلبات شراء قطع الغيار</h2>
-        <div class="siva-table-wrap">
-          <table>
-            <thead>
-              <tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الحالة</th><th>الملاحظات</th><th>إجراء</th></tr>
-            </thead>
-            <tbody id="engPartsTable"></tbody>
-          </table>
-        </div>
-      </div>
+    <!-- 2. مهندس الوردية -->
+    <section id="engineer" class="siva-panel">
+      <form id="engLock" class="siva-lock">
+        <h3>دخول مهندس الوردية</h3>
+        <p class="siva-muted">أدخل كلمة المرور لفتح لوحة التشغيل</p>
+        <input id="engPass" type="password" autocomplete="current-password" placeholder="كلمة مرور المهندس" required />
+        <div id="engErr" class="siva-err" role="alert"></div>
+        <button type="submit" class="siva-btn siva-btn-navy" style="width:100%">فتح الإدارة</button>
+      </form>
 
-      <div class="siva-card">
-        <h2>تقفيل الوردية وإرسال التقرير</h2>
-        <div class="siva-grid">
-          <div class="siva-field"><label for="closeShiftName">الوردية</label><select id="closeShiftName"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select></div>
-          <div class="siva-field"><label for="engineerName">اسم المهندس</label><input id="engineerName" placeholder="م. محمود" /></div>
-        </div>
-        <div class="siva-field siva-mt"><label for="handoverNotes">ملاحظات التسليم</label><textarea id="handoverNotes"></textarea></div>
-        <div class="siva-mt"><button type="button" id="closeShiftBtn" class="siva-btn siva-btn-gold">اعتماد وتقفيل الوردية</button></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. مدير الصيانة -->
-  <section id="manager" class="siva-panel">
-    <form id="mgrLock" class="siva-lock">
-      <h3>دخول مدير الصيانة</h3>
-      <p class="siva-muted">أدخل كلمة المرور لفتح لوحة المدير</p>
-      <input id="mgrPass" type="password" autocomplete="current-password" placeholder="كلمة مرور المدير" required />
-      <div id="mgrErr" class="siva-err" role="alert"></div>
-      <button type="submit" class="siva-btn siva-btn-navy" style="width:100%">فتح الإدارة</button>
-    </form>
-
-    <div id="mgrContent" style="display:none">
-      <div class="siva-kpis" id="mgrKpis"></div>
-      <div class="siva-card">
-        <div class="siva-card-head">
-          <h2>مؤشرات الأداء</h2>
-          <div class="siva-actions">
-            <button type="button" class="siva-btn siva-btn-gold siva-btn-sm" id="exportCsvBtn">تصدير Excel</button>
-            <button type="button" class="siva-btn siva-btn-wa siva-btn-sm" id="sendAllWaBtn">إرسال الكل واتساب</button>
+      <div id="engContent" style="display:none">
+        <div class="siva-kpis" id="engKpis"></div>
+        <div class="siva-card">
+          <div class="siva-card-head">
+            <h2>تشغيل وتوجيه الأوردرات</h2>
+            <div class="siva-actions">
+              <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="manageTechsBtn">إدارة الفنيين</button>
+              <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="engLockBtn">قفل الإدارة</button>
+            </div>
+          </div>
+          <div class="siva-toolbar">
+            <select id="engShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
+            <select id="engTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
+            <select id="engStatusFilter"><option value="">كل الحالات</option><option value="جديد">جديد</option><option value="جاري العمل">جاري العمل</option><option value="متوقف">متوقف</option><option value="تم الإنجاز">تم الإنجاز</option></select>
+          </div>
+          <datalist id="sivaTechList"></datalist>
+          <div class="siva-table-wrap">
+            <table>
+              <thead>
+                <tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr>
+              </thead>
+              <tbody id="engTable"></tbody>
+            </table>
           </div>
         </div>
-        <div class="sv-dash"><div class="sv-ring" id="perfRing"><b>0%</b></div><div class="sv-bars" id="perfBars"></div></div>
-      </div>
 
-      <div class="siva-card">
-        <div class="siva-card-head">
-          <h2>رؤية شاملة لكل الطلبات</h2>
-          <div class="siva-actions">
-            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="printBtn">طباعة / PDF</button>
-            <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="mgrLockBtn">قفل الإدارة</button>
+        <div class="siva-card">
+          <h2>طلبات شراء قطع الغيار</h2>
+          <div class="siva-table-wrap">
+            <table>
+              <thead>
+                <tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الحالة</th><th>الملاحظات</th><th>إجراء</th></tr>
+              </thead>
+              <tbody id="engPartsTable"></tbody>
+            </table>
           </div>
         </div>
-        <div class="siva-toolbar">
-          <input id="mgrSearch" placeholder="بحث برقم الأوردر أو الغرفة..." />
-          <select id="mgrShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
-          <select id="mgrTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
-        </div>
-        <div class="siva-table-wrap">
-          <table>
-            <thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead>
-            <tbody id="mgrTable"></tbody>
-          </table>
-        </div>
-      </div>
 
-      <div class="siva-card">
-        <h2>طلبات شراء قطع الغيار</h2>
-        <div class="siva-table-wrap">
-          <table>
-            <thead><tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الملاحظات</th></tr></thead>
-            <tbody id="mgrPartsTable"></tbody>
-          </table>
+        <div class="siva-card">
+          <h2>تقفيل الوردية وإرسال التقرير</h2>
+          <div class="siva-grid">
+            <div class="siva-field"><label for="closeShiftName">الوردية</label><select id="closeShiftName"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select></div>
+            <div class="siva-field"><label for="engineerName">اسم المهندس</label><input id="engineerName" placeholder="م. محمود" /></div>
+          </div>
+          <div class="siva-field siva-mt"><label for="handoverNotes">ملاحظات التسليم</label><textarea id="handoverNotes"></textarea></div>
+          <div class="siva-mt"><button type="button" id="closeShiftBtn" class="siva-btn siva-btn-gold">اعتماد وتقفيل الوردية</button></div>
         </div>
       </div>
+    </section>
 
-      <div class="siva-card">
-        <h2>تقارير كل شفت (Shift Reports)</h2>
-        <div id="shiftReportsList"></div>
+    <!-- 3. مدير الصيانة -->
+    <section id="manager" class="siva-panel">
+      <form id="mgrLock" class="siva-lock">
+        <h3>دخول مدير الصيانة</h3>
+        <p class="siva-muted">أدخل كلمة المرور لفتح لوحة المدير</p>
+        <input id="mgrPass" type="password" autocomplete="current-password" placeholder="كلمة مرور المدير" required />
+        <div id="mgrErr" class="siva-err" role="alert"></div>
+        <button type="submit" class="siva-btn siva-btn-navy" style="width:100%">فتح الإدارة</button>
+      </form>
+
+      <div id="mgrContent" style="display:none">
+        <div class="siva-kpis" id="mgrKpis"></div>
+        <div class="siva-card">
+          <div class="siva-card-head">
+            <h2>مؤشرات الأداء</h2>
+            <div class="siva-actions">
+              <button type="button" class="siva-btn siva-btn-gold siva-btn-sm" id="exportCsvBtn">تصدير Excel</button>
+              <button type="button" class="siva-btn siva-btn-wa siva-btn-sm" id="sendAllWaBtn">إرسال الكل واتساب</button>
+            </div>
+          </div>
+          <div class="sv-dash"><div class="sv-ring" id="perfRing"><b>0%</b></div><div class="sv-bars" id="perfBars"></div></div>
+        </div>
+
+        <div class="siva-card">
+          <div class="siva-card-head">
+            <h2>رؤية شاملة لكل الطلبات</h2>
+            <div class="siva-actions">
+              <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="printBtn">طباعة / PDF</button>
+              <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="mgrLockBtn">قفل الإدارة</button>
+            </div>
+          </div>
+          <div class="siva-toolbar">
+            <input id="mgrSearch" placeholder="بحث برقم الأوردر أو الغرفة..." />
+            <select id="mgrShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
+            <select id="mgrTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
+          </div>
+          <div class="siva-table-wrap">
+            <table>
+              <thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead>
+              <tbody id="mgrTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="siva-card">
+          <h2>طلبات شراء قطع الغيار</h2>
+          <div class="siva-table-wrap">
+            <table>
+              <thead><tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الملاحظات</th></tr></thead>
+              <tbody id="mgrPartsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="siva-card">
+          <h2>تقارير كل شفت (Shift Reports)</h2>
+          <div id="shiftReportsList"></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -471,7 +486,6 @@
       getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // بيانات مشروع Firebase (ضع القيم الحقيقية من Project Settings)
     const FIREBASE_CONFIG = {
       apiKey: "PUT_API_KEY",
       authDomain: "siva-maintenance.firebaseapp.com",
@@ -481,20 +495,19 @@
       appId: "PUT_APP_ID"
     };
 
-    // حسابات الدخول الصامت للقاعدة (مطابقة لحسابات Authentication)
-    const SERVICE_ACCOUNTS = {
-      engineer: { email: "engineer@siva.local", password: "CHANGE_ENGINEER_PASS" },
-      manager:  { email: "manager@siva.local",  password: "CHANGE_MANAGER_PASS" }
+    const PAGE_PASS = "8795";
+    const PANEL_PINS = {
+      engineer: "8795@#",
+      manager:  "8795@#$"
     };
 
-    // كلمات المرور التي تظهر للمستخدم في الواجهة
-    const PANEL_PINS = {
-      engineer: "1234",
-      manager:  "9999"
+    const SERVICE_ACCOUNTS = {
+      engineer: { email: "engineer@siva.local", password: PANEL_PINS.engineer },
+      manager:  { email: "manager@siva.local",  password: PANEL_PINS.manager }
     };
 
     const WA_PHONE = "201101115851";
-    const CACHE_KEY = "siva_grand_pin_cache_v1";
+    const CACHE_KEY = "siva_grand_pin_cache_v8795";
 
     const root = document.getElementById("siva-maintenance-app");
     const $ = s => root.querySelector(s);
@@ -581,7 +594,7 @@
     async function ensureServiceLogin(role) {
       if (!firebaseReady) return true;
       const acc = SERVICE_ACCOUNTS[role];
-      if (!acc || acc.password.startsWith("CHANGE_")) return false;
+      if (!acc) return false;
       if (auth.currentUser?.email === acc.email) return true;
       await signInWithEmailAndPassword(auth, acc.email, acc.password);
       return true;
@@ -601,6 +614,19 @@
     } else {
       setDbBadge(false, "وضع محلي");
     }
+
+    $("#pageGate").onsubmit = async e => {
+      e.preventDefault();
+      if ($("#pagePass").value !== PAGE_PASS) {
+        $("#pageGateErr").textContent = "كلمة مرور الصفحة غير صحيحة";
+        return;
+      }
+      $("#pageGateErr").textContent = "";
+      $("#pageGate").style.display = "none";
+      $("#appShell").style.display = "block";
+      try { await ensureServiceLogin("engineer"); } catch {}
+      renderAll();
+    };
 
     const locSelect = $("#locationSelect"), locCustomWrap = $("#customLocationWrap"), locCustom = $("#locationCustom");
     const rooms = [];
