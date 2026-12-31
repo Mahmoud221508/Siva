@@ -26,6 +26,8 @@
       --warn-bg: #fef3c7;
       --ok: #13865f;
       --ok-bg: #d9f5e7;
+      --ooo: #6d28d9;
+      --ooo-bg: #ede9fe;
       --wa: #128c7e;
       --radius: 18px;
 
@@ -101,11 +103,17 @@
     }
     .sv-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
 
-    .sx-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .sx-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 16px; }
     .sx-map div { border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 800; color: #fff; background: #13865f; transition: background .5s; }
     .sx-map .stop, .sx-wall .stop { background: #b45309; }
+    .sx-map .ooo, .sx-wall .ooo { background: var(--ooo); }
     .sx-map .urg, .sx-wall .urg { background: #b91c1c; }
     .sx-map .open { background: #47645a; }
+    .sx-map small { display: block; font-size: 10px; font-weight: 700; opacity: 0.92; margin-top: 2px; }
+
+    .sx-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 14px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .sx-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .sx-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
     .sx-pop { position: fixed; z-index: 99980; left: 50%; width: min(90vw, 360px); padding: 16px; border-radius: 14px; text-align: center; font: 800 16px system-ui; color: #fff; direction: rtl; }
     .sx-urg { top: 14px; transform: translateX(-50%); background: #b91c1c; animation: sxDrop .45s cubic-bezier(.2, 1.3, .4, 1); }
@@ -149,7 +157,7 @@
     .siva-toolbar input, .siva-toolbar select { min-width: 145px; flex: 1 1 145px; padding: 9px 12px; min-height: 38px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 
     .siva-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    .siva-table-wrap table { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 13px; }
+    .siva-table-wrap table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 13px; }
     .siva-table-wrap th, .siva-table-wrap td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     .siva-table-wrap th { background: #edf5ef; color: #25372d; font-weight: 800; white-space: nowrap; }
 
@@ -161,11 +169,13 @@
     .bg-progress { background: #e2f1e9; color: #176b4e; }
     .bg-done { background: #d9f5e7; color: #0e704c; }
     .bg-stop { background: var(--danger-bg); color: var(--danger); }
+    .bg-ooo { background: var(--ooo-bg); color: var(--ooo); margin-top: 3px; }
 
     .sv-age { display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #fef3c7; color: #92400e; }
     .sv-age.late { background: #fee2e2; color: #991b1b; }
 
     .sv-reason-tag { display: block; margin-top: 4px; font-size: 11px; color: var(--danger); font-weight: 700; cursor: pointer; text-decoration: underline dotted; }
+    .sv-asset-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .siva-lock { max-width: 440px; margin: 20px auto; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sea); border-radius: 16px; padding: 22px; text-align: center; }
     .siva-lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-size: 14px; text-align: center; }
     .siva-err { color: var(--danger); font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 8px; }
@@ -277,6 +287,13 @@
     </div>
 
     <div class="sx-map" id="roomStatusMap" aria-label="خريطة حالة الغرف"></div>
+    <div class="sx-legend" aria-hidden="true">
+      <span><i style="background:#b91c1c"></i>طارئ</span>
+      <span><i style="background:#6d28d9"></i>مغلقة صيانة (OOO)</span>
+      <span><i style="background:#b45309"></i>متوقف</span>
+      <span><i style="background:#47645a"></i>مفتوح</span>
+      <span><i style="background:#13865f"></i>منجز</span>
+    </div>
 
     <!-- 1. مقدّمو الأوردرات -->
     <section id="requesters" class="siva-panel active">
@@ -306,7 +323,7 @@
             </div>
             <div class="siva-field">
               <label for="location">رقم الغرفة / المكان</label>
-              <input id="location" list="sivaAreaList" placeholder="اكتب رقم الغرفة (مثال: 312) أو القسم..." required />
+              <input id="location" list="sivaAreaList" placeholder="مثال: 312 أو Room 312 أو المطبخ..." required />
               <datalist id="sivaAreaList"></datalist>
             </div>
             <div class="siva-field">
@@ -327,6 +344,11 @@
                 <option value="لحام">لحام</option>
                 <option value="عمالة">عمالة</option>
               </select>
+            </div>
+            <div class="siva-field">
+              <label for="assetType">نوع المعدة / الأصل (اختياري)</label>
+              <input id="assetType" list="sivaAssetList" placeholder="مثال: تكييف سبليت / آيس ميكر / هود..." />
+              <datalist id="sivaAssetList"></datalist>
             </div>
             <div class="siva-field">
               <label for="priority">الأولوية</label>
@@ -363,7 +385,7 @@
           <table>
             <thead>
               <tr>
-                <th>رقم الأوردر</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الفني</th>
+                <th>رقم الأوردر</th><th>المصدر</th><th>الموقع / حالة الغرفة</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الحالة</th><th>الفني</th>
               </tr>
             </thead>
             <tbody id="reqTable"></tbody>
@@ -402,7 +424,7 @@
           <div class="siva-table-wrap">
             <table>
               <thead>
-                <tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr>
+                <tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr>
               </thead>
               <tbody id="engTable"></tbody>
             </table>
@@ -511,13 +533,13 @@
             </div>
           </div>
           <div class="siva-toolbar">
-            <input id="mgrSearch" placeholder="بحث برقم الأوردر أو الغرفة..." />
+            <input id="mgrSearch" placeholder="بحث برقم الأوردر أو الغرفة أو المعدة..." />
             <select id="mgrShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
             <select id="mgrTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
           </div>
           <div class="siva-table-wrap">
             <table>
-              <thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead>
+              <thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead>
               <tbody id="mgrTable"></tbody>
             </table>
           </div>
@@ -535,9 +557,9 @@
 
         <div class="siva-card">
           <h2>سجل الغرف والأعطال المتكررة</h2>
-          <p class="siva-muted">المتكرر: 3 أعطال أو أكثر من نفس التخصص في آخر 30 يوم</p>
+          <p class="siva-muted">المتكرر: 3 أعطال أو أكثر من نفس التخصص في آخر 30 يوم (مع توحيد أرقام الغرف تلقائيًا)</p>
           <div id="repeatChips" class="siva-chips"></div>
-          <input id="repeatRoomInput" placeholder="رقم الغرفة أو المكان (مثال: 312)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:10px 0" />
+          <input id="repeatRoomInput" placeholder="رقم الغرفة أو المكان (مثال: 312 أو Room 312)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:10px 0" />
           <div id="repeatRoomList"></div>
         </div>
 
@@ -584,6 +606,16 @@
 
     const defaultTechs = ["فني كهرباء - مناوب", "فني تبريد وتكييف - مناوب", "فني نجارة - مناوب", "فني نقاشة - مناوب", "فني لحام - مناوب", "عامل خدمات - مناوب"];
     const publicAreas = ["المطبخ الرئيسي", "اللوبي والاستقبال", "المطعم الرئيسي", "حمام السباحة (Pool)", "الجيم والسبا", "المغسلة (Laundry)", "الشاطئ والبار", "ممر الأدوار", "غرفة الكهرباء", "غرفة المضخات"];
+    const assetTypes = ["تكييف سبليت", "تكييف مركزي / تشيلر", "ثلاجة عرض", "فريزر", "آيس ميكر (صانعة ثلج)", "هود (شفاط مطبخ)", "غرفة تبريد", "غرفة تجميد", "سخان مياه", "لوحة كهرباء / إضاءة", "مضخة / سباكة", "باب / قفل / نجارة"];
+
+    // تطبيع أرقام الغرف والمناطق لتوحيد السجل والخريطة
+    function normalizeLocation(raw) {
+      const cleaned = String(raw || "").trim().replace(/\s+/g, " ");
+      if (!cleaned) return "";
+      const roomMatch = cleaned.match(/^(?:غرفة|غرفه|غ\.?|room|rm\.?|r)?\s*#?\s*(\d{1,4}[a-zA-Z]?)$/i);
+      if (roomMatch) return `غرفة ${roomMatch[1].toUpperCase()}`;
+      return cleaned;
+    }
 
     let state = { counter: 1000, partCounter: 100, orders: [], parts: [], reports: [], technicians: [...defaultTechs] };
     let unlocked = { engineer: false, manager: false };
@@ -786,11 +818,14 @@
 
     function drawWall() {
       if (!wallEl) return;
-      const list = state.orders.filter(o => o.status !== "تم الإنجاز" && (o.priority === "طارئ" || o.status === "متوقف"));
+      const list = state.orders.filter(o => o.status !== "تم الإنجاز" && (o.priority === "طارئ" || o.status === "متوقف" || o.roomStatus === "مغلقة صيانة"));
       const tile = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; return d; };
       wallEl.replaceChildren(
-        tile("", `طوارئ ومتوقف: ${list.length} (اضغط للإغلاق)`),
-        ...list.map(o => tile(o.priority === "طارئ" ? "urg" : "stop", [o.location, o.trade, o.status, formatAgeBadge(o).replace(/<[^>]+>/g, "")].filter(Boolean).join(" — ")))
+        tile("", `طوارئ / OOO / متوقف: ${list.length} (اضغط للإغلاق)`),
+        ...list.map(o => tile(
+          o.priority === "طارئ" ? "urg" : o.roomStatus === "مغلقة صيانة" ? "ooo" : "stop",
+          [o.location, o.roomStatus === "مغلقة صيانة" ? "OOO" : "", o.trade, o.assetType || "", o.status, formatAgeBadge(o).replace(/<[^>]+>/g, "")].filter(Boolean).join(" — ")
+        ))
       );
     }
 
@@ -827,6 +862,7 @@
     };
 
     $("#sivaAreaList").innerHTML = publicAreas.map(r => `<option value="${esc(r)}"></option>`).join("");
+    $("#sivaAssetList").innerHTML = assetTypes.map(a => `<option value="${esc(a)}"></option>`).join("");
 
     const renderTechDatalist = () => { $("#sivaTechList").innerHTML = state.technicians.map(t => `<option value="${esc(t)}"></option>`).join(""); };
     const syncViews = () => {
@@ -896,8 +932,8 @@
 
     $("#orderForm").onsubmit = async e => {
       e.preventDefault();
-      const rawLoc = $("#location").value.trim();
-      const location = /^\d+$/.test(rawLoc) ? `غرفة ${rawLoc}` : rawLoc;
+      const location = normalizeLocation($("#location").value);
+      const assetType = $("#assetType").value.trim();
       const description = $("#description").value.trim();
       if (!location || !description) return;
       let id = "SIVA-" + (state.counter + 1);
@@ -906,7 +942,8 @@
         id, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(),
         startedAt: null, doneAt: null,
         source: $("#source").value, shift: $("#shift").value, location,
-        roomStatus: $("#roomStatus").value, trade: $("#trade").value, priority: $("#priority").value,
+        roomStatus: $("#roomStatus").value, trade: $("#trade").value, assetType,
+        priority: $("#priority").value,
         description, status: "جديد", tech: "", stopReason: ""
       };
       if (firebaseReady) {
@@ -1042,9 +1079,9 @@
 
     function buildCsvBlob(ordersList, partsList = []) {
       const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const oHead = ["النوع", "الرقم", "التاريخ", "الوردية/المرتبط", "المصدر/القطعة", "الموقع/الكمية", "التخصص", "الأولوية", "الفني/الطالب", "الحالة", "سبب الإيقاف/ملاحظات"];
-      const oRows = ordersList.map(o => ["أوردر", o.id, o.date, o.shift, o.source, o.location, o.trade, o.priority, o.tech || "", o.status, o.status === "متوقف" ? (o.stopReason || "غير محدد") : ""]);
-      const pRows = partsList.map(p => ["قطعة غيار", p.id, p.date, p.orderId, p.partName, p.qty, p.trade, p.urgency, p.requestedBy || "", p.status, p.notes || ""]);
+      const oHead = ["النوع", "الرقم", "التاريخ", "الوردية/المرتبط", "المصدر/القطعة", "الموقع/الكمية", "حالة الغرفة", "التخصص", "نوع المعدة", "الأولوية", "الفني/الطالب", "الحالة", "سبب الإيقاف/ملاحظات"];
+      const oRows = ordersList.map(o => ["أوردر", o.id, o.date, o.shift, o.source, normalizeLocation(o.location), o.roomStatus || "", o.trade, o.assetType || "", o.priority, o.tech || "", o.status, o.status === "متوقف" ? (o.stopReason || "غير محدد") : ""]);
+      const pRows = partsList.map(p => ["قطعة غيار", p.id, p.date, p.orderId, p.partName, p.qty, "", p.trade, "", p.urgency, p.requestedBy || "", p.status, p.notes || ""]);
       return new Blob(["\uFEFF" + [oHead, ...oRows, ...pRows].map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
     }
 
@@ -1058,6 +1095,7 @@
     const badge = (t, c) => `<span class="siva-badge ${c}">${esc(t)}</span>`;
     const pBadge = p => badge(p, p === "طارئ" ? "bg-urgent" : p === "عادي" ? "bg-normal" : "bg-planned");
     const sBadge = s => badge(s, s === "تم الإنجاز" ? "bg-done" : s === "جاري العمل" ? "bg-progress" : s === "متوقف" ? "bg-stop" : "bg-new");
+    const oooBadge = rs => rs === "مغلقة صيانة" ? `<span class="siva-badge bg-ooo">OOO</span>` : "";
 
     function applyTableLabels() {
       root.querySelectorAll("table").forEach(t => {
@@ -1076,20 +1114,32 @@
       if (!map) return;
       const rooms = {};
       state.orders.forEach(o => {
-        const rank = o.status === "تم الإنجاز" ? 0 : o.priority === "طارئ" ? 3 : o.status === "متوقف" ? 2 : 1;
-        rooms[o.location] = Math.max(rank, rooms[o.location] || 0);
+        const loc = normalizeLocation(o.location);
+        if (!loc) return;
+        const isOpen = o.status !== "تم الإنجاز";
+        const isOoo = isOpen && o.roomStatus === "مغلقة صيانة";
+        // الأولوية: 4=طارئ، 3=OOO، 2=متوقف، 1=مفتوح، 0=منجز
+        const rank = !isOpen ? 0 : o.priority === "طارئ" ? 4 : isOoo ? 3 : o.status === "متوقف" ? 2 : 1;
+        if (!rooms[loc] || rank > rooms[loc].rank) {
+          rooms[loc] = { rank, ooo: isOoo };
+        } else if (isOoo) {
+          rooms[loc].ooo = true;
+        }
       });
-      const classes = ["", "open", "stop", "urg"];
+      const classes = ["", "open", "stop", "ooo", "urg"];
       map.innerHTML = Object.keys(rooms)
         .sort((a, b) => a.localeCompare(b, "ar", { numeric: true }))
-        .map(k => `<div class="${classes[rooms[k]]}">${esc(k)}</div>`)
+        .map(k => {
+          const info = rooms[k];
+          return `<div class="${classes[info.rank]}">${esc(k)}${info.ooo ? "<small>OOO</small>" : ""}</div>`;
+        })
         .join("");
     }
 
     function renderRequesters() {
       const src = $("#reqSourceFilter").value;
       const rows = state.orders.filter(o => !src || o.source === src);
-      $("#reqTable").innerHTML = rows.map(o => `<tr><td><strong>${esc(o.id)}</strong></td><td>${esc(o.source)}</td><td>${esc(o.location)}</td><td>${esc(o.trade)}</td><td>${pBadge(o.priority)}</td><td>${sBadge(o.status)}${formatAgeBadge(o)}</td><td>${esc(o.tech || "—")}</td></tr>`).join("") || `<tr><td colspan="7" class="siva-muted">لا توجد أوردرات</td></tr>`;
+      $("#reqTable").innerHTML = rows.map(o => `<tr><td><strong>${esc(o.id)}</strong></td><td>${esc(o.source)}</td><td>${esc(normalizeLocation(o.location))}${oooBadge(o.roomStatus)}</td><td>${esc(o.trade)}${o.assetType ? `<span class="sv-asset-sub">${esc(o.assetType)}</span>` : ""}</td><td>${pBadge(o.priority)}</td><td>${sBadge(o.status)}${formatAgeBadge(o)}</td><td>${esc(o.tech || "—")}</td></tr>`).join("") || `<tr><td colspan="7" class="siva-muted">لا توجد أوردرات</td></tr>`;
     }
 
     function renderEngineer() {
@@ -1102,7 +1152,7 @@
       const rows = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!stf || o.status === stf));
       const techOpts = [`<option value="">اختر فنيًا...</option>`, ...state.technicians.map(t => `<option value="${esc(t)}">${esc(t)}</option>`)].join("");
       const tbody = $("#engTable");
-      tbody.innerHTML = rows.map(o => `<tr data-id="${esc(o.id)}"><td><strong>${esc(o.id)}</strong></td><td>${esc(o.shift)} / ${esc(o.source)}</td><td>${esc(o.location)}</td><td>${esc(o.trade)}</td><td>${pBadge(o.priority)}</td><td><select class="tech-select" style="width:165px;padding:5px;border:1px solid var(--border);border-radius:8px">${techOpts}</select><input class="tech-input" list="sivaTechList" style="width:165px;margin-top:4px;padding:5px;border:1px solid var(--border);border-radius:8px" value="${esc(o.tech)}" /></td><td>${sBadge(o.status)}${formatAgeBadge(o)}${o.status === "متوقف" ? `<span class="sv-reason-tag">السبب: ${esc(o.stopReason || "غير محدد")}</span>` : ""}</td><td class="siva-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm act-run">تشغيل</button><button type="button" class="siva-btn siva-btn-ok siva-btn-sm act-done">إنجاز</button><button type="button" class="siva-btn siva-btn-sm sv-stop act-stop">إيقاف</button></td></tr>`).join("") || `<tr><td colspan="8" class="siva-muted">لا توجد أوردرات</td></tr>`;
+      tbody.innerHTML = rows.map(o => `<tr data-id="${esc(o.id)}"><td><strong>${esc(o.id)}</strong></td><td>${esc(o.shift)} / ${esc(o.source)}</td><td>${esc(normalizeLocation(o.location))}${oooBadge(o.roomStatus)}</td><td>${esc(o.trade)}${o.assetType ? `<span class="sv-asset-sub">${esc(o.assetType)}</span>` : ""}</td><td>${pBadge(o.priority)}</td><td><select class="tech-select" style="width:165px;padding:5px;border:1px solid var(--border);border-radius:8px">${techOpts}</select><input class="tech-input" list="sivaTechList" style="width:165px;margin-top:4px;padding:5px;border:1px solid var(--border);border-radius:8px" value="${esc(o.tech)}" /></td><td>${sBadge(o.status)}${formatAgeBadge(o)}${o.status === "متوقف" ? `<span class="sv-reason-tag">السبب: ${esc(o.stopReason || "غير محدد")}</span>` : ""}</td><td class="siva-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm act-run">تشغيل</button><button type="button" class="siva-btn siva-btn-ok siva-btn-sm act-done">إنجاز</button><button type="button" class="siva-btn siva-btn-sm sv-stop act-stop">إيقاف</button></td></tr>`).join("") || `<tr><td colspan="8" class="siva-muted">لا توجد أوردرات</td></tr>`;
       tbody.querySelectorAll("tr[data-id]").forEach(tr => {
         const id = tr.dataset.id, o = state.orders.find(x => x.id === id);
         const sel = tr.querySelector(".tech-select"), inp = tr.querySelector(".tech-input");
@@ -1137,7 +1187,8 @@
       const since = Date.now() - 30 * 864e5;
       const count = {};
       state.orders.filter(o => (Number(o.createdAt) || Date.parse(o.date) || 0) >= since).forEach(o => {
-        const key = `${o.location}|${o.trade}`;
+        const loc = normalizeLocation(o.location);
+        const key = `${loc}|${o.trade}`;
         count[key] = (count[key] || 0) + 1;
       });
       const chips = $("#repeatChips");
@@ -1152,20 +1203,23 @@
         b.onclick = () => { $("#repeatRoomInput").value = b.dataset.place; renderRepeatRooms(); };
       });
 
-      let v = $("#repeatRoomInput").value.trim();
-      if (/^\d+$/.test(v)) v = "غرفة " + v;
+      const v = normalizeLocation($("#repeatRoomInput").value);
       const list = $("#repeatRoomList");
       if (!v) { list.innerHTML = ""; return; }
-      const hits = state.orders.filter(o => o.location === v);
+      const hits = state.orders.filter(o => normalizeLocation(o.location) === v);
       list.innerHTML = hits.length
-        ? hits.map(o => `<div class="siva-report">${esc(o.date)} • <strong>${esc(o.id)}</strong> • ${esc(o.trade)} • ${esc(o.status)}</div>`).join("")
+        ? hits.map(o => `<div class="siva-report">${esc(o.date)} • <strong>${esc(o.id)}</strong> • ${esc(o.trade)}${o.assetType ? ` (${esc(o.assetType)})` : ""} • ${esc(o.status)}</div>`).join("")
         : `<p class="siva-muted">لا يوجد سجل لهذا المكان</p>`;
     }
 
     function renderManager() {
       if (!unlocked.manager) return;
       const q = $("#mgrSearch").value.trim().toLowerCase(), sf = $("#mgrShiftFilter").value, tf = $("#mgrTradeFilter").value;
-      const filtered = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!q || o.id.toLowerCase().includes(q) || o.location.toLowerCase().includes(q)));
+      const filtered = state.orders.filter(o => {
+        const locNorm = normalizeLocation(o.location).toLowerCase();
+        const asset = (o.assetType || "").toLowerCase();
+        return (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!q || o.id.toLowerCase().includes(q) || locNorm.includes(q) || asset.includes(q));
+      });
       const done = state.orders.filter(o => o.status === "تم الإنجاز").length, stopped = state.orders.filter(o => o.status === "متوقف").length;
       $("#mgrKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${state.orders.length}</div></div><div class="siva-kpi"><div class="lbl">المنجز</div><div class="val" style="color:var(--ok)">${done}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">التقارير</div><div class="val">${state.reports.length}</div></div>`;
       const pct = filtered.length ? Math.round(filtered.filter(o => o.status === "تم الإنجاز").length * 100 / filtered.length) : 0;
@@ -1186,7 +1240,7 @@
         : "";
 
       const mBody = $("#mgrTable");
-      mBody.innerHTML = filtered.map(o => `<tr data-id="${esc(o.id)}"><td><strong>${esc(o.id)}</strong></td><td>${esc(o.date)} • ${esc(o.shift)}</td><td>${esc(o.source)}</td><td>${esc(o.location)}</td><td>${esc(o.trade)}</td><td>${pBadge(o.priority)}</td><td>${esc(o.tech || "—")}</td><td>${sBadge(o.status)}${formatAgeBadge(o)}</td><td style="color:var(--danger);font-weight:700">${o.status === "متوقف" ? esc(o.stopReason || "غير محدد") : "—"}</td><td><button type="button" class="siva-btn siva-btn-sm sv-stop act-del">حذف</button></td></tr>`).join("") || `<tr><td colspan="10" class="siva-muted">لا توجد نتائج</td></tr>`;
+      mBody.innerHTML = filtered.map(o => `<tr data-id="${esc(o.id)}"><td><strong>${esc(o.id)}</strong></td><td>${esc(o.date)} • ${esc(o.shift)}</td><td>${esc(o.source)}</td><td>${esc(normalizeLocation(o.location))}${oooBadge(o.roomStatus)}</td><td>${esc(o.trade)}${o.assetType ? `<span class="sv-asset-sub">${esc(o.assetType)}</span>` : ""}</td><td>${pBadge(o.priority)}</td><td>${esc(o.tech || "—")}</td><td>${sBadge(o.status)}${formatAgeBadge(o)}</td><td style="color:var(--danger);font-weight:700">${o.status === "متوقف" ? esc(o.stopReason || "غير محدد") : "—"}</td><td><button type="button" class="siva-btn siva-btn-sm sv-stop act-del">حذف</button></td></tr>`).join("") || `<tr><td colspan="10" class="siva-muted">لا توجد نتائج</td></tr>`;
       mBody.querySelectorAll(".act-del").forEach(btn => { const id = btn.closest("tr").dataset.id; btn.onclick = () => deleteOrder(id); });
 
       $("#mgrPartsTable").innerHTML = state.parts.map(p => `<tr><td><strong>${esc(p.id)}</strong></td><td>${esc(p.orderId)}</td><td>${esc(p.partName)}</td><td>${esc(p.qty)}</td><td>${esc(p.trade)}</td><td>${pBadge(p.urgency)}</td><td>${sBadge(p.status)}</td><td>${esc(p.notes || "—")}</td></tr>`).join("") || `<tr><td colspan="8" class="siva-muted">لا توجد طلبات شراء</td></tr>`;
@@ -1210,7 +1264,7 @@
 
     function renderAll() {
       const wallBtn = $("#wallToggleBtn");
-      $("#ribbonStats").innerHTML = `<span class="sv-pill">الأوردرات: ${state.orders.length}</span><span class="sv-pill">طوارئ: ${state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length}</span><span class="sv-pill">متوقف: ${state.orders.filter(o => o.status === "متوقف").length}</span><span class="sv-pill">قطع غيار: ${state.parts.length}</span>`;
+      $("#ribbonStats").innerHTML = `<span class="sv-pill">الأوردرات: ${state.orders.length}</span><span class="sv-pill">طوارئ: ${state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length}</span><span class="sv-pill">OOO: ${state.orders.filter(o => o.status !== "تم الإنجاز" && o.roomStatus === "مغلقة صيانة").length}</span><span class="sv-pill">متوقف: ${state.orders.filter(o => o.status === "متوقف").length}</span><span class="sv-pill">قطع غيار: ${state.parts.length}</span>`;
       if (wallBtn) $("#ribbonStats").appendChild(wallBtn);
       renderRoomMap(); renderRequesters(); renderEngineer(); renderManager(); applyTableLabels(); drawWall();
     }
@@ -1224,7 +1278,7 @@
     $("#repeatRoomInput").addEventListener("input", renderRepeatRooms);
 
     const roomParam = new URLSearchParams(location.search).get("room");
-    if (roomParam) $("#location").value = roomParam;
+    if (roomParam) $("#location").value = normalizeLocation(roomParam);
 
     const updateClock = () => {
       $("#liveClock").textContent = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
