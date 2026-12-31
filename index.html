@@ -129,7 +129,7 @@
     .sx-map div {
       border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 800;
       color: #fff; background: #13865f; transition: background .45s ease, transform .22s var(--ease-out), box-shadow .22s ease;
-      box-shadow: 0 4px 10px rgba(19, 134, 95, 0.16);
+      box-shadow: 0 4px 10px rgba(19, 134, 95, 0.16); cursor: pointer;
     }
     .sx-map div:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18); }
     .sx-map .stop, .sx-wall .stop { background: #b45309; }
@@ -1061,13 +1061,26 @@
       renderAll(); return true;
     }
 
-    async function deleteOrder(id) {
+    function confirmDeleteOrder(id) {
       if (!unlocked.manager) return;
-      if (firebaseReady) {
-        try { await ensureServiceLogin("manager"); await deleteDoc(doc(db, "orders", id)); }
-        catch (err) { toast(explainDbError(err)); return; }
-      } else { state.orders = state.orders.filter(o => o.id !== id); saveCache(); }
-      renderAll(); toast("تم حذف الأوردر " + id);
+      document.querySelectorAll(".sv-modal-backdrop").forEach(el => el.remove());
+      const b = document.createElement("div");
+      b.className = "sv-modal-backdrop";
+      b.innerHTML = `<div class="sv-modal" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px">تأكيد حذف الأوردر ${esc(id)}</h3><p class="siva-muted" style="margin:0">لن تتمكن من استرجاع هذا السجل بعد الحذف.</p><div class="sv-modal-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="delCancel">إلغاء</button><button type="button" class="siva-btn sv-stop siva-btn-sm" id="delConfirm">تأكيد الحذف</button></div></div>`;
+      document.body.appendChild(b);
+      const closeModal = () => { document.removeEventListener("keydown", onKey); b.remove(); };
+      const onKey = e => { if (e.key === "Escape") closeModal(); };
+      document.addEventListener("keydown", onKey);
+      b.addEventListener("click", e => { if (e.target === b) closeModal(); });
+      b.querySelector("#delCancel").onclick = closeModal;
+      b.querySelector("#delConfirm").onclick = async () => {
+        closeModal();
+        if (firebaseReady) {
+          try { await ensureServiceLogin("manager"); await deleteDoc(doc(db, "orders", id)); }
+          catch (err) { toast(explainDbError(err)); return; }
+        } else { state.orders = state.orders.filter(o => o.id !== id); saveCache(); }
+        renderAll(); toast("تم حذف الأوردر " + id);
+      };
     }
 
     function askStopReason(id) {
@@ -1182,6 +1195,18 @@
           return `<div data-room="${esc(k)}" class="${classes[info.rank]} ${isNewRoom ? "fx-room-in" : ""}" ${delay}>${esc(k)}${info.ooo ? "<small>OOO</small>" : ""}</div>`;
         })
         .join("");
+      map.querySelectorAll("[data-room]").forEach(tile => {
+        tile.onclick = () => {
+          const loc = tile.dataset.room;
+          $("#location").value = loc;
+          root.querySelectorAll(".siva-tab").forEach(b => b.classList.remove("active"));
+          root.querySelectorAll(".siva-panel").forEach(p => p.classList.remove("active"));
+          root.querySelector('.siva-tab[data-tab="requesters"]').classList.add("active");
+          $("#requesters").classList.add("active");
+          $("#location").focus();
+          toast("تم تحديد الموقع: " + loc);
+        };
+      });
     }
 
     function renderRequesters() {
@@ -1193,8 +1218,9 @@
     function renderEngineer() {
       if (!unlocked.engineer) return;
       const total = state.orders.length, stopped = state.orders.filter(o => o.status === "متوقف").length;
+      const active = state.orders.filter(o => o.status === "جاري العمل").length;
       const urgent = state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length;
-      $("#engKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${total}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">طوارئ</div><div class="val" style="color:var(--danger)">${urgent}</div></div><div class="siva-kpi"><div class="lbl">قطع الغيار</div><div class="val">${state.parts.length}</div></div>`;
+      $("#engKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${total}</div></div><div class="siva-kpi"><div class="lbl">جاري العمل</div><div class="val" style="color:var(--ok)">${active}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">طوارئ</div><div class="val" style="color:var(--danger)">${urgent}</div></div>`;
 
       const sf = $("#engShiftFilter").value, tf = $("#engTradeFilter").value, stf = $("#engStatusFilter").value;
       const rows = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!stf || o.status === stf));
@@ -1289,7 +1315,7 @@
 
       const mBody = $("#mgrTable");
       mBody.innerHTML = filtered.map(o => `<tr data-id="${esc(o.id)}"><td><strong>${esc(o.id)}</strong></td><td>${esc(o.date)} • ${esc(o.shift)}</td><td>${esc(o.source)}</td><td>${esc(normalizeLocation(o.location))}${oooBadge(o.roomStatus)}</td><td>${esc(o.trade)}${o.assetType ? `<span class="sv-asset-sub">${esc(o.assetType)}</span>` : ""}</td><td>${pBadge(o.priority)}</td><td>${esc(o.tech || "—")}</td><td>${sBadge(o.status)}${formatAgeBadge(o)}</td><td style="color:var(--danger);font-weight:700">${o.status === "متوقف" ? esc(o.stopReason || "غير محدد") : "—"}</td><td><button type="button" class="siva-btn siva-btn-sm sv-stop act-del">حذف</button></td></tr>`).join("") || `<tr><td colspan="10" class="siva-muted">لا توجد نتائج</td></tr>`;
-      mBody.querySelectorAll(".act-del").forEach(btn => { const id = btn.closest("tr").dataset.id; btn.onclick = () => deleteOrder(id); });
+      mBody.querySelectorAll(".act-del").forEach(btn => { const id = btn.closest("tr").dataset.id; btn.onclick = () => confirmDeleteOrder(id); });
 
       $("#mgrPartsTable").innerHTML = state.parts.map(p => `<tr><td><strong>${esc(p.id)}</strong></td><td>${esc(p.orderId)}</td><td>${esc(p.partName)}</td><td>${esc(p.qty)}</td><td>${esc(p.trade)}</td><td>${pBadge(p.urgency)}</td><td>${sBadge(p.status)}</td><td>${esc(p.notes || "—")}</td></tr>`).join("") || `<tr><td colspan="8" class="siva-muted">لا توجد طلبات شراء</td></tr>`;
 
