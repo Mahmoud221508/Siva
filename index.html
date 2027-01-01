@@ -10,185 +10,73 @@
 <div id="siva-maintenance-app" dir="rtl">
   <style>
     #siva-maintenance-app {
-      --navy: #202b26;
-      --navy-2: #34443b;
-      --sea: #13865f;
-      --gold: #36b37e;
-      --gold-bright: #8be0b8;
-      --bg: #f1f5f2;
-      --card: #ffffff;
-      --text: #1b2721;
-      --muted: #64736a;
-      --border: #dbe5de;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --ok: #13865f;
-      --ok-bg: #d9f5e7;
-      --ooo: #6d28d9;
-      --ooo-bg: #ede9fe;
-      --wa: #128c7e;
-      --radius: 18px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
-
-      position: relative;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background:
-        radial-gradient(circle at 5% 2%, rgba(19, 134, 95, 0.14), transparent 38%),
-        radial-gradient(circle at 96% 13%, rgba(52, 68, 59, 0.1), transparent 42%),
-        linear-gradient(180deg, #f5f8f6 0%, var(--bg) 100%);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 16px;
-      border-radius: 20px;
-      border: 1px solid rgba(19, 134, 95, 0.2);
-      max-width: 1280px;
-      margin: 12px auto;
-      box-shadow: 0 20px 46px rgba(7, 29, 49, 0.13);
+      --navy: #202b26; --navy-2: #34443b; --sea: #13865f; --gold: #36b37e; --gold-bright: #8be0b8;
+      --bg: #f1f5f2; --card: #ffffff; --text: #1b2721; --muted: #64736a; --border: #dbe5de;
+      --danger: #b91c1c; --danger-bg: #fee2e2; --warn: #b45309; --warn-bg: #fef3c7;
+      --ok: #13865f; --ok-bg: #d9f5e7; --ooo: #6d28d9; --ooo-bg: #ede9fe; --wa: #128c7e;
+      --radius: 18px; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
+      position: relative; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at 5% 2%, rgba(19, 134, 95, 0.14), transparent 38%), radial-gradient(circle at 96% 13%, rgba(52, 68, 59, 0.1), transparent 42%), linear-gradient(180deg, #f5f8f6 0%, var(--bg) 100%);
+      color: var(--text); line-height: 1.55; padding: 16px; border-radius: 20px; border: 1px solid rgba(19, 134, 95, 0.2);
+      max-width: 1280px; margin: 12px auto; box-shadow: 0 20px 46px rgba(7, 29, 49, 0.13);
     }
-
-    #siva-maintenance-app *, #siva-maintenance-app *::before, #siva-maintenance-app *::after {
-      box-sizing: border-box;
-    }
-
+    #siva-maintenance-app *, #siva-maintenance-app *::before, #siva-maintenance-app *::after { box-sizing: border-box; }
     #siva-maintenance-app > * { position: relative; z-index: 1; }
-
-    .siva-gate {
-      max-width: 430px; margin: 40px auto; background: var(--card);
-      border: 1px solid var(--border); border-top: 4px solid var(--sea);
-      border-radius: 18px; padding: 24px; text-align: center;
-      box-shadow: 0 16px 36px rgba(27, 55, 41, 0.14);
-    }
+    .siva-gate { max-width: 430px; margin: 40px auto; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sea); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 16px 36px rgba(27, 55, 41, 0.14); }
     .siva-gate h2 { margin: 0 0 6px; color: var(--navy); font-size: 20px; }
-    .siva-gate input {
-      width: 100%; padding: 11px 13px; border: 1px solid var(--border);
-      border-radius: 10px; margin: 12px 0 8px; font-size: 15px; text-align: center;
-    }
-
-    .siva-top {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(125deg, #17211c, #26382e 58%, #176b4e);
-      color: #fff; border-radius: var(--radius); padding: 18px 20px;
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
-      margin-bottom: 12px; border-bottom: 3px solid var(--gold);
-      box-shadow: 0 14px 30px rgba(23, 80, 58, 0.24);
-    }
-    .siva-top::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.11) 50%, transparent 70%);
-      transform: translateX(-120%);
-      pointer-events: none;
-    }
-    .siva-top:hover::after { animation: fxSheen 1.15s var(--ease-out); }
-
+    .siva-gate input { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 8px; font-size: 15px; text-align: center; }
+    .siva-top { position: relative; overflow: hidden; background: linear-gradient(125deg, #17211c, #26382e 58%, #176b4e); color: #fff; border-radius: var(--radius); padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 3px solid var(--gold); box-shadow: 0 14px 30px rgba(23, 80, 58, 0.24); }
     .siva-brand { display: flex; align-items: center; gap: 12px; }
-    .siva-emblem {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: rgba(139, 224, 184, 0.14); border: 1px solid rgba(139, 224, 184, 0.72);
-      display: grid; place-items: center; color: #b8f1d2; font-weight: 900; font-size: 15px; flex-shrink: 0;
-      box-shadow: inset 0 0 18px rgba(139, 224, 184, 0.16);
-    }
+    .siva-emblem { width: 52px; height: 52px; border-radius: 14px; background: rgba(139, 224, 184, 0.14); border: 1px solid rgba(139, 224, 184, 0.72); display: grid; place-items: center; color: #b8f1d2; font-weight: 900; font-size: 15px; flex-shrink: 0; }
     .siva-brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
     .siva-brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.86); }
-
     .siva-nav { display: flex; gap: 7px; flex-wrap: wrap; }
-    .siva-tab {
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12);
-      color: #fff; padding: 10px 14px; min-height: 40px; border-radius: 11px;
-      cursor: pointer; font-size: 13px; font-weight: 700; white-space: nowrap;
-      backdrop-filter: blur(4px);
-    }
-    .siva-tab.active {
-      background: linear-gradient(135deg, #b8f1d2, #62d39b);
-      color: #173326; border-color: #b8f1d2;
-      box-shadow: 0 6px 18px rgba(98, 211, 155, 0.35);
-    }
-
-    .sv-ribbon {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      background: linear-gradient(110deg, #202b26, #2d3d34);
-      color: #e6f1f8; border-radius: 12px; padding: 9px 14px; margin-bottom: 16px; font-size: 12px;
-      box-shadow: 0 6px 18px rgba(23, 33, 28, 0.14);
-    }
-    .sv-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.1); font-weight: 700;
-      transition: background-color .2s ease, transform .2s ease;
-    }
-    .sv-pill:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
+    .siva-tab { border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12); color: #fff; padding: 10px 14px; min-height: 40px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .siva-tab.active { background: linear-gradient(135deg, #b8f1d2, #62d39b); color: #173326; border-color: #b8f1d2; }
+    .sv-ribbon { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: linear-gradient(110deg, #202b26, #2d3d34); color: #e6f1f8; border-radius: 12px; padding: 9px 14px; margin-bottom: 16px; font-size: 12px; }
+    .sv-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-weight: 700; }
     .sv-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
-
     .sx-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 16px; }
-    .sx-map div {
-      border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 800;
-      color: #fff; background: #13865f; transition: background .45s ease, transform .22s var(--ease-out), box-shadow .22s ease;
-      box-shadow: 0 4px 10px rgba(19, 134, 95, 0.16); cursor: pointer;
-    }
-    .sx-map div:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18); }
+    .sx-map div { border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 800; color: #fff; background: #13865f; cursor: pointer; }
     .sx-map .stop, .sx-wall .stop { background: #b45309; }
     .sx-map .ooo, .sx-wall .ooo { background: var(--ooo); }
     .sx-map .urg, .sx-wall .urg { background: #b91c1c; }
     .sx-map .open { background: #47645a; }
-    .sx-map small { display: block; font-size: 10px; font-weight: 700; opacity: 0.92; margin-top: 2px; }
-
+    .sx-map small { display: block; font-size: 10px; margin-top: 2px; }
     .sx-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 14px; font-size: 11px; font-weight: 700; color: var(--muted); }
     .sx-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .sx-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
     .sx-pop { position: fixed; z-index: 99980; left: 50%; width: min(90vw, 360px); padding: 16px; border-radius: 14px; text-align: center; font: 800 16px system-ui; color: #fff; direction: rtl; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28); }
-    .sx-urg { top: 14px; transform: translateX(-50%); background: linear-gradient(135deg, #b91c1c, #dc2626); animation: sxDrop .48s var(--ease-spring); }
-    .sx-done { top: 38%; background: #fff; color: #0e704c; border: 5px double #0e704c; animation: sxStamp .48s var(--ease-out) forwards; }
-    .sx-wall { position: fixed; inset: 0; z-index: 99970; background: radial-gradient(circle at top, #23382d, #17211c 70%); color: #fff; overflow: auto; padding: 20px; direction: rtl; font-family: system-ui; animation: fxFade .25s ease; }
-    .sx-wall div { background: #34443b; border-radius: 14px; padding: 18px; margin: 10px 0; font-size: 26px; font-weight: 800; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
-
+    .sx-urg { top: 14px; transform: translateX(-50%); background: linear-gradient(135deg, #b91c1c, #dc2626); }
+    .sx-done { top: 38%; transform: translateX(-50%); background: #fff; color: #0e704c; border: 5px double #0e704c; }
+    .sx-wall { position: fixed; inset: 0; z-index: 99970; background: radial-gradient(circle at top, #23382d, #17211c 70%); color: #fff; overflow: auto; padding: 20px; direction: rtl; }
+    .sx-wall div { background: #34443b; border-radius: 14px; padding: 18px; margin: 10px 0; font-size: 24px; font-weight: 800; }
     .siva-panel { display: none; }
-    .siva-panel.active { display: block; animation: siva-panel-in 280ms var(--ease-out) both; }
+    .siva-panel.active { display: block; }
     .siva-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .siva-kpi { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--sea); border-radius: var(--radius); padding: 14px; box-shadow: 0 4px 14px rgba(19, 134, 95, 0.06); }
+    .siva-kpi { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--sea); border-radius: var(--radius); padding: 14px; }
     .siva-kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .siva-kpi .val { font-size: 25px; font-weight: 900; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
-
-    .siva-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(19, 134, 95, 0.06); }
+    .siva-kpi .val { font-size: 25px; font-weight: 900; color: var(--navy); margin-top: 4px; }
+    .siva-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
     .siva-card-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .siva-card h2 { margin: 0; font-size: 16px; color: var(--navy); font-weight: 800; }
-
     .siva-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
     .siva-field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
-    .siva-field input, .siva-field select, .siva-field textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 14px; background: #fff; color: var(--text);
-      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
-    }
+    .siva-field input, .siva-field select, .siva-field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; color: var(--text); }
     .siva-field textarea { min-height: 76px; resize: vertical; }
-
-    .siva-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: none; border-radius: 10px; padding: 10px 16px; min-height: 40px;
-      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .siva-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .siva-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 10px; padding: 10px 16px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .siva-btn-navy { background: linear-gradient(135deg, #202b26, #34443b); color: #fff; }
     .siva-btn-gold, .siva-btn-ok { background: linear-gradient(135deg, #169768, #0d7652); color: #fff; }
     .siva-btn-wa { background: var(--wa); color: #fff; }
     .siva-btn-ghost { background: #fff; color: var(--navy); border: 1px solid var(--border); }
     .siva-btn-sm { padding: 6px 10px; min-height: 34px; font-size: 12px; border-radius: 8px; }
     .sv-stop { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.25); }
-
-    .siva-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
-    .siva-toolbar input, .siva-toolbar select { min-width: 145px; flex: 1 1 145px; padding: 9px 12px; min-height: 38px; border: 1px solid var(--border); border-radius: 10px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
-
+    .siva-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .siva-toolbar input, .siva-toolbar select { min-width: 145px; flex: 1 1 145px; padding: 9px 12px; min-height: 38px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
     .siva-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
     .siva-table-wrap table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 13px; }
-    .siva-table-wrap th, .siva-table-wrap td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; transition: background-color .2s ease; }
+    .siva-table-wrap th, .siva-table-wrap td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     .siva-table-wrap th { background: #edf5ef; color: #25372d; font-weight: 800; white-space: nowrap; }
-
     .siva-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
     .bg-urgent { background: var(--danger-bg); color: var(--danger); }
     .bg-normal { background: #dcf4e8; color: #116443; }
@@ -198,37 +86,31 @@
     .bg-done { background: #d9f5e7; color: #0e704c; }
     .bg-stop { background: var(--danger-bg); color: var(--danger); }
     .bg-ooo { background: var(--ooo-bg); color: var(--ooo); margin-top: 3px; }
-
     .sv-age { display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #fef3c7; color: #92400e; }
     .sv-age.late { background: #fee2e2; color: #991b1b; }
-
     .sv-reason-tag { display: block; margin-top: 4px; font-size: 11px; color: var(--danger); font-weight: 700; cursor: pointer; text-decoration: underline dotted; }
     .sv-asset-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .siva-lock { max-width: 440px; margin: 20px auto; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sea); border-radius: 16px; padding: 22px; text-align: center; box-shadow: 0 12px 28px rgba(19, 134, 95, 0.1); }
+    .siva-lock { max-width: 440px; margin: 20px auto; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sea); border-radius: 16px; padding: 22px; text-align: center; }
     .siva-lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-size: 14px; text-align: center; }
     .siva-err { color: var(--danger); font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 8px; }
     .siva-report { border: 1px solid var(--border); border-right: 4px solid var(--sea); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #fbfdfb; }
     .siva-report-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .siva-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
     .sv-dash { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
-    .sv-ring { width: 126px; height: 126px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 8px 22px rgba(19, 134, 95, 0.16); }
-    .sv-ring b { width: 94px; height: 94px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 22px; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .sv-ring { width: 126px; height: 126px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+    .sv-ring b { width: 94px; height: 94px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 22px; color: var(--navy); }
     .sv-bars { flex: 1; min-width: 220px; }
     .sv-bar { display: grid; grid-template-columns: 105px 1fr 34px; gap: 8px; align-items: center; font-size: 12px; margin: 7px 0; }
     .sv-bar > div { background: #e6efe9; border-radius: 9px; overflow: hidden; }
     .sv-bar i { display: block; height: 10px; border-radius: 9px; background: linear-gradient(270deg, #16865f, #8be0b8); }
-
-    .sv-toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 99999; background: #202b26; color: #fff; border-bottom: 3px solid #55c994; padding: 11px 20px; border-radius: 12px; font: 700 13px system-ui; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); }
-    .sv-modal-backdrop { position: fixed; inset: 0; background: rgba(6, 24, 41, 0.58); backdrop-filter: blur(3px); z-index: 99990; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .sv-modal { background: #fff; border-radius: 16px; border-top: 4px solid var(--sea); padding: 20px; width: 100%; max-width: 420px; box-shadow: 0 24px 48px rgba(6, 24, 41, 0.28); }
+    .sv-toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 99999; background: #202b26; color: #fff; border-bottom: 3px solid #55c994; padding: 11px 20px; border-radius: 12px; font: 700 13px system-ui; }
+    .sv-modal-backdrop { position: fixed; inset: 0; background: rgba(6, 24, 41, 0.58); z-index: 99990; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .sv-modal { background: #fff; border-radius: 16px; border-top: 4px solid var(--sea); padding: 20px; width: 100%; max-width: 420px; }
     .sv-modal select, .sv-modal input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; margin-top: 8px; font-size: 13px; }
     .sv-modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
-
     .siva-muted { color: var(--muted); font-size: 12px; }
     .siva-mt { margin-top: 12px; }
     .siva-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
     @media (max-width: 640px) {
       #siva-maintenance-app .siva-table-wrap table { min-width: 0; }
       #siva-maintenance-app thead { display: none; }
@@ -236,67 +118,9 @@
       #siva-maintenance-app tr { border: 1px solid #dbe5de; border-radius: 12px; margin: 8px; }
       #siva-maintenance-app td[data-label]::before { content: attr(data-label) ": "; font-weight: 800; color: #64736a; }
     }
-
-    @keyframes siva-panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes sxDrop { from { transform: translate(-50%, -120px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
-    @keyframes sxStamp { from { transform: translate(-50%, 0) scale(2.1) rotate(-8deg); opacity: 0; } to { transform: translate(-50%, 0) scale(1) rotate(-8deg); opacity: 1; } }
   </style>
 
-  <style id="sv-fx">
-    #siva-maintenance-app::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      z-index: 99995;
-      background: linear-gradient(90deg, #13865f, #8be0b8, #36b37e);
-      transform-origin: right;
-      animation: fxProgress 1.1s var(--ease-out) both;
-      pointer-events: none;
-    }
-    #siva-maintenance-app .siva-gate { animation: fxPop .6s var(--ease-spring) both; }
-    #siva-maintenance-app .siva-gate .siva-emblem { background: #17352a; animation: fxFloat 3.2s ease-in-out infinite; }
-    #siva-maintenance-app .siva-panel.active :is(.siva-card, .siva-lock) { animation: fxUp .45s var(--ease-out) backwards; }
-    #siva-maintenance-app .siva-panel.active .siva-card:nth-of-type(2) { animation-delay: .07s; }
-    #siva-maintenance-app .siva-panel.active .siva-card:nth-of-type(n+3) { animation-delay: .14s; }
-    #siva-maintenance-app :is(.siva-card, .siva-kpi, .siva-report, .siva-btn, .siva-tab) { transition: transform .2s var(--ease-out), box-shadow .22s var(--ease-out), filter .2s ease, background-color .2s ease; }
-    #siva-maintenance-app :is(.siva-kpi, .siva-report):hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(19, 134, 95, .15); }
-    #siva-maintenance-app :is(.siva-btn, .siva-tab):hover:not(:disabled) { transform: translateY(-1.5px); filter: brightness(1.06); box-shadow: 0 6px 14px rgba(19, 134, 95, .18); }
-    #siva-maintenance-app :is(.siva-btn, .siva-tab):active:not(:disabled) { transform: scale(.97); }
-    #siva-maintenance-app :is(input, select, textarea):focus-visible { outline: none; border-color: #15976a; box-shadow: 0 0 0 3px rgba(21, 151, 106, .18); }
-    #siva-maintenance-app tbody tr:hover td { background: #eef9f2; }
-    #siva-maintenance-app tr.fx-new td { animation: fxFlash 2s ease; }
-    #siva-maintenance-app .sx-map div.fx-room-in { animation: fxRoomIn .42s var(--ease-spring) backwards; }
-    #siva-maintenance-app .sx-map div.ooo { animation: fxOooPulse 2.8s ease-in-out infinite; }
-    #siva-maintenance-app .bg-urgent { animation: fxUrgentSoft 2.1s ease-in-out infinite; }
-    #siva-maintenance-app .sv-dot { animation: fxPing 2.2s infinite; }
-    #siva-maintenance-app .sv-ring.fx-spin { animation: fxSpin .75s var(--ease-out); }
-    #siva-maintenance-app .sv-ring.fx-spin b { animation: fxSpin .75s var(--ease-out) reverse; }
-    #siva-maintenance-app .sv-bar i { transform-origin: right; animation: fxGrow .72s var(--ease-out); }
-    #siva-maintenance-app .fx-shake { animation: fxShake .35s; }
-    .sv-modal-backdrop { animation: fxFade .2s; }
-    .sv-modal { animation: fxPop .3s var(--ease-spring); }
-    .sv-toast { animation: fxToastIn .28s var(--ease-spring); }
-    @keyframes fxProgress { from { transform: scaleX(0); opacity: 1; } 85% { opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
-    @keyframes fxSheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
-    @keyframes fxPop { from { opacity: 0; transform: scale(.92) translateY(14px); } }
-    @keyframes fxFloat { 50% { transform: translateY(-5px); } }
-    @keyframes fxUp { from { opacity: 0; transform: translateY(16px); } }
-    @keyframes fxRoomIn { from { opacity: 0; transform: scale(.86) translateY(8px); } }
-    @keyframes fxOooPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.35); } 50% { box-shadow: 0 0 0 6px rgba(109, 40, 217, 0); } }
-    @keyframes fxFlash { 0%, 35% { background: #b7efd0; } }
-    @keyframes fxUrgentSoft { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .72; transform: scale(.985); } }
-    @keyframes fxPing { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } }
-    @keyframes fxSpin { from { transform: rotate(-160deg) scale(.86); } }
-    @keyframes fxGrow { from { transform: scaleX(0); } }
-    @keyframes fxFade { from { opacity: 0; } }
-    @keyframes fxToastIn { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
-    @keyframes fxShake { 25% { transform: translateX(7px); } 75% { transform: translateX(-7px); } }
-    @media (prefers-reduced-motion: reduce) { #siva-maintenance-app *, #siva-maintenance-app::before, .sv-modal, .sv-toast, .sx-pop, .sx-map div { animation: none !important; transition: none !important; } }
-    @media print { #siva-maintenance-app *, #siva-maintenance-app::before { animation: none !important; } }
-  </style>
-
-  <!-- شاشة قفل الصفحة -->
+  <!-- شاشة قفل الصفحة الخارجية (محفوظة كما طلبت) -->
   <form id="pageGate" class="siva-gate">
     <div class="siva-emblem" style="margin:0 auto 12px">SIVA</div>
     <h2>دخول نظام سيفا جراند بيتش</h2>
@@ -351,93 +175,25 @@
         </div>
         <form id="orderForm">
           <div class="siva-grid">
-            <div class="siva-field">
-              <label for="source">مصدر الطلب</label>
-              <select id="source" required>
-                <option value="هاوس كيبنج">هاوس كيبنج</option>
-                <option value="ريسبشن">ريسبشن</option>
-                <option value="أوردر تيكر">أوردر تيكر</option>
-                <option value="ديوتي">ديوتي</option>
-              </select>
-            </div>
-            <div class="siva-field">
-              <label for="shift">الوردية</label>
-              <select id="shift" required>
-                <option value="صباحي">صباحي</option>
-                <option value="مسائي">مسائي</option>
-                <option value="ليلي">ليلي</option>
-              </select>
-            </div>
-            <div class="siva-field">
-              <label for="location">رقم الغرفة / المكان</label>
-              <input id="location" list="sivaAreaList" placeholder="مثال: 312 أو Room 312 أو المطبخ..." required />
-              <datalist id="sivaAreaList"></datalist>
-            </div>
-            <div class="siva-field">
-              <label for="roomStatus">حالة الغرفة</label>
-              <select id="roomStatus">
-                <option value="شاغرة">شاغرة (Vacant)</option>
-                <option value="مشغولة">مشغولة (Occupied)</option>
-                <option value="مغلقة صيانة">مغلقة صيانة (OOO)</option>
-              </select>
-            </div>
-            <div class="siva-field">
-              <label for="trade">التخصص الرئيسي</label>
-              <select id="trade" required>
-                <option value="كهرباء">كهرباء</option>
-                <option value="تبريد وتكييف">تبريد وتكييف</option>
-                <option value="نجارة">نجارة</option>
-                <option value="نقاشة">نقاشة</option>
-                <option value="لحام">لحام</option>
-                <option value="عمالة">عمالة</option>
-              </select>
-            </div>
-            <div class="siva-field">
-              <label for="assetType">نوع المعدة / الأصل (اختياري)</label>
-              <input id="assetType" list="sivaAssetList" placeholder="مثال: تكييف سبليت / آيس ميكر / هود..." />
-              <datalist id="sivaAssetList"></datalist>
-            </div>
-            <div class="siva-field">
-              <label for="priority">الأولوية</label>
-              <select id="priority">
-                <option value="عادي">عادي</option>
-                <option value="طارئ">طارئ</option>
-                <option value="مجدول">مجدول</option>
-              </select>
-            </div>
+            <div class="siva-field"><label for="source">مصدر الطلب</label><select id="source" required><option value="هاوس كيبنج">هاوس كيبنج</option><option value="ريسبشن">ريسبشن</option><option value="أوردر تيكر">أوردر تيكر</option><option value="ديوتي">ديوتي</option></select></div>
+            <div class="siva-field"><label for="shift">الوردية</label><select id="shift" required><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select></div>
+            <div class="siva-field"><label for="location">رقم الغرفة / المكان</label><input id="location" list="sivaAreaList" placeholder="مثال: 312 أو Room 312 أو المطبخ..." required /><datalist id="sivaAreaList"></datalist></div>
+            <div class="siva-field"><label for="roomStatus">حالة الغرفة</label><select id="roomStatus"><option value="شاغرة">شاغرة (Vacant)</option><option value="مشغولة">مشغولة (Occupied)</option><option value="مغلقة صيانة">مغلقة صيانة (OOO)</option></select></div>
+            <div class="siva-field"><label for="trade">التخصص الرئيسي</label><select id="trade" required><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select></div>
+            <div class="siva-field"><label for="assetType">نوع المعدة / الأصل (اختياري)</label><input id="assetType" list="sivaAssetList" placeholder="مثال: تكييف سبليت / آيس ميكر / هود..." /><datalist id="sivaAssetList"></datalist></div>
+            <div class="siva-field"><label for="priority">الأولوية</label><select id="priority"><option value="عادي">عادي</option><option value="طارئ">طارئ</option><option value="مجدول">مجدول</option></select></div>
           </div>
-          <div class="siva-field siva-mt">
-            <label for="description">وصف العطل / المطلوب</label>
-            <textarea id="description" required></textarea>
-          </div>
-          <div class="siva-actions siva-mt">
-            <button type="submit" class="siva-btn siva-btn-navy">إرسال الأوردر الآن</button>
-            <button type="reset" class="siva-btn siva-btn-ghost">تفريغ</button>
-          </div>
+          <div class="siva-field siva-mt"><label for="description">وصف العطل / المطلوب</label><textarea id="description" required></textarea></div>
+          <div class="siva-actions siva-mt"><button type="submit" class="siva-btn siva-btn-navy">إرسال الأوردر الآن</button><button type="reset" class="siva-btn siva-btn-ghost">تفريغ</button></div>
         </form>
       </div>
 
       <div class="siva-card">
         <div class="siva-card-head">
           <h2>متابعة الأوردرات المرسلة</h2>
-          <select id="reqSourceFilter" aria-label="تصفية حسب المصدر" style="width:auto;min-width:160px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
-            <option value="">كل المصادر</option>
-            <option value="هاوس كيبنج">هاوس كيبنج</option>
-            <option value="ريسبشن">ريسبشن</option>
-            <option value="أوردر تيكر">أوردر تيكر</option>
-            <option value="ديوتي">ديوتي</option>
-          </select>
+          <select id="reqSourceFilter" aria-label="تصفية حسب المصدر" style="width:auto;min-width:160px;padding:8px 10px;border:1px solid var(--border);border-radius:9px"><option value="">كل المصادر</option><option value="هاوس كيبنج">هاوس كيبنج</option><option value="ريسبشن">ريسبشن</option><option value="أوردر تيكر">أوردر تيكر</option><option value="ديوتي">ديوتي</option></select>
         </div>
-        <div class="siva-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>رقم الأوردر</th><th>المصدر</th><th>الموقع / حالة الغرفة</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الحالة</th><th>الفني</th>
-              </tr>
-            </thead>
-            <tbody id="reqTable"></tbody>
-          </table>
-        </div>
+        <div class="siva-table-wrap"><table><thead><tr><th>رقم الأوردر</th><th>المصدر</th><th>الموقع / حالة الغرفة</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الحالة</th><th>الفني</th></tr></thead><tbody id="reqTable"></tbody></table></div>
       </div>
     </section>
 
@@ -468,71 +224,23 @@
             <select id="engStatusFilter"><option value="">كل الحالات</option><option value="جديد">جديد</option><option value="جاري العمل">جاري العمل</option><option value="متوقف">متوقف</option><option value="تم الإنجاز">تم الإنجاز</option></select>
           </div>
           <datalist id="sivaTechList"></datalist>
-          <div class="siva-table-wrap">
-            <table>
-              <thead>
-                <tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr>
-              </thead>
-              <tbody id="engTable"></tbody>
-            </table>
-          </div>
+          <div class="siva-table-wrap"><table><thead><tr><th>الأوردر</th><th>الوردية / المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>توجيه لفني / عامل</th><th>الحالة وسبب الإيقاف</th><th>إجراء</th></tr></thead><tbody id="engTable"></tbody></table></div>
         </div>
 
         <div class="siva-card">
-          <div class="siva-card-head">
-            <h2>طلبات شراء قطع الغيار — مهندس الوردية</h2>
-            <span class="siva-muted">إضافة طلب مباشر مع ملاحظات واعتماد</span>
-          </div>
+          <div class="siva-card-head"><h2>طلبات شراء قطع الغيار — مهندس الوردية</h2><span class="siva-muted">إضافة طلب مباشر مع ملاحظات واعتماد</span></div>
           <form id="engPartsForm">
             <div class="siva-grid">
-              <div class="siva-field">
-                <label for="engPartOrderId">رقم الأوردر المرتبط (اختياري)</label>
-                <input id="engPartOrderId" placeholder="مثال: SIVA-1001" />
-              </div>
-              <div class="siva-field">
-                <label for="engPartName">اسم / رقم قطعة الغيار</label>
-                <input id="engPartName" required placeholder="مثال: كباستور 45uF / رومان بلي" />
-              </div>
-              <div class="siva-field">
-                <label for="engPartQty">الكمية</label>
-                <input id="engPartQty" type="number" min="1" value="1" required />
-              </div>
-              <div class="siva-field">
-                <label for="engPartTrade">التخصص</label>
-                <select id="engPartTrade">
-                  <option value="كهرباء">كهرباء</option>
-                  <option value="تبريد وتكييف">تبريد وتكييف</option>
-                  <option value="نجارة">نجارة</option>
-                  <option value="نقاشة">نقاشة</option>
-                  <option value="لحام">لحام</option>
-                  <option value="عمالة">عمالة</option>
-                </select>
-              </div>
-              <div class="siva-field">
-                <label for="engPartUrgency">الأولوية</label>
-                <select id="engPartUrgency">
-                  <option value="عادي">عادي</option>
-                  <option value="طارئ">طارئ</option>
-                  <option value="مجدول">مجدول</option>
-                </select>
-              </div>
+              <div class="siva-field"><label for="engPartOrderId">رقم الأوردر المرتبط (اختياري)</label><input id="engPartOrderId" placeholder="مثال: SIVA-1001" /></div>
+              <div class="siva-field"><label for="engPartName">اسم / رقم قطعة الغيار</label><input id="engPartName" required placeholder="مثال: كباستور 45uF / رومان بلي" /></div>
+              <div class="siva-field"><label for="engPartQty">الكمية</label><input id="engPartQty" type="number" min="1" value="1" required /></div>
+              <div class="siva-field"><label for="engPartTrade">التخصص</label><select id="engPartTrade"><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select></div>
+              <div class="siva-field"><label for="engPartUrgency">الأولوية</label><select id="engPartUrgency"><option value="عادي">عادي</option><option value="طارئ">طارئ</option><option value="مجدول">مجدول</option></select></div>
             </div>
-            <div class="siva-field siva-mt">
-              <label for="engPartNotes">ملاحظات الشراء</label>
-              <textarea id="engPartNotes" placeholder="الموديل، المورد المقترح، أو ملاحظات التسليم..."></textarea>
-            </div>
-            <div class="siva-actions siva-mt">
-              <button type="submit" class="siva-btn siva-btn-gold">إضافة طلب شراء</button>
-            </div>
+            <div class="siva-field siva-mt"><label for="engPartNotes">ملاحظات الشراء</label><textarea id="engPartNotes"></textarea></div>
+            <div class="siva-actions siva-mt"><button type="submit" class="siva-btn siva-btn-gold">إضافة طلب شراء</button></div>
           </form>
-          <div class="siva-table-wrap siva-mt">
-            <table>
-              <thead>
-                <tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الحالة</th><th>الملاحظات</th><th>إجراء</th></tr>
-              </thead>
-              <tbody id="engPartsTable"></tbody>
-            </table>
-          </div>
+          <div class="siva-table-wrap siva-mt"><table><thead><tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الحالة</th><th>الملاحظات</th><th>إجراء</th></tr></thead><tbody id="engPartsTable"></tbody></table></div>
         </div>
 
         <div class="siva-card">
@@ -584,27 +292,17 @@
             <select id="mgrShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
             <select id="mgrTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
           </div>
-          <div class="siva-table-wrap">
-            <table>
-              <thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead>
-              <tbody id="mgrTable"></tbody>
-            </table>
-          </div>
+          <div class="siva-table-wrap"><table><thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead><tbody id="mgrTable"></tbody></table></div>
         </div>
 
         <div class="siva-card">
           <h2>طلبات شراء قطع الغيار</h2>
-          <div class="siva-table-wrap">
-            <table>
-              <thead><tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الملاحظات</th></tr></thead>
-              <tbody id="mgrPartsTable"></tbody>
-            </table>
-          </div>
+          <div class="siva-table-wrap"><table><thead><tr><th>رقم الطلب</th><th>الأوردر</th><th>القطعة</th><th>الكمية</th><th>التخصص</th><th>الأولوية</th><th>الحالة</th><th>الملاحظات</th></tr></thead><tbody id="mgrPartsTable"></tbody></table></div>
         </div>
 
         <div class="siva-card">
           <h2>سجل الغرف والأعطال المتكررة</h2>
-          <p class="siva-muted">المتكرر: 3 أعطال أو أكثر من نفس التخصص في آخر 30 يوم (مع توحيد أرقام الغرف تلقائيًا)</p>
+          <p class="siva-muted">المتكرر: 3 أعطال أو أكثر من نفس التخصص في آخر 30 يوم</p>
           <div id="repeatChips" class="siva-chips"></div>
           <input id="repeatRoomInput" placeholder="رقم الغرفة أو المكان (مثال: 312 أو Room 312)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:10px 0" />
           <div id="repeatRoomList"></div>
@@ -621,9 +319,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, runTransaction, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, runTransaction, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "PUT_API_KEY",
@@ -635,22 +331,16 @@
     };
 
     const PAGE_PASS = "8795";
-    const PANEL_PINS = {
-      engineer: "8795@#",
-      manager:  "8795@#$"
-    };
-
+    const PANEL_PINS = { engineer: "8795@#", manager: "8795@#$" };
     const SERVICE_ACCOUNTS = {
       engineer: { email: "engineer@siva.local", password: PANEL_PINS.engineer },
       manager:  { email: "manager@siva.local",  password: PANEL_PINS.manager }
     };
-
     const WA_PHONE = "201101115851";
     const CACHE_KEY = "siva_grand_pin_cache_v8795";
 
     const root = document.getElementById("siva-maintenance-app");
     const $ = s => root.querySelector(s);
-
     const defaultTechs = ["فني كهرباء - مناوب", "فني تبريد وتكييف - مناوب", "فني نجارة - مناوب", "فني نقاشة - مناوب", "فني لحام - مناوب", "عامل خدمات - مناوب"];
     const publicAreas = ["المطبخ الرئيسي", "اللوبي والاستقبال", "المطعم الرئيسي", "حمام السباحة (Pool)", "الجيم والسبا", "المغسلة (Laundry)", "الشاطئ والبار", "ممر الأدوار", "غرفة الكهرباء", "غرفة المضخات"];
     const assetTypes = ["تكييف سبليت", "تكييف مركزي / تشيلر", "ثلاجة عرض", "فريزر", "آيس ميكر (صانعة ثلج)", "هود (شفاط مطبخ)", "غرفة تبريد", "غرفة تجميد", "سخان مياه", "لوحة كهرباء / إضاءة", "مضخة / سباكة", "باب / قفل / نجارة"];
@@ -658,21 +348,17 @@
     function normalizeLocation(raw) {
       const cleaned = String(raw || "").trim().replace(/\s+/g, " ");
       if (!cleaned) return "";
-      const roomMatch = cleaned.match(/^(?:غرفة|غرفه|غ\.?|room|rm\.?|r)?\s*#?\s*(\d{1,4}[a-zA-Z]?)$/i);
-      if (roomMatch) return `غرفة ${roomMatch[1].toUpperCase()}`;
-      return cleaned;
+      const m = cleaned.match(/^(?:غرفة|غرفه|غ\.?|room|rm\.?|r)?\s*#?\s*(\d{1,4}[a-zA-Z]?)$/i);
+      return m ? `غرفة ${m[1].toUpperCase()}` : cleaned;
     }
 
     let state = { counter: 1000, partCounter: 100, orders: [], parts: [], reports: [], technicians: [...defaultTechs] };
     let unlocked = { engineer: false, manager: false };
-    let activeRole = null;
+    let activeRole = "engineer";
     let unsubs = [];
-    let audioCtx = null, soundMuted = false;
-    const alertedUrgentIds = new Set();
-    const prevOrderStatus = new Map();
+    let audioCtx = null, soundMuted = false, wallEl = null;
+    const alertedUrgentIds = new Set(), prevOrderStatus = new Map();
     let urgentBaselineReady = false;
-    const lastAnimatedKpi = {};
-    let wallEl = null;
 
     let app = null, auth = null, db = null, firebaseReady = false;
     try {
@@ -686,58 +372,39 @@
     } catch {}
 
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-
     const toast = (msg, ms = 2600) => {
       document.querySelectorAll(".sv-toast").forEach(el => el.remove());
-      const t = document.createElement("div");
-      t.className = "sv-toast";
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), ms);
+      const t = document.createElement("div"); t.className = "sv-toast"; t.textContent = msg;
+      document.body.appendChild(t); setTimeout(() => t.remove(), ms);
     };
-
     const popAlert = (cls, text) => {
       document.querySelectorAll(".sx-pop." + cls).forEach(n => n.remove());
-      const d = document.createElement("div");
-      d.className = "sx-pop " + cls;
-      d.textContent = text;
-      document.body.appendChild(d);
-      setTimeout(() => d.remove(), cls === "sx-urg" ? 5500 : 1800);
+      const d = document.createElement("div"); d.className = "sx-pop " + cls; d.textContent = text;
+      document.body.appendChild(d); setTimeout(() => d.remove(), cls === "sx-urg" ? 5500 : 1800);
     };
-
     const explainDbError = err => {
       const code = err?.code || "";
-      if (code === "permission-denied") return "صلاحيات قاعدة البيانات غير كافية لهذا الدور";
-      if (code === "unavailable" || !navigator.onLine) return "تعذر الوصول للقاعدة بسبب انقطاع الشبكة";
+      if (code === "permission-denied") return "صلاحيات Firestore رفضت العملية — تأكد من users/{uid}.role";
+      if (code === "unavailable" || !navigator.onLine) return "تعذر الوصول لـ Firestore بسبب الشبكة";
       return code ? `تعذر الحفظ (${code})` : "تعذر إتمام العملية";
     };
 
     function unlockAudio() {
       if (soundMuted) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-      } catch {}
+      try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch {}
     }
-
     function playUrgentBeep() {
       if (soundMuted || !audioCtx) return;
       try {
         [0, 0.35, 0.7].forEach(d => {
           const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + d;
-          o.frequency.value = 880;
-          g.gain.setValueAtTime(0.28, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-          o.connect(g).connect(audioCtx.destination);
-          o.start(t);
-          o.stop(t + 0.3);
+          o.frequency.value = 880; g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + 0.3);
         });
       } catch {}
     }
-
     function formatAgeBadge(order) {
-      if (!order.createdAt || order.status === "تم الإنجاز") return "";
-      if (order.priority !== "طارئ" && order.status !== "متوقف") return "";
+      if (!order.createdAt || order.status === "تم الإنجاز" || (order.priority !== "طارئ" && order.status !== "متوقف")) return "";
       const mins = Math.max(0, Math.floor((Date.now() - Number(order.createdAt)) / 60000));
       const label = mins < 60 ? `منذ ${mins} د` : `منذ ${Math.floor(mins / 60)} س`;
       const isLate = (order.priority === "طارئ" && mins >= 30) || (order.status === "متوقف" && mins >= 120);
@@ -748,49 +415,33 @@
       if (firebaseReady) return;
       try {
         const p = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        if (!p) return;
-        state = {
-          counter: Number(p.counter) || 1000,
-          partCounter: Number(p.partCounter) || 100,
-          orders: Array.isArray(p.orders) ? p.orders : [],
-          parts: Array.isArray(p.parts) ? p.parts : [],
+        if (p) state = {
+          counter: Number(p.counter) || 1000, partCounter: Number(p.partCounter) || 100,
+          orders: Array.isArray(p.orders) ? p.orders : [], parts: Array.isArray(p.parts) ? p.parts : [],
           reports: Array.isArray(p.reports) ? p.reports : [],
           technicians: Array.isArray(p.technicians) && p.technicians.length ? [...new Set(p.technicians)] : [...defaultTechs]
         };
       } catch {}
     }
     const saveCache = () => { if (!firebaseReady) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch {} } };
-
-    function setDbBadge(ok, label) {
-      $("#dbStatus").textContent = label;
-      $("#dbDot").style.background = ok ? "#22c55e" : "#f59e0b";
-    }
+    const setDbBadge = (ok, label) => { $("#dbStatus").textContent = label; $("#dbDot").style.background = ok ? "#22c55e" : "#f59e0b"; };
 
     function checkOrderEvents() {
       const urgentOpen = state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز");
       if (!urgentBaselineReady) {
         urgentOpen.forEach(o => alertedUrgentIds.add(o.id));
         state.orders.forEach(o => prevOrderStatus.set(o.id, o.status));
-        urgentBaselineReady = true;
-        return;
+        urgentBaselineReady = true; return;
       }
-
-      const freshUrgent = urgentOpen.filter(o => !alertedUrgentIds.has(o.id));
+      const fresh = urgentOpen.filter(o => !alertedUrgentIds.has(o.id));
       urgentOpen.forEach(o => alertedUrgentIds.add(o.id));
-      if (freshUrgent.length) {
-        const top = freshUrgent[0];
-        popAlert("sx-urg", `🚨 طارئ: ${top.location} — ${top.trade}`);
-        if (unlocked.engineer && $("#engineer")?.classList.contains("active")) {
-          playUrgentBeep();
-          toast(`🚨 أوردر طارئ: ${top.id} — ${top.location}`, 7000);
-        }
+      if (fresh.length) {
+        popAlert("sx-urg", `🚨 طارئ: ${fresh[0].location} — ${fresh[0].trade}`);
+        if (unlocked.engineer && $("#engineer")?.classList.contains("active")) { playUrgentBeep(); toast(`🚨 أوردر طارئ: ${fresh[0].id}`, 7000); }
       }
-
       state.orders.forEach(o => {
-        const oldStatus = prevOrderStatus.get(o.id);
-        if (oldStatus && oldStatus !== o.status && o.status === "تم الإنجاز") {
-          popAlert("sx-done", `✓ تم الإنجاز ${o.id}`);
-        }
+        const prev = prevOrderStatus.get(o.id);
+        if (prev && prev !== o.status && o.status === "تم الإنجاز") popAlert("sx-done", `✓ تم الإنجاز ${o.id}`);
         prevOrderStatus.set(o.id, o.status);
       });
     }
@@ -798,34 +449,39 @@
     function subscribeDb() {
       unsubs.forEach(fn => fn()); unsubs = [];
       if (!firebaseReady || !auth.currentUser) return;
-
-      const onSnapErr = err => {
-        setDbBadge(false, "خطأ مزامنة");
-        toast(explainDbError(err), 4000);
-      };
+      const roleAtSub = activeRole;
+      const onSnapErr = err => { setDbBadge(false, "خطأ مزامنة"); toast(explainDbError(err), 4000); };
 
       unsubs.push(onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
         state.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         const maxNum = state.orders.reduce((m, o) => Math.max(m, parseInt(String(o.id || "").replace(/\D+/g, ""), 10) || 0), 1000);
         state.counter = Math.max(state.counter, maxNum);
         checkOrderEvents();
-        renderAll();
+        renderRibbon(); renderRoomMap(); renderRequesters();
+        if (unlocked.engineer) renderEngineer();
+        if (unlocked.manager) renderManager();
+        applyTableLabels(); drawWall();
       }, onSnapErr));
 
-      unsubs.push(onSnapshot(query(collection(db, "spare_parts"), orderBy("createdAt", "desc")), snap => {
-        state.parts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderEngineer(); renderManager(); renderAll();
-      }, onSnapErr));
+      if (roleAtSub === "engineer" || roleAtSub === "manager") {
+        unsubs.push(onSnapshot(query(collection(db, "spare_parts"), orderBy("createdAt", "desc")), snap => {
+          state.parts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderRibbon();
+          if (unlocked.engineer) renderEngineer();
+          if (unlocked.manager) renderManager();
+        }, onSnapErr));
 
-      unsubs.push(onSnapshot(query(collection(db, "shift_reports"), orderBy("createdAt", "desc")), snap => {
-        state.reports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderManager();
-      }, onSnapErr));
+        unsubs.push(onSnapshot(query(collection(db, "shift_reports"), orderBy("createdAt", "desc")), snap => {
+          state.reports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (unlocked.manager) renderManager();
+        }, onSnapErr));
+      }
 
       unsubs.push(onSnapshot(doc(db, "config", "technicians"), snap => {
         if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length) {
           state.technicians = [...new Set(snap.data().list)];
-          renderTechDatalist(); renderEngineer();
+          renderTechDatalist();
+          if (unlocked.engineer) renderEngineer();
         }
       }, onSnapErr));
     }
@@ -843,24 +499,17 @@
       onAuthStateChanged(auth, user => {
         if (user) {
           setDbBadge(true, "متصل بـ Firestore");
-          $("#authUserLabel").textContent = activeRole === "manager" ? "مدير الصيانة" : activeRole === "engineer" ? "مهندس الوردية" : "متصل";
+          $("#authUserLabel").textContent = activeRole === "manager" ? "مدير الصيانة" : "مهندس الوردية";
           subscribeDb();
         } else {
           setDbBadge(false, "بانتظار الدخول");
           $("#authUserLabel").textContent = "غير متصل";
         }
       });
-    } else {
-      setDbBadge(false, "وضع محلي");
-    }
+    } else setDbBadge(false, "وضع محلي");
 
     document.addEventListener("click", unlockAudio, { once: true });
-
-    $("#soundToggleBtn").onclick = () => {
-      soundMuted = !soundMuted;
-      $("#soundToggleBtn").textContent = soundMuted ? "🔕 الصوت مقفول" : "🔔 الصوت شغال";
-      if (!soundMuted) { unlockAudio(); playUrgentBeep(); }
-    };
+    $("#soundToggleBtn").onclick = () => { soundMuted = !soundMuted; $("#soundToggleBtn").textContent = soundMuted ? "🔕 الصوت مقفول" : "🔔 الصوت شغال"; if (!soundMuted) { unlockAudio(); playUrgentBeep(); } };
 
     function drawWall() {
       if (!wallEl) return;
@@ -868,48 +517,26 @@
       const tile = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; return d; };
       wallEl.replaceChildren(
         tile("", `طوارئ / OOO / متوقف: ${list.length} (اضغط للإغلاق)`),
-        ...list.map(o => tile(
-          o.priority === "طارئ" ? "urg" : o.roomStatus === "مغلقة صيانة" ? "ooo" : "stop",
-          [o.location, o.roomStatus === "مغلقة صيانة" ? "OOO" : "", o.trade, o.assetType || "", o.status, formatAgeBadge(o).replace(/<[^>]+>/g, "")].filter(Boolean).join(" — ")
-        ))
+        ...list.map(o => tile(o.priority === "طارئ" ? "urg" : o.roomStatus === "مغلقة صيانة" ? "ooo" : "stop", [o.location, o.roomStatus === "مغلقة صيانة" ? "OOO" : "", o.trade, o.assetType || "", o.status].filter(Boolean).join(" — ")))
       );
     }
-
-    const closeWall = () => {
-      if (!wallEl) return;
-      wallEl.remove();
-      wallEl = null;
-      document.removeEventListener("keydown", onWallEsc);
-    };
+    const closeWall = () => { if (!wallEl) return; wallEl.remove(); wallEl = null; document.removeEventListener("keydown", onWallEsc); };
     const onWallEsc = e => { if (e.key === "Escape") closeWall(); };
-
-    $("#wallToggleBtn").onclick = () => {
-      closeWall();
-      wallEl = document.createElement("section");
-      wallEl.className = "sx-wall";
-      wallEl.onclick = closeWall;
-      document.body.appendChild(wallEl);
-      document.addEventListener("keydown", onWallEsc);
-      drawWall();
-    };
+    $("#wallToggleBtn").onclick = () => { closeWall(); wallEl = document.createElement("section"); wallEl.className = "sx-wall"; wallEl.onclick = closeWall; document.body.appendChild(wallEl); document.addEventListener("keydown", onWallEsc); drawWall(); };
 
     $("#pageGate").onsubmit = async e => {
-      e.preventDefault();
-      unlockAudio();
-      if ($("#pagePass").value !== PAGE_PASS) {
-        $("#pageGateErr").textContent = "كلمة مرور الصفحة غير صحيحة";
-        return;
-      }
+      e.preventDefault(); unlockAudio();
+      if ($("#pagePass").value !== PAGE_PASS) { $("#pageGateErr").textContent = "كلمة مرور الصفحة غير صحيحة"; return; }
       $("#pageGateErr").textContent = "";
       $("#pageGate").style.display = "none";
       $("#appShell").style.display = "block";
+      activeRole = "engineer";
       try { await ensureServiceLogin("engineer"); } catch (err) { toast(explainDbError(err)); }
       renderAll();
     };
 
     $("#sivaAreaList").innerHTML = publicAreas.map(r => `<option value="${esc(r)}"></option>`).join("");
     $("#sivaAssetList").innerHTML = assetTypes.map(a => `<option value="${esc(a)}"></option>`).join("");
-
     const renderTechDatalist = () => { $("#sivaTechList").innerHTML = state.technicians.map(t => `<option value="${esc(t)}"></option>`).join(""); };
     const syncViews = () => {
       $("#engLock").style.display = unlocked.engineer ? "none" : "block";
@@ -918,25 +545,6 @@
       $("#mgrContent").style.display = unlocked.manager ? "block" : "none";
     };
 
-    function animateKpis(containerSel) {
-      const box = $(containerSel);
-      if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      box.querySelectorAll(".val").forEach((v, i) => {
-        const key = `${containerSel}-${i}`;
-        const to = Number(v.textContent) || 0;
-        const from = lastAnimatedKpi[key] ?? to;
-        lastAnimatedKpi[key] = to;
-        if (from === to) return;
-        const t0 = performance.now();
-        const step = t => {
-          const p = Math.min(1, (t - t0) / 550);
-          v.textContent = String(Math.round(from + (to - from) * (1 - (1 - p) ** 3)));
-          if (p < 1 && v.isConnected) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    }
-
     root.querySelectorAll(".siva-tab").forEach(btn => {
       btn.onclick = () => {
         root.querySelectorAll(".siva-tab").forEach(b => b.classList.remove("active"));
@@ -944,32 +552,23 @@
         btn.classList.add("active");
         $("#" + btn.dataset.tab).classList.add("active");
         syncViews(); renderAll();
-        if (btn.dataset.tab === "engineer" && unlocked.engineer) animateKpis("#engKpis");
-        if (btn.dataset.tab === "manager" && unlocked.manager) animateKpis("#mgrKpis");
       };
     });
 
     $("#engLock").onsubmit = async e => {
-      e.preventDefault();
-      unlockAudio();
+      e.preventDefault(); unlockAudio();
       if ($("#engPass").value !== PANEL_PINS.engineer) { $("#engErr").textContent = "كلمة المرور غير صحيحة"; return; }
-      $("#engErr").textContent = "";
-      activeRole = "engineer";
+      $("#engErr").textContent = ""; activeRole = "engineer";
       try { await ensureServiceLogin("engineer"); } catch (err) { toast(explainDbError(err)); }
-      unlocked.engineer = true;
-      $("#engPass").value = "";
-      syncViews(); renderAll(); animateKpis("#engKpis");
+      unlocked.engineer = true; $("#engPass").value = ""; syncViews(); renderAll();
     };
 
     $("#mgrLock").onsubmit = async e => {
       e.preventDefault();
       if ($("#mgrPass").value !== PANEL_PINS.manager) { $("#mgrErr").textContent = "كلمة المرور غير صحيحة"; return; }
-      $("#mgrErr").textContent = "";
-      activeRole = "manager";
+      $("#mgrErr").textContent = ""; activeRole = "manager";
       try { await ensureServiceLogin("manager"); } catch (err) { toast(explainDbError(err)); }
-      unlocked.manager = true;
-      $("#mgrPass").value = "";
-      syncViews(); renderAll(); animateKpis("#mgrKpis");
+      unlocked.manager = true; $("#mgrPass").value = ""; syncViews(); renderAll();
     };
 
     $("#engLockBtn").onclick = () => { unlocked.engineer = false; syncViews(); };
@@ -979,41 +578,30 @@
     $("#orderForm").onsubmit = async e => {
       e.preventDefault();
       const location = normalizeLocation($("#location").value);
-      const assetType = $("#assetType").value.trim();
       const description = $("#description").value.trim();
       if (!location || !description) return;
       let id = "SIVA-" + (state.counter + 1);
       if (!firebaseReady) state.counter++;
       const order = {
-        id, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(),
-        startedAt: null, doneAt: null,
-        source: $("#source").value, shift: $("#shift").value, location,
-        roomStatus: $("#roomStatus").value, trade: $("#trade").value, assetType,
-        priority: $("#priority").value,
+        id, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(), startedAt: null, doneAt: null,
+        source: $("#source").value, shift: $("#shift").value, location, roomStatus: $("#roomStatus").value,
+        trade: $("#trade").value, assetType: $("#assetType").value.trim(), priority: $("#priority").value,
         description, status: "جديد", tech: "", stopReason: ""
       };
       if (firebaseReady) {
         try {
-          await ensureServiceLogin("engineer");
-          try {
-            await runTransaction(db, async tx => {
-              const ref = doc(db, "config", "counter");
-              const snap = await tx.get(ref);
-              const n = Math.max(Number(snap.data()?.n) || 1000, Number(state.counter) || 1000) + 1;
-              id = order.id = "SIVA-" + n;
-              tx.set(ref, { n }, { merge: true });
-              tx.set(doc(db, "orders", id), order);
-            });
-          } catch (txErr) {
-            id = order.id = "SIVA-" + (++state.counter) + "-" + String(Date.now()).slice(-3);
-            await setDoc(doc(db, "orders", id), order);
-            toast("تم الحفظ بالترقيم الاحتياطي (" + (txErr?.code || "tx") + ")");
-          }
+          if (!auth.currentUser) await ensureServiceLogin("engineer");
+          await runTransaction(db, async tx => {
+            const ref = doc(db, "config", "counter");
+            const snap = await tx.get(ref);
+            const n = Math.max(Number(snap.data()?.n) || 1000, Number(state.counter) || 1000) + 1;
+            id = order.id = "SIVA-" + n;
+            tx.set(ref, { n }, { merge: true });
+            tx.set(doc(db, "orders", id), order);
+          });
         } catch (err) { toast(explainDbError(err)); return; }
       } else { state.orders.unshift(order); saveCache(); }
-      e.target.reset();
-      checkOrderEvents();
-      renderAll(); toast("تم إرسال الأوردر " + id);
+      e.target.reset(); checkOrderEvents(); renderAll(); toast("تم إرسال الأوردر " + id);
     };
 
     $("#engPartsForm").onsubmit = async e => {
@@ -1024,21 +612,20 @@
       const id = "PRT-" + (++state.partCounter) + "-" + String(Date.now()).slice(-4);
       const item = {
         id, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(),
-        orderId: $("#engPartOrderId").value.trim() || "—",
-        partName, qty: Math.max(1, Number($("#engPartQty").value) || 1),
-        trade: $("#engPartTrade").value, urgency: $("#engPartUrgency").value,
-        notes: $("#engPartNotes").value.trim(), requestedBy: "مهندس الوردية", status: "قيد المراجعة"
+        orderId: $("#engPartOrderId").value.trim() || "—", partName,
+        qty: Math.max(1, Number($("#engPartQty").value) || 1), trade: $("#engPartTrade").value,
+        urgency: $("#engPartUrgency").value, notes: $("#engPartNotes").value.trim(),
+        requestedBy: "مهندس الوردية", status: "قيد المراجعة"
       };
       if (firebaseReady) {
         try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "spare_parts", id), item); }
         catch (err) { toast(explainDbError(err)); return; }
       } else { state.parts.unshift(item); saveCache(); }
-      e.target.reset(); $("#engPartQty").value = "1";
-      renderEngineer(); renderManager(); renderAll(); toast("تم إضافة طلب الشراء " + id);
+      e.target.reset(); $("#engPartQty").value = "1"; renderEngineer(); renderManager(); toast("تم إضافة طلب الشراء " + id);
     };
 
     async function updateOrder(id, patch) {
-      if (!unlocked.engineer) return false;
+      if (!unlocked.engineer && !unlocked.manager) return false;
       const cur = state.orders.find(x => x.id === id);
       if (!cur) return false;
       const next = { ...patch };
@@ -1048,15 +635,12 @@
         next.doneAt = next.status === "تم الإنجاز" ? Date.now() : null;
       }
       if (firebaseReady) {
-        try { await ensureServiceLogin(activeRole || "engineer"); await updateDoc(doc(db, "orders", id), next); }
+        try { await ensureServiceLogin(unlocked.manager ? "manager" : "engineer"); await updateDoc(doc(db, "orders", id), next); }
         catch (err) { toast(explainDbError(err)); return false; }
       } else { Object.assign(cur, next); saveCache(); }
       if (next.tech && !state.technicians.includes(next.tech)) {
-        state.technicians = [next.tech, ...state.technicians];
-        renderTechDatalist();
-        if (firebaseReady) {
-          try { await setDoc(doc(db, "config", "technicians"), { list: state.technicians }, { merge: true }); } catch {}
-        }
+        state.technicians = [next.tech, ...state.technicians]; renderTechDatalist();
+        if (firebaseReady) { try { await setDoc(doc(db, "config", "technicians"), { list: state.technicians }, { merge: true }); } catch {} }
       }
       renderAll(); return true;
     }
@@ -1064,9 +648,8 @@
     function confirmDeleteOrder(id) {
       if (!unlocked.manager) return;
       document.querySelectorAll(".sv-modal-backdrop").forEach(el => el.remove());
-      const b = document.createElement("div");
-      b.className = "sv-modal-backdrop";
-      b.innerHTML = `<div class="sv-modal" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px">تأكيد حذف الأوردر ${esc(id)}</h3><p class="siva-muted" style="margin:0">لن تتمكن من استرجاع هذا السجل بعد الحذف.</p><div class="sv-modal-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="delCancel">إلغاء</button><button type="button" class="siva-btn sv-stop siva-btn-sm" id="delConfirm">تأكيد الحذف</button></div></div>`;
+      const b = document.createElement("div"); b.className = "sv-modal-backdrop";
+      b.innerHTML = `<div class="sv-modal" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px">تأكيد حذف الأوردر ${esc(id)}</h3><p class="siva-muted" style="margin:0">لن تتمكن من استرجاع هذا السجل.</p><div class="sv-modal-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="delCancel">إلغاء</button><button type="button" class="siva-btn sv-stop siva-btn-sm" id="delConfirm">تأكيد الحذف</button></div></div>`;
       document.body.appendChild(b);
       const closeModal = () => { document.removeEventListener("keydown", onKey); b.remove(); };
       const onKey = e => { if (e.key === "Escape") closeModal(); };
@@ -1085,8 +668,7 @@
 
     function askStopReason(id) {
       document.querySelectorAll(".sv-modal-backdrop").forEach(el => el.remove());
-      const b = document.createElement("div");
-      b.className = "sv-modal-backdrop";
+      const b = document.createElement("div"); b.className = "sv-modal-backdrop";
       b.innerHTML = `<div class="sv-modal" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px">سبب إيقاف ${esc(id)}</h3><select id="svP"><option value="انتظار خامات / قطع غيار">انتظار خامات / قطع غيار</option><option value="انتظار إخلاء الغرفة">انتظار إخلاء الغرفة</option><option value="بانتظار تصريح عمل / أمان">بانتظار تصريح عمل / أمان</option><option value="__custom__">سبب آخر</option></select><input id="svC" placeholder="اكتب السبب..." style="display:none"/><div class="sv-modal-actions"><button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="svX">إلغاء</button><button type="button" class="siva-btn siva-btn-navy siva-btn-sm" id="svO">حفظ</button></div></div>`;
       document.body.appendChild(b);
       const sel = b.querySelector("#svP"), inp = b.querySelector("#svC");
@@ -1107,9 +689,7 @@
       if (!name || !name.trim()) return;
       state.technicians = [...new Set([name.trim(), ...state.technicians])];
       renderTechDatalist(); renderEngineer(); saveCache();
-      if (firebaseReady) {
-        try { await setDoc(doc(db, "config", "technicians"), { list: state.technicians }, { merge: true }); } catch {}
-      }
+      if (firebaseReady) { try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "config", "technicians"), { list: state.technicians }, { merge: true }); } catch {} }
       toast("تمت إضافة الفني");
     };
 
@@ -1117,17 +697,13 @@
       const shift = $("#closeShiftName").value, engineer = $("#engineerName").value.trim() || "مهندس الوردية", notes = $("#handoverNotes").value.trim();
       const shiftOrders = state.orders.filter(o => o.shift === shift && Date.now() - Number(o.createdAt || 0) < 16 * 36e5);
       const stoppedOrders = shiftOrders.filter(o => o.status === "متوقف");
-      const pendingParts = state.parts.filter(p => p.status !== "معتمد للشراء");
       const repId = "SH-" + Date.now();
       const rep = {
         id: repId, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(), shift, engineer,
         total: shiftOrders.length, done: shiftOrders.filter(o => o.status === "تم الإنجاز").length,
         pending: shiftOrders.filter(o => o.status !== "تم الإنجاز").length,
-        stoppedCount: stoppedOrders.length,
-        partsCount: state.parts.length,
-        pendingPartsCount: pendingParts.length,
-        stoppedItems: stoppedOrders.map(o => `${o.id} (${o.location}: ${o.stopReason || "غير محدد"})`),
-        notes
+        stoppedCount: stoppedOrders.length, partsCount: state.parts.length,
+        shiftOrderIds: shiftOrders.map(o => o.id), notes
       };
       if (firebaseReady) {
         try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "shift_reports", repId), rep); }
@@ -1138,19 +714,17 @@
 
     function buildCsvBlob(ordersList, partsList = []) {
       const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const oHead = ["النوع", "الرقم", "التاريخ", "الوردية/المرتبط", "المصدر/القطعة", "الموقع/الكمية", "حالة الغرفة", "التخصص", "نوع المعدة", "الأولوية", "الفني/الطالب", "الحالة", "سبب الإيقاف/ملاحظات"];
+      const head = ["النوع", "الرقم", "التاريخ", "الوردية/المرتبط", "المصدر/القطعة", "الموقع/الكمية", "حالة الغرفة", "التخصص", "نوع المعدة", "الأولوية", "الفني/الطالب", "الحالة", "سبب الإيقاف/ملاحظات"];
       const oRows = ordersList.map(o => ["أوردر", o.id, o.date, o.shift, o.source, normalizeLocation(o.location), o.roomStatus || "", o.trade, o.assetType || "", o.priority, o.tech || "", o.status, o.status === "متوقف" ? (o.stopReason || "غير محدد") : ""]);
       const pRows = partsList.map(p => ["قطعة غيار", p.id, p.date, p.orderId, p.partName, p.qty, "", p.trade, "", p.urgency, p.requestedBy || "", p.status, p.notes || ""]);
-      return new Blob(["\uFEFF" + [oHead, ...oRows, ...pRows].map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+      return new Blob(["\uFEFF" + [head, ...oRows, ...pRows].map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
     }
-
     function downloadCsv(filename, ordersList, partsList = []) {
       const url = URL.createObjectURL(buildCsvBlob(ordersList, partsList));
       const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     const openWa = text => window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-
     const badge = (t, c) => `<span class="siva-badge ${c}">${esc(t)}</span>`;
     const pBadge = p => badge(p, p === "طارئ" ? "bg-urgent" : p === "عادي" ? "bg-normal" : "bg-planned");
     const sBadge = s => badge(s, s === "تم الإنجاز" ? "bg-done" : s === "جاري العمل" ? "bg-progress" : s === "متوقف" ? "bg-stop" : "bg-new");
@@ -1159,52 +733,37 @@
     function applyTableLabels() {
       root.querySelectorAll("table").forEach(t => {
         const heads = [...t.querySelectorAll("th")].map(h => h.textContent.trim());
-        const body = t.tBodies[0];
-        if (!body) return;
-        [...body.rows].forEach(r => {
-          if (r.cells.length <= 1) return;
-          [...r.cells].forEach((c, i) => { if (heads[i]) c.dataset.label = heads[i]; });
-        });
+        const body = t.tBodies[0]; if (!body) return;
+        [...body.rows].forEach(r => { if (r.cells.length > 1) [...r.cells].forEach((c, i) => { if (heads[i]) c.dataset.label = heads[i]; }); });
       });
     }
 
+    function renderRibbon() {
+      const wallBtn = $("#wallToggleBtn");
+      $("#ribbonStats").innerHTML = `<span class="sv-pill">الأوردرات: ${state.orders.length}</span><span class="sv-pill">طوارئ: ${state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length}</span><span class="sv-pill">OOO: ${state.orders.filter(o => o.status !== "تم الإنجاز" && o.roomStatus === "مغلقة صيانة").length}</span><span class="sv-pill">متوقف: ${state.orders.filter(o => o.status === "متوقف").length}</span><span class="sv-pill">قطع غيار: ${state.parts.length}</span>`;
+      if (wallBtn) $("#ribbonStats").appendChild(wallBtn);
+    }
+
     function renderRoomMap() {
-      const map = $("#roomStatusMap");
-      if (!map) return;
+      const map = $("#roomStatusMap"); if (!map) return;
       const rooms = {};
       state.orders.forEach(o => {
-        const loc = normalizeLocation(o.location);
-        if (!loc) return;
-        const isOpen = o.status !== "تم الإنجاز";
-        const isOoo = isOpen && o.roomStatus === "مغلقة صيانة";
+        const loc = normalizeLocation(o.location); if (!loc) return;
+        const isOpen = o.status !== "تم الإنجاز", isOoo = isOpen && o.roomStatus === "مغلقة صيانة";
         const rank = !isOpen ? 0 : o.priority === "طارئ" ? 4 : isOoo ? 3 : o.status === "متوقف" ? 2 : 1;
-        if (!rooms[loc] || rank > rooms[loc].rank) {
-          rooms[loc] = { rank, ooo: isOoo };
-        } else if (isOoo) {
-          rooms[loc].ooo = true;
-        }
+        if (!rooms[loc] || rank > rooms[loc].rank) rooms[loc] = { rank, ooo: isOoo };
+        else if (isOoo) rooms[loc].ooo = true;
       });
       const classes = ["", "open", "stop", "ooo", "urg"];
-      const prevKeys = new Set([...map.children].map(el => el.dataset.room));
-      map.innerHTML = Object.keys(rooms)
-        .sort((a, b) => a.localeCompare(b, "ar", { numeric: true }))
-        .map((k, i) => {
-          const info = rooms[k];
-          const isNewRoom = !prevKeys.has(k);
-          const delay = isNewRoom ? `style="animation-delay:${Math.min(i * 28, 340)}ms"` : "";
-          return `<div data-room="${esc(k)}" class="${classes[info.rank]} ${isNewRoom ? "fx-room-in" : ""}" ${delay}>${esc(k)}${info.ooo ? "<small>OOO</small>" : ""}</div>`;
-        })
-        .join("");
+      map.innerHTML = Object.keys(rooms).sort((a, b) => a.localeCompare(b, "ar", { numeric: true }))
+        .map(k => `<div data-room="${esc(k)}" class="${classes[rooms[k].rank]}">${esc(k)}${rooms[k].ooo ? "<small>OOO</small>" : ""}</div>`).join("");
       map.querySelectorAll("[data-room]").forEach(tile => {
         tile.onclick = () => {
-          const loc = tile.dataset.room;
-          $("#location").value = loc;
+          $("#location").value = tile.dataset.room;
           root.querySelectorAll(".siva-tab").forEach(b => b.classList.remove("active"));
           root.querySelectorAll(".siva-panel").forEach(p => p.classList.remove("active"));
           root.querySelector('.siva-tab[data-tab="requesters"]').classList.add("active");
-          $("#requesters").classList.add("active");
-          $("#location").focus();
-          toast("تم تحديد الموقع: " + loc);
+          $("#requesters").classList.add("active"); $("#location").focus();
         };
       });
     }
@@ -1218,10 +777,8 @@
     function renderEngineer() {
       if (!unlocked.engineer) return;
       const total = state.orders.length, stopped = state.orders.filter(o => o.status === "متوقف").length;
-      const active = state.orders.filter(o => o.status === "جاري العمل").length;
-      const urgent = state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length;
+      const active = state.orders.filter(o => o.status === "جاري العمل").length, urgent = state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length;
       $("#engKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${total}</div></div><div class="siva-kpi"><div class="lbl">جاري العمل</div><div class="val" style="color:var(--ok)">${active}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">طوارئ</div><div class="val" style="color:var(--danger)">${urgent}</div></div>`;
-
       const sf = $("#engShiftFilter").value, tf = $("#engTradeFilter").value, stf = $("#engStatusFilter").value;
       const rows = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!stf || o.status === stf));
       const techOpts = [`<option value="">اختر فنيًا...</option>`, ...state.technicians.map(t => `<option value="${esc(t)}">${esc(t)}</option>`)].join("");
@@ -1236,8 +793,7 @@
         tr.querySelector(".act-run").onclick = () => updateOrder(id, { status: "جاري العمل" });
         tr.querySelector(".act-done").onclick = () => updateOrder(id, { status: "تم الإنجاز" });
         tr.querySelector(".act-stop").onclick = () => askStopReason(id);
-        const tag = tr.querySelector(".sv-reason-tag");
-        if (tag) tag.onclick = () => askStopReason(id);
+        const tag = tr.querySelector(".sv-reason-tag"); if (tag) tag.onclick = () => askStopReason(id);
       });
 
       const pBody = $("#engPartsTable");
@@ -1245,80 +801,47 @@
       pBody.querySelectorAll(".part-approve").forEach(btn => {
         const id = btn.closest("tr").dataset.id;
         btn.onclick = async () => {
-          const item = state.parts.find(x => x.id === id);
-          if (!item) return;
+          const item = state.parts.find(x => x.id === id); if (!item) return;
           item.status = "معتمد للشراء";
-          if (firebaseReady) {
-            try { await ensureServiceLogin("engineer"); await updateDoc(doc(db, "spare_parts", id), { status: "معتمد للشراء" }); }
-            catch (err) { toast(explainDbError(err)); return; }
-          } else saveCache();
+          if (firebaseReady) { try { await ensureServiceLogin("engineer"); await updateDoc(doc(db, "spare_parts", id), { status: "معتمد للشراء" }); } catch (err) { toast(explainDbError(err)); return; } }
+          else saveCache();
           renderEngineer(); renderManager(); toast("تم اعتماد طلب الشراء " + id);
         };
       });
     }
 
     function renderRepeatRooms() {
-      const since = Date.now() - 30 * 864e5;
-      const count = {};
+      const since = Date.now() - 30 * 864e5, count = {};
       state.orders.filter(o => (Number(o.createdAt) || Date.parse(o.date) || 0) >= since).forEach(o => {
-        const loc = normalizeLocation(o.location);
-        const key = `${loc}|${o.trade}`;
-        count[key] = (count[key] || 0) + 1;
+        const key = `${normalizeLocation(o.location)}|${o.trade}`; count[key] = (count[key] || 0) + 1;
       });
       const chips = $("#repeatChips");
       const repeated = Object.entries(count).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]);
-      chips.innerHTML = repeated.length
-        ? repeated.map(([k, n]) => {
-            const [place, trade] = k.split("|");
-            return `<button type="button" class="siva-btn siva-btn-sm sv-stop rep-chip" data-place="${esc(place)}">⚠️ ${esc(place)} • ${esc(trade)} (${n})</button>`;
-          }).join("")
-        : `<span class="siva-muted">لا توجد أعطال متكررة</span>`;
-      chips.querySelectorAll(".rep-chip").forEach(b => {
-        b.onclick = () => { $("#repeatRoomInput").value = b.dataset.place; renderRepeatRooms(); };
-      });
-
-      const v = normalizeLocation($("#repeatRoomInput").value);
-      const list = $("#repeatRoomList");
+      chips.innerHTML = repeated.length ? repeated.map(([k, n]) => { const [place, trade] = k.split("|"); return `<button type="button" class="siva-btn siva-btn-sm sv-stop rep-chip" data-place="${esc(place)}">⚠️ ${esc(place)} • ${esc(trade)} (${n})</button>`; }).join("") : `<span class="siva-muted">لا توجد أعطال متكررة</span>`;
+      chips.querySelectorAll(".rep-chip").forEach(b => { b.onclick = () => { $("#repeatRoomInput").value = b.dataset.place; renderRepeatRooms(); }; });
+      const v = normalizeLocation($("#repeatRoomInput").value), list = $("#repeatRoomList");
       if (!v) { list.innerHTML = ""; return; }
       const hits = state.orders.filter(o => normalizeLocation(o.location) === v);
-      list.innerHTML = hits.length
-        ? hits.map(o => `<div class="siva-report">${esc(o.date)} • <strong>${esc(o.id)}</strong> • ${esc(o.trade)}${o.assetType ? ` (${esc(o.assetType)})` : ""} • ${esc(o.status)}</div>`).join("")
-        : `<p class="siva-muted">لا يوجد سجل لهذا المكان</p>`;
+      list.innerHTML = hits.length ? hits.map(o => `<div class="siva-report">${esc(o.date)} • <strong>${esc(o.id)}</strong> • ${esc(o.trade)} • ${esc(o.status)}</div>`).join("") : `<p class="siva-muted">لا يوجد سجل لهذا المكان</p>`;
     }
 
     function renderManager() {
       if (!unlocked.manager) return;
       const q = $("#mgrSearch").value.trim().toLowerCase(), sf = $("#mgrShiftFilter").value, tf = $("#mgrTradeFilter").value;
-      const filtered = state.orders.filter(o => {
-        const locNorm = normalizeLocation(o.location).toLowerCase();
-        const asset = (o.assetType || "").toLowerCase();
-        return (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!q || o.id.toLowerCase().includes(q) || locNorm.includes(q) || asset.includes(q));
-      });
+      const filtered = state.orders.filter(o => (!sf || o.shift === sf) && (!tf || o.trade === tf) && (!q || o.id.toLowerCase().includes(q) || normalizeLocation(o.location).toLowerCase().includes(q) || (o.assetType || "").toLowerCase().includes(q)));
       const done = state.orders.filter(o => o.status === "تم الإنجاز").length, stopped = state.orders.filter(o => o.status === "متوقف").length;
       $("#mgrKpis").innerHTML = `<div class="siva-kpi"><div class="lbl">الإجمالي</div><div class="val">${state.orders.length}</div></div><div class="siva-kpi"><div class="lbl">المنجز</div><div class="val" style="color:var(--ok)">${done}</div></div><div class="siva-kpi"><div class="lbl">متوقف</div><div class="val" style="color:var(--danger)">${stopped}</div></div><div class="siva-kpi"><div class="lbl">التقارير</div><div class="val">${state.reports.length}</div></div>`;
       const pct = filtered.length ? Math.round(filtered.filter(o => o.status === "تم الإنجاز").length * 100 / filtered.length) : 0;
-      $("#perfRing").style.background = `conic-gradient(var(--ok) ${pct}%, #e2e8f0 0)`;
-      $("#perfRing b").textContent = pct + "%";
+      $("#perfRing").style.background = `conic-gradient(var(--ok) ${pct}%, #e2e8f0 0)`; $("#perfRing b").textContent = pct + "%";
       const count = {}; filtered.forEach(o => { count[o.trade] = (count[o.trade] || 0) + 1; });
       const max = Math.max(1, ...Object.values(count));
       $("#perfBars").innerHTML = Object.entries(count).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="sv-bar"><span>${esc(k)}</span><div><i style="width:${v * 100 / max}%"></i></div><strong>${v}</strong></div>`).join("");
-
-      const times = {};
-      filtered.forEach(o => {
-        if (!o.doneAt || !o.createdAt) return;
-        ["تخصص " + o.trade, o.tech && "فني " + o.tech].filter(Boolean)
-          .forEach(k => (times[k] = times[k] || []).push((Number(o.doneAt) - Number(o.createdAt)) / 60000));
-      });
-      $("#respStats").innerHTML = Object.keys(times).length
-        ? "<strong>متوسط زمن الإنجاز (بالدقيقة)</strong>" + Object.entries(times).map(([k, a]) => `<div>${esc(k)}: ${Math.round(a.reduce((x, y) => x + y, 0) / a.length)}</div>`).join("")
-        : "";
 
       const mBody = $("#mgrTable");
       mBody.innerHTML = filtered.map(o => `<tr data-id="${esc(o.id)}"><td><strong>${esc(o.id)}</strong></td><td>${esc(o.date)} • ${esc(o.shift)}</td><td>${esc(o.source)}</td><td>${esc(normalizeLocation(o.location))}${oooBadge(o.roomStatus)}</td><td>${esc(o.trade)}${o.assetType ? `<span class="sv-asset-sub">${esc(o.assetType)}</span>` : ""}</td><td>${pBadge(o.priority)}</td><td>${esc(o.tech || "—")}</td><td>${sBadge(o.status)}${formatAgeBadge(o)}</td><td style="color:var(--danger);font-weight:700">${o.status === "متوقف" ? esc(o.stopReason || "غير محدد") : "—"}</td><td><button type="button" class="siva-btn siva-btn-sm sv-stop act-del">حذف</button></td></tr>`).join("") || `<tr><td colspan="10" class="siva-muted">لا توجد نتائج</td></tr>`;
       mBody.querySelectorAll(".act-del").forEach(btn => { const id = btn.closest("tr").dataset.id; btn.onclick = () => confirmDeleteOrder(id); });
 
       $("#mgrPartsTable").innerHTML = state.parts.map(p => `<tr><td><strong>${esc(p.id)}</strong></td><td>${esc(p.orderId)}</td><td>${esc(p.partName)}</td><td>${esc(p.qty)}</td><td>${esc(p.trade)}</td><td>${pBadge(p.urgency)}</td><td>${sBadge(p.status)}</td><td>${esc(p.notes || "—")}</td></tr>`).join("") || `<tr><td colspan="8" class="siva-muted">لا توجد طلبات شراء</td></tr>`;
-
       renderRepeatRooms();
 
       const list = $("#shiftReportsList");
@@ -1326,87 +849,25 @@
       list.querySelectorAll(".wa-send-btn").forEach(btn => {
         btn.onclick = () => {
           const r = state.reports[Number(btn.dataset.idx)];
-          const rAt = Number(r.createdAt || Date.now());
-          const shiftOrders = state.orders.filter(o => o.shift === r.shift && Number(o.createdAt || 0) <= rAt && rAt - Number(o.createdAt || 0) < 16 * 36e5);
-          const shiftOrderIds = new Set(shiftOrders.map(o => o.id));
-          const shiftParts = state.parts.filter(p => p.date === r.date || shiftOrderIds.has(p.orderId));
+          const idSet = new Set(Array.isArray(r.shiftOrderIds) ? r.shiftOrderIds : []);
+          const shiftOrders = idSet.size ? state.orders.filter(o => idSet.has(o.id)) : state.orders.filter(o => o.shift === r.shift && o.date === r.date);
+          const shiftParts = state.parts.filter(p => idSet.has(p.orderId));
           downloadCsv(`siva-shift-${r.date}-${r.shift}.csv`, shiftOrders, shiftParts);
-          openWa(`*تقرير صيانة سيفا جراند بيتش*\nالتاريخ: ${r.date} | الوردية: ${r.shift} | المهندس: ${r.engineer}\nالإجمالي: ${r.total} | المنجز: ${r.done} | المرحّل: ${r.pending}\nقطع الغيار: ${shiftParts.length}`);
+          openWa(`*تقرير صيانة سيفا جراند بيتش*\nالتاريخ: ${r.date} | الوردية: ${r.shift} | المهندس: ${r.engineer}\nالإجمالي: ${r.total} | المنجز: ${r.done} | المرحّل: ${r.pending}`);
         };
       });
     }
 
-    function renderAll() {
-      const wallBtn = $("#wallToggleBtn");
-      $("#ribbonStats").innerHTML = `<span class="sv-pill">الأوردرات: ${state.orders.length}</span><span class="sv-pill">طوارئ: ${state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length}</span><span class="sv-pill">OOO: ${state.orders.filter(o => o.status !== "تم الإنجاز" && o.roomStatus === "مغلقة صيانة").length}</span><span class="sv-pill">متوقف: ${state.orders.filter(o => o.status === "متوقف").length}</span><span class="sv-pill">قطع غيار: ${state.parts.length}</span>`;
-      if (wallBtn) $("#ribbonStats").appendChild(wallBtn);
-      renderRoomMap(); renderRequesters(); renderEngineer(); renderManager(); applyTableLabels(); drawWall();
-    }
-
+    function renderAll() { renderRibbon(); renderRoomMap(); renderRequesters(); renderEngineer(); renderManager(); applyTableLabels(); drawWall(); }
     $("#exportCsvBtn").onclick = () => downloadCsv("siva-orders-and-parts.csv", state.orders, state.parts);
-    $("#sendAllWaBtn").onclick = () => {
-      downloadCsv("siva-orders-and-parts.csv", state.orders, state.parts);
-      openWa(`ملخص صيانة سيفا جراند بيتش: إجمالي الأوردرات ${state.orders.length} | طلبات قطع الغيار ${state.parts.length}`);
-    };
+    $("#sendAllWaBtn").onclick = () => { downloadCsv("siva-orders-and-parts.csv", state.orders, state.parts); openWa(`ملخص صيانة سيفا جراند بيتش: إجمالي الأوردرات ${state.orders.length} | طلبات قطع الغيار ${state.parts.length}`); };
     ["reqSourceFilter", "engShiftFilter", "engTradeFilter", "engStatusFilter", "mgrSearch", "mgrShiftFilter", "mgrTradeFilter"].forEach(id => $("#" + id).addEventListener("input", renderAll));
     $("#repeatRoomInput").addEventListener("input", renderRepeatRooms);
-
     const roomParam = new URLSearchParams(location.search).get("room");
     if (roomParam) $("#location").value = normalizeLocation(roomParam);
-
-    const updateClock = () => {
-      $("#liveClock").textContent = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-      renderRequesters();
-      if (unlocked.engineer) renderEngineer();
-      if (unlocked.manager) renderManager();
-      applyTableLabels();
-    };
+    const updateClock = () => { $("#liveClock").textContent = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); renderRequesters(); if (unlocked.engineer) renderEngineer(); if (unlocked.manager) renderManager(); applyTableLabels(); };
     setInterval(updateClock, 30000); updateClock();
-
     loadCache(); renderTechDatalist(); syncViews(); renderAll();
-  </script>
-
-  <script>
-    (() => {
-      const app = document.getElementById("siva-maintenance-app");
-      if (!app) return;
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const watch = (sel, fn) => {
-        const el = app.querySelector(sel);
-        if (el) new MutationObserver(() => fn(el)).observe(el, { childList: true, subtree: true, characterData: true });
-      };
-      ["#reqTable", "#engTable", "#mgrTable", "#engPartsTable", "#mgrPartsTable"].forEach(sel => {
-        const seen = new Set();
-        watch(sel, body => {
-          const rows = [...body.rows].filter(r => /^(SIVA|PRT)-/.test(r.cells[0]?.textContent));
-          const fresh = rows.filter(r => !seen.has(r.cells[0].textContent));
-          if (!reduced && fresh.length <= 3) {
-            fresh.forEach(r => {
-              r.classList.add("fx-new");
-              setTimeout(() => r.classList.remove("fx-new"), 2100);
-            });
-          }
-          rows.forEach(r => seen.add(r.cells[0].textContent));
-        });
-      });
-      let pct = "";
-      const ring = app.querySelector("#perfRing");
-      watch("#perfRing b", b => {
-        if (!ring || b.textContent === pct) return;
-        pct = b.textContent;
-        if (reduced) return;
-        ring.classList.remove("fx-spin");
-        void ring.offsetWidth;
-        ring.classList.add("fx-spin");
-      });
-      app.querySelectorAll(".siva-err").forEach(e => new MutationObserver(() => {
-        const f = e.closest("form");
-        if (!f || !e.textContent || reduced) return;
-        f.classList.remove("fx-shake");
-        void f.offsetWidth;
-        f.classList.add("fx-shake");
-      }).observe(e, { childList: true, subtree: true, characterData: true }));
-    })();
   </script>
 </div>
 </body>
