@@ -15,24 +15,31 @@
       --danger: #b91c1c; --danger-bg: #fee2e2; --warn: #b45309; --warn-bg: #fef3c7;
       --ok: #13865f; --ok-bg: #d9f5e7; --ooo: #6d28d9; --ooo-bg: #ede9fe; --wa: #128c7e;
       --radius: 18px; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
+      --mx: 50%; --my: 18%;
       position: relative; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at 5% 2%, rgba(19, 134, 95, 0.14), transparent 38%), radial-gradient(circle at 96% 13%, rgba(52, 68, 59, 0.1), transparent 42%), linear-gradient(180deg, #f5f8f6 0%, var(--bg) 100%);
-      color: var(--text); line-height: 1.55; padding: 16px; border-radius: 20px; border: 1px solid rgba(19, 134, 95, 0.2);
-      max-width: 1280px; margin: 12px auto; box-shadow: 0 20px 46px rgba(7, 29, 49, 0.13);
+      background: radial-gradient(circle at 5% 2%, rgba(19, 134, 95, 0.16), transparent 38%), radial-gradient(circle at 96% 13%, rgba(52, 68, 59, 0.12), transparent 42%), linear-gradient(180deg, #f5f8f6 0%, var(--bg) 100%);
+      color: var(--text); line-height: 1.55; padding: 16px; border-radius: 20px; border: 1px solid rgba(19, 134, 95, 0.24);
+      max-width: 1280px; margin: 12px auto; box-shadow: 0 22px 52px rgba(7, 29, 49, 0.16);
     }
     #siva-maintenance-app *, #siva-maintenance-app *::before, #siva-maintenance-app *::after { box-sizing: border-box; }
     #siva-maintenance-app > * { position: relative; z-index: 1; }
     .siva-gate { max-width: 430px; margin: 40px auto; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sea); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 16px 36px rgba(27, 55, 41, 0.14); }
     .siva-gate h2 { margin: 0 0 6px; color: var(--navy); font-size: 20px; }
     .siva-gate input { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 8px; font-size: 15px; text-align: center; }
-    .siva-top { position: relative; overflow: hidden; background: linear-gradient(125deg, #17211c, #26382e 58%, #176b4e); color: #fff; border-radius: var(--radius); padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 3px solid var(--gold); box-shadow: 0 14px 30px rgba(23, 80, 58, 0.24); }
-    .siva-brand { display: flex; align-items: center; gap: 12px; }
-    .siva-emblem { width: 52px; height: 52px; border-radius: 14px; background: rgba(139, 224, 184, 0.14); border: 1px solid rgba(139, 224, 184, 0.72); display: grid; place-items: center; color: #b8f1d2; font-weight: 900; font-size: 15px; flex-shrink: 0; }
+    .siva-top { position: relative; overflow: hidden; background: linear-gradient(125deg, #101915, #23382e 54%, #116a4c); color: #fff; border-radius: var(--radius); padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 3px solid var(--gold); box-shadow: 0 18px 38px rgba(18, 72, 52, 0.32); }
+    .siva-brand { display: flex; align-items: center; gap: 14px; }
+    .siva-emblem {
+      position: relative; width: 58px; height: 58px; border-radius: 17px;
+      background: linear-gradient(145deg, rgba(139, 224, 184, 0.25), rgba(19, 134, 95, 0.34));
+      border: 1px solid rgba(184, 241, 210, 0.85); display: grid; place-items: center;
+      color: #e3fcf0; font-weight: 900; font-size: 15px; letter-spacing: .6px; flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), inset 0 0 20px rgba(139, 224, 184, 0.25);
+    }
     .siva-brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
-    .siva-brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.86); }
+    .siva-brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.88); }
     .siva-nav { display: flex; gap: 7px; flex-wrap: wrap; }
     .siva-tab { border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12); color: #fff; padding: 10px 14px; min-height: 40px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .siva-tab.active { background: linear-gradient(135deg, #b8f1d2, #62d39b); color: #173326; border-color: #b8f1d2; }
+    .siva-tab.active { background: linear-gradient(135deg, #c9f7e0, #59cf96); color: #143023; border-color: #c9f7e0; box-shadow: 0 8px 22px rgba(89, 207, 150, 0.42); }
     .sv-ribbon { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: linear-gradient(110deg, #202b26, #2d3d34); color: #e6f1f8; border-radius: 12px; padding: 9px 14px; margin-bottom: 16px; font-size: 12px; }
     .sv-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-weight: 700; }
     .sv-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
@@ -46,9 +53,10 @@
     .sx-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 14px; font-size: 11px; font-weight: 700; color: var(--muted); }
     .sx-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .sx-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-    .sx-pop { position: fixed; z-index: 99980; left: 50%; width: min(90vw, 360px); padding: 16px; border-radius: 14px; text-align: center; font: 800 16px system-ui; color: #fff; direction: rtl; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28); }
-    .sx-urg { top: 14px; transform: translateX(-50%); background: linear-gradient(135deg, #b91c1c, #dc2626); }
-    .sx-done { top: 38%; transform: translateX(-50%); background: #fff; color: #0e704c; border: 5px double #0e704c; }
+    .sx-pop { position: fixed; z-index: 99980; left: 50%; width: min(92vw, 410px); padding: 16px 18px; border-radius: 16px; text-align: right; font: 800 14px/1.5 system-ui; color: #fff; direction: rtl; box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36); border: 1px solid rgba(255,255,255,0.22); }
+    .sx-urg { top: 14px; transform: translateX(-50%); background: linear-gradient(135deg, #991b1b, #dc2626); }
+    .sx-order { top: 14px; transform: translateX(-50%); background: linear-gradient(135deg, #163327, #13865f); }
+    .sx-done { top: 38%; transform: translateX(-50%); text-align: center; background: #fff; color: #0e704c; border: 5px double #0e704c; }
     .sx-wall { position: fixed; inset: 0; z-index: 99970; background: radial-gradient(circle at top, #23382d, #17211c 70%); color: #fff; overflow: auto; padding: 20px; direction: rtl; }
     .sx-wall div { background: #34443b; border-radius: 14px; padding: 18px; margin: 10px 0; font-size: 24px; font-weight: 800; }
     .siva-panel { display: none; }
@@ -120,102 +128,94 @@
     }
   </style>
 
+  <!-- مؤثرات بصرية وشعار سيفا العائم -->
   <style id="sv-fx">
-    #siva-maintenance-app {
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
+    #siva-maintenance-app::before {
+      content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 99995; pointer-events: none;
+      background: linear-gradient(90deg, #13865f, #8be0b8, #36b37e); transform-origin: right;
+      animation: svTopBar 1.2s var(--ease-out) both;
     }
+    #siva-maintenance-app.fx-alert-flash::before {
+      opacity: 1; transform: scaleX(1);
+      background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981);
+      animation: svAlertPulseBar 1.6s ease-in-out 2;
+    }
+    #siva-maintenance-app::after {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(560px circle at var(--mx) var(--my), rgba(54, 179, 126, 0.13), transparent 64%);
+    }
+    @media (hover: none), (pointer: coarse) { #siva-maintenance-app::after { display: none; } }
+
     #siva-maintenance-app .siva-kpi .val,
-    #siva-maintenance-app .sv-ring b {
-      font-variant-numeric: tabular-nums;
+    #siva-maintenance-app .sv-ring b { font-variant-numeric: tabular-nums; }
+
+    #siva-maintenance-app .siva-emblem { animation: svFloat 3.4s ease-in-out infinite; will-change: transform; }
+    #siva-maintenance-app .siva-emblem::before {
+      content: ""; position: absolute; inset: -6px; border-radius: 22px; z-index: -1;
+      background: conic-gradient(from 0deg, rgba(139, 224, 184, 0.95), transparent 34%, rgba(54, 179, 126, 0.8), transparent 72%, rgba(139, 224, 184, 0.95));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; padding: 1.8px;
+      animation: svOrbit 6.5s linear infinite;
+    }
+    #siva-maintenance-app .siva-emblem::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.42) 50%, transparent 78%);
+      transform: translateX(-145%); animation: svEmblemShine 4.2s var(--ease-out) infinite;
     }
     #siva-maintenance-app .siva-top::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.11) 50%, transparent 70%);
-      transform: translateX(-120%);
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 26%, rgba(184, 241, 210, 0.16) 50%, transparent 74%);
+      transform: translateX(-125%); animation: svHeaderSweep 6.5s var(--ease-out) infinite;
     }
-    #siva-maintenance-app .siva-top:hover::after {
-      animation: svSheen 1.1s var(--ease-out);
-    }
-    #siva-maintenance-app .siva-panel.active {
-      animation: svPanelIn 260ms var(--ease-out) both;
-    }
-    #siva-maintenance-app :is(.siva-card, .siva-kpi, .siva-report, .siva-btn, .siva-tab) {
-      transition: transform .2s var(--ease-out), box-shadow .22s var(--ease-out), filter .2s ease, background-color .2s ease;
-    }
-    #siva-maintenance-app :is(.siva-kpi, .siva-report):hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(19, 134, 95, .14);
-    }
-    #siva-maintenance-app :is(.siva-btn, .siva-tab):hover:not(:disabled) {
-      transform: translateY(-1.5px);
-      filter: brightness(1.05);
-    }
-    #siva-maintenance-app :is(.siva-btn, .siva-tab):active:not(:disabled) {
-      transform: scale(.97);
-    }
-    #siva-maintenance-app :is(input, select, textarea):focus-visible {
-      outline: none;
-      border-color: #15976a;
-      box-shadow: 0 0 0 3px rgba(21, 151, 106, .18);
-    }
-    #siva-maintenance-app tbody tr:hover td {
-      background: #eef9f2;
-    }
-    #siva-maintenance-app tr.fx-new td {
-      animation: svFlash 1.8s ease;
-    }
-    #siva-maintenance-app .sx-map div {
-      transition: transform .22s var(--ease-out), box-shadow .22s ease, background-color .35s ease;
-    }
-    #siva-maintenance-app .sx-map div:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.16);
-    }
-    #siva-maintenance-app .sx-map div.ooo {
-      animation: svOooPulse 2.8s ease-in-out infinite;
-    }
-    #siva-maintenance-app .bg-urgent {
-      animation: svUrgentSoft 2.1s ease-in-out infinite;
-    }
-    #siva-maintenance-app .sv-dot {
-      animation: svPing 2.2s infinite;
-    }
-    #siva-maintenance-app .sv-ring.fx-spin {
-      animation: svSpin .7s var(--ease-out);
-    }
-    #siva-maintenance-app .sv-bar i {
-      transform-origin: right;
-      animation: svGrow .65s var(--ease-out);
-    }
-    #siva-maintenance-app .fx-shake {
-      animation: svShake .35s;
-    }
+    #siva-maintenance-app .siva-panel.active { animation: svPanelIn 320ms var(--ease-out) both; }
+    #siva-maintenance-app .siva-panel.active .siva-card { animation: svCardIn 420ms var(--ease-out) backwards; }
+    #siva-maintenance-app .siva-panel.active .siva-card:nth-of-type(2) { animation-delay: .08s; }
+    #siva-maintenance-app .siva-panel.active .siva-card:nth-of-type(n+3) { animation-delay: .15s; }
+    #siva-maintenance-app :is(.siva-card, .siva-kpi, .siva-report, .siva-btn, .siva-tab) { transition: transform .22s var(--ease-out), box-shadow .24s var(--ease-out), filter .2s ease, background-color .2s ease; }
+    #siva-maintenance-app :is(.siva-kpi, .siva-report):hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(19, 134, 95, .16); }
+    #siva-maintenance-app :is(.siva-btn, .siva-tab):hover:not(:disabled) { transform: translateY(-1.5px); filter: brightness(1.06); }
+    #siva-maintenance-app :is(.siva-btn, .siva-tab):active:not(:disabled) { transform: scale(.97); }
+    #siva-maintenance-app :is(input, select, textarea):focus-visible { outline: none; border-color: #15976a; box-shadow: 0 0 0 3px rgba(21, 151, 106, .2); }
+    #siva-maintenance-app tbody tr:hover td { background: #eef9f2; }
+    #siva-maintenance-app tr.fx-new td { animation: svFlash 2.2s ease; }
+    #siva-maintenance-app .sx-map div { transition: transform .22s var(--ease-out), box-shadow .22s ease, background-color .35s ease; }
+    #siva-maintenance-app .sx-map div:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18); }
+    #siva-maintenance-app .sx-map div.ooo { animation: svOooPulse 2.8s ease-in-out infinite; }
+    #siva-maintenance-app .bg-urgent { animation: svUrgentRing 1.6s ease-in-out infinite; }
+    #siva-maintenance-app .sv-dot { animation: svPing 2s infinite; }
+    #siva-maintenance-app .sv-ring.fx-spin { animation: svSpin .75s var(--ease-out); }
+    #siva-maintenance-app .sv-bar i { transform-origin: right; animation: svGrow .7s var(--ease-out); }
+    #siva-maintenance-app .fx-shake { animation: svShake .35s; }
     .sv-modal-backdrop { animation: svFade .2s ease; }
-    .sv-modal { animation: svPop .28s var(--ease-spring); }
-    .sv-toast { animation: svToastIn .26s var(--ease-spring); }
+    .sv-modal { animation: svPop .3s var(--ease-spring); }
+    .sv-toast, .sx-pop { animation: svToastIn .32s var(--ease-spring); }
 
-    @keyframes svSheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
-    @keyframes svPanelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes svFlash { 0%, 35% { background: #b7efd0; } }
-    @keyframes svOooPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, .32); } 50% { box-shadow: 0 0 0 6px rgba(109, 40, 217, 0); } }
-    @keyframes svUrgentSoft { 0%, 100% { opacity: 1; } 50% { opacity: .74; } }
-    @keyframes svPing { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } }
-    @keyframes svSpin { from { transform: rotate(-140deg) scale(.9); } }
+    @keyframes svTopBar { from { transform: scaleX(0); opacity: 1; } 85% { opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+    @keyframes svAlertPulseBar { 0%, 100% { transform: scaleX(0.25); opacity: .75; } 50% { transform: scaleX(1); opacity: 1; } }
+    @keyframes svFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(2.2deg); } }
+    @keyframes svOrbit { to { transform: rotate(360deg); } }
+    @keyframes svEmblemShine { 0%, 62% { transform: translateX(-145%); } 100% { transform: translateX(145%); } }
+    @keyframes svHeaderSweep { 0%, 72% { transform: translateX(-125%); } 100% { transform: translateX(125%); } }
+    @keyframes svPanelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes svCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes svFlash { 0%, 40% { background: #a7f3d0; } }
+    @keyframes svOooPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, .34); } 50% { box-shadow: 0 0 0 7px rgba(109, 40, 217, 0); } }
+    @keyframes svUrgentRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, .45); } 50% { box-shadow: 0 0 0 7px rgba(185, 28, 28, 0); } }
+    @keyframes svPing { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .65); } 70%, 100% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); } }
+    @keyframes svSpin { from { transform: rotate(-150deg) scale(.88); } }
     @keyframes svGrow { from { transform: scaleX(0); } }
     @keyframes svFade { from { opacity: 0; } }
-    @keyframes svPop { from { opacity: 0; transform: scale(.94) translateY(10px); } }
-    @keyframes svToastIn { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes svPop { from { opacity: 0; transform: scale(.93) translateY(12px); } }
+    @keyframes svToastIn { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
     @keyframes svShake { 25% { transform: translateX(7px); } 75% { transform: translateX(-7px); } }
 
     @media (prefers-reduced-motion: reduce) {
-      #siva-maintenance-app *, .sv-modal, .sv-toast, .sx-pop { animation: none !important; transition: none !important; }
+      #siva-maintenance-app *, #siva-maintenance-app::before, #siva-maintenance-app::after,
+      #siva-maintenance-app .siva-emblem::before, #siva-maintenance-app .siva-emblem::after,
+      .sv-modal, .sv-toast, .sx-pop { animation: none !important; transition: none !important; }
     }
     @media print {
-      #siva-maintenance-app * { animation: none !important; }
+      #siva-maintenance-app *, #siva-maintenance-app::before, #siva-maintenance-app::after { animation: none !important; }
     }
   </style>
 
@@ -252,6 +252,7 @@
         <span class="sv-pill" id="authUserLabel">وضع الوردية</span>
       </div>
       <div class="siva-actions" id="ribbonStats">
+        <button type="button" class="siva-btn siva-btn-gold siva-btn-sm" id="pushPermBtn">📲 تفعيل إشعارات الجهاز</button>
         <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="wallToggleBtn">🖥️ شاشة العرض</button>
       </div>
     </div>
@@ -312,6 +313,7 @@
           <div class="siva-card-head">
             <h2>تشغيل وتوجيه الأوردرات</h2>
             <div class="siva-actions">
+              <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="testRingBtn">🔊 اختبار رنة</button>
               <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="soundToggleBtn">🔔 الصوت شغال</button>
               <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="manageTechsBtn">إدارة الفنيين</button>
               <button type="button" class="siva-btn siva-btn-ghost siva-btn-sm" id="engLockBtn">قفل الإدارة</button>
@@ -456,8 +458,8 @@
     let activeRole = "engineer";
     let unsubs = [];
     let audioCtx = null, soundMuted = false, wallEl = null;
-    const alertedUrgentIds = new Set(), prevOrderStatus = new Map();
-    let urgentBaselineReady = false;
+    const seenOrderIds = new Set(), prevOrderStatus = new Map();
+    let baselineReady = false;
 
     let app = null, auth = null, db = null, firebaseReady = false;
     try {
@@ -476,10 +478,10 @@
       const t = document.createElement("div"); t.className = "sv-toast"; t.textContent = msg;
       document.body.appendChild(t); setTimeout(() => t.remove(), ms);
     };
-    const popAlert = (cls, text) => {
+    const popAlert = (cls, html) => {
       document.querySelectorAll(".sx-pop." + cls).forEach(n => n.remove());
-      const d = document.createElement("div"); d.className = "sx-pop " + cls; d.textContent = text;
-      document.body.appendChild(d); setTimeout(() => d.remove(), cls === "sx-urg" ? 5500 : 1800);
+      const d = document.createElement("div"); d.className = "sx-pop " + cls; d.innerHTML = html;
+      document.body.appendChild(d); setTimeout(() => d.remove(), cls === "sx-urg" ? 6200 : cls === "sx-order" ? 4500 : 1800);
     };
     const explainDbError = err => {
       const code = err?.code || "";
@@ -492,16 +494,85 @@
       if (soundMuted) return;
       try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch {}
     }
-    function playUrgentBeep() {
-      if (soundMuted || !audioCtx) return;
+
+    // رنة قوية متعددة النغمات شبيهة بإشعارات الموبايل والكمبيوتر
+    function playRingtone(isUrgent = false) {
+      if (soundMuted) return;
+      unlockAudio();
+      if (!audioCtx) return;
       try {
-        [0, 0.35, 0.7].forEach(d => {
-          const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + d;
-          o.frequency.value = 880; g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-          o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + 0.3);
+        const pattern = isUrgent
+          ? [[0, 987.77, 0.22], [0.24, 1318.51, 0.22], [0.48, 987.77, 0.22], [0.9, 1318.51, 0.25], [1.18, 1567.98, 0.35]]
+          : [[0, 783.99, 0.16], [0.18, 1046.5, 0.22], [0.42, 1318.51, 0.28]];
+        pattern.forEach(([delay, freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const t = audioCtx.currentTime + delay;
+          osc.type = isUrgent ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(isUrgent ? 0.36 : 0.28, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + dur + 0.04);
         });
+        if (navigator.vibrate) navigator.vibrate(isUrgent ? [240, 110, 240, 110, 360] : [180, 90, 220]);
       } catch {}
     }
+
+    async function requestDeviceNotifications() {
+      if (!("Notification" in window)) { toast("المتصفح لا يدعم إشعارات النظام الخارجية"); return; }
+      if (Notification.permission === "granted") {
+        $("#pushPermBtn").textContent = "✅ الإشعارات مفعّلة";
+        playRingtone(false);
+        new Notification("سيفا جراند بيتش", { body: "إشعارات الصيانة الخارجية مفعّلة وجاهزة.", tag: "siva-test" });
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        $("#pushPermBtn").textContent = "✅ الإشعارات مفعّلة";
+        playRingtone(false);
+        new Notification("سيفا جراند بيتش", { body: "تم تفعيل إشعارات طلبات الصيانة الخارجية.", tag: "siva-ready" });
+      } else {
+        toast("تم رفض إذن الإشعارات من المتصفح");
+      }
+    }
+
+    function sendSystemNotification(order) {
+      const isUrgent = order.priority === "طارئ";
+      root.classList.remove("fx-alert-flash");
+      void root.offsetWidth;
+      root.classList.add("fx-alert-flash");
+      setTimeout(() => root.classList.remove("fx-alert-flash"), 3400);
+
+      popAlert(
+        isUrgent ? "sx-urg" : "sx-order",
+        `${isUrgent ? "🚨 أوردر طارئ" : "🔔 طلب صيانة جديد"} — ${esc(order.source)}<br><small>${esc(order.id)} • ${esc(normalizeLocation(order.location))} • ${esc(order.trade)}</small>`
+      );
+
+      if (unlocked.engineer || $("#engineer")?.classList.contains("active") || document.hidden) {
+        playRingtone(isUrgent);
+      }
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          const n = new Notification(
+            `${isUrgent ? "🚨 طارئ | " : "🔔 "}سيفا — ${order.source}`,
+            {
+              body: `${order.id} | ${normalizeLocation(order.location)} | ${order.trade}\n${order.description || ""}`.trim(),
+              tag: order.id,
+              renotify: true,
+              requireInteraction: isUrgent
+            }
+          );
+          n.onclick = () => { window.focus(); n.close(); };
+        } catch {}
+      }
+    }
+
+    $("#pushPermBtn").onclick = requestDeviceNotifications;
+    $("#testRingBtn").onclick = () => { playRingtone(true); toast("جاري تشغيل رنة الطوارئ..."); };
+
     function formatAgeBadge(order) {
       if (!order.createdAt || order.status === "تم الإنجاز" || (order.priority !== "طارئ" && order.status !== "متوقف")) return "";
       const mins = Math.max(0, Math.floor((Date.now() - Number(order.createdAt)) / 60000));
@@ -526,21 +597,18 @@
     const setDbBadge = (ok, label) => { $("#dbStatus").textContent = label; $("#dbDot").style.background = ok ? "#22c55e" : "#f59e0b"; };
 
     function checkOrderEvents() {
-      const urgentOpen = state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز");
-      if (!urgentBaselineReady) {
-        urgentOpen.forEach(o => alertedUrgentIds.add(o.id));
-        state.orders.forEach(o => prevOrderStatus.set(o.id, o.status));
-        urgentBaselineReady = true; return;
+      if (!baselineReady) {
+        state.orders.forEach(o => { seenOrderIds.add(o.id); prevOrderStatus.set(o.id, o.status); });
+        baselineReady = true; return;
       }
-      const fresh = urgentOpen.filter(o => !alertedUrgentIds.has(o.id));
-      urgentOpen.forEach(o => alertedUrgentIds.add(o.id));
-      if (fresh.length) {
-        popAlert("sx-urg", `🚨 طارئ: ${fresh[0].location} — ${fresh[0].trade}`);
-        if (unlocked.engineer && $("#engineer")?.classList.contains("active")) { playUrgentBeep(); toast(`🚨 أوردر طارئ: ${fresh[0].id}`, 7000); }
-      }
+      const newOrders = state.orders.filter(o => !seenOrderIds.has(o.id));
+      newOrders.forEach(o => {
+        seenOrderIds.add(o.id);
+        sendSystemNotification(o);
+      });
       state.orders.forEach(o => {
         const prev = prevOrderStatus.get(o.id);
-        if (prev && prev !== o.status && o.status === "تم الإنجاز") popAlert("sx-done", `✓ تم الإنجاز ${o.id}`);
+        if (prev && prev !== o.status && o.status === "تم الإنجاز") popAlert("sx-done", `✓ تم الإنجاز ${esc(o.id)}`);
         prevOrderStatus.set(o.id, o.status);
       });
     }
@@ -608,7 +676,7 @@
     } else setDbBadge(false, "وضع محلي");
 
     document.addEventListener("click", unlockAudio, { once: true });
-    $("#soundToggleBtn").onclick = () => { soundMuted = !soundMuted; $("#soundToggleBtn").textContent = soundMuted ? "🔕 الصوت مقفول" : "🔔 الصوت شغال"; if (!soundMuted) { unlockAudio(); playUrgentBeep(); } };
+    $("#soundToggleBtn").onclick = () => { soundMuted = !soundMuted; $("#soundToggleBtn").textContent = soundMuted ? "🔕 الصوت مقفول" : "🔔 الصوت شغال"; if (!soundMuted) playRingtone(false); };
 
     function drawWall() {
       if (!wallEl) return;
@@ -629,6 +697,7 @@
       $("#pageGateErr").textContent = "";
       $("#pageGate").style.display = "none";
       $("#appShell").style.display = "block";
+      if ("Notification" in window && Notification.permission === "granted") $("#pushPermBtn").textContent = "✅ الإشعارات مفعّلة";
       activeRole = "engineer";
       try { await ensureServiceLogin("engineer"); } catch (err) { toast(explainDbError(err)); }
       renderAll();
@@ -700,7 +769,10 @@
           });
         } catch (err) { toast(explainDbError(err)); return; }
       } else { state.orders.unshift(order); saveCache(); }
-      e.target.reset(); checkOrderEvents(); renderAll(); toast("تم إرسال الأوردر " + id);
+      e.target.reset();
+      seenOrderIds.add(order.id);
+      sendSystemNotification(order);
+      renderAll(); toast("تم إرسال الأوردر " + id);
     };
 
     $("#engPartsForm").onsubmit = async e => {
@@ -838,8 +910,9 @@
     }
 
     function renderRibbon() {
-      const wallBtn = $("#wallToggleBtn");
+      const pushBtn = $("#pushPermBtn"), wallBtn = $("#wallToggleBtn");
       $("#ribbonStats").innerHTML = `<span class="sv-pill">الأوردرات: ${state.orders.length}</span><span class="sv-pill">طوارئ: ${state.orders.filter(o => o.priority === "طارئ" && o.status !== "تم الإنجاز").length}</span><span class="sv-pill">OOO: ${state.orders.filter(o => o.status !== "تم الإنجاز" && o.roomStatus === "مغلقة صيانة").length}</span><span class="sv-pill">متوقف: ${state.orders.filter(o => o.status === "متوقف").length}</span><span class="sv-pill">قطع غيار: ${state.parts.length}</span>`;
+      if (pushBtn) $("#ribbonStats").appendChild(pushBtn);
       if (wallBtn) $("#ribbonStats").appendChild(wallBtn);
     }
 
@@ -974,6 +1047,19 @@
       const app = document.getElementById("siva-maintenance-app");
       if (!app || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+      if (matchMedia("(pointer: fine)").matches) {
+        let raf = 0;
+        app.addEventListener("pointermove", e => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            const rect = app.getBoundingClientRect();
+            app.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+            app.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+            raf = 0;
+          });
+        }, { passive: true });
+      }
+
       const seenRows = new Set();
       ["#reqTable", "#engTable", "#mgrTable", "#engPartsTable", "#mgrPartsTable"].forEach(sel => {
         const body = app.querySelector(sel);
@@ -984,7 +1070,7 @@
           if (fresh.length && fresh.length <= 3) {
             fresh.forEach(r => {
               r.classList.add("fx-new");
-              setTimeout(() => r.classList.remove("fx-new"), 1900);
+              setTimeout(() => r.classList.remove("fx-new"), 2250);
             });
           }
           rows.forEach(r => seenRows.add(r.cells[0].textContent.trim()));
