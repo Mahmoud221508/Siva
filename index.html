@@ -296,7 +296,7 @@
             <div class="siva-field"><label for="shift">الوردية</label><select id="shift" required><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select></div>
             <div class="siva-field"><label for="location">رقم الغرفة / المكان</label><input id="location" list="sivaAreaList" placeholder="مثال: 312 أو Room 312 أو المطبخ..." required /><datalist id="sivaAreaList"></datalist></div>
             <div class="siva-field"><label for="roomStatus">حالة الغرفة</label><select id="roomStatus"><option value="شاغرة">شاغرة (Vacant)</option><option value="مشغولة">مشغولة (Occupied)</option><option value="مغلقة صيانة">مغلقة صيانة (OOO)</option></select></div>
-            <div class="siva-field"><label for="trade">التخصص الرئيسي</label><select id="trade" required><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select></div>
+            <div class="siva-field"><label for="trade">التخصص الرئيسي</label><select id="trade" required><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option><option>سباكة</option><option>معدات</option><option>مرمات</option></select></div>
             <div class="siva-field"><label for="assetType">نوع المعدة / الأصل (اختياري)</label><input id="assetType" list="sivaAssetList" placeholder="مثال: تكييف سبليت / آيس ميكر / هود..." /><datalist id="sivaAssetList"></datalist></div>
             <div class="siva-field"><label for="priority">الأولوية</label><select id="priority"><option value="عادي">عادي</option><option value="طارئ">طارئ</option><option value="مجدول">مجدول</option></select></div>
           </div>
@@ -338,7 +338,7 @@
           </div>
           <div class="siva-toolbar">
             <select id="engShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
-            <select id="engTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
+            <select id="engTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option><option>سباكة</option><option>معدات</option><option>مرمات</option></select>
             <select id="engStatusFilter"><option value="">كل الحالات</option><option value="جديد">جديد</option><option value="جاري العمل">جاري العمل</option><option value="متوقف">متوقف</option><option value="تم الإنجاز">تم الإنجاز</option></select>
           </div>
           <datalist id="sivaTechList"></datalist>
@@ -352,7 +352,7 @@
               <div class="siva-field"><label for="engPartOrderId">رقم الأوردر المرتبط (اختياري)</label><input id="engPartOrderId" placeholder="مثال: SIVA-1001" /></div>
               <div class="siva-field"><label for="engPartName">اسم / رقم قطعة الغيار</label><input id="engPartName" required placeholder="مثال: كباستور 45uF / رومان بلي" /></div>
               <div class="siva-field"><label for="engPartQty">الكمية</label><input id="engPartQty" type="number" min="1" value="1" required /></div>
-              <div class="siva-field"><label for="engPartTrade">التخصص</label><select id="engPartTrade"><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select></div>
+              <div class="siva-field"><label for="engPartTrade">التخصص</label><select id="engPartTrade"><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option><option>سباكة</option><option>معدات</option><option>مرمات</option></select></div>
               <div class="siva-field"><label for="engPartUrgency">الأولوية</label><select id="engPartUrgency"><option value="عادي">عادي</option><option value="طارئ">طارئ</option><option value="مجدول">مجدول</option></select></div>
             </div>
             <div class="siva-field siva-mt"><label for="engPartNotes">ملاحظات الشراء</label><textarea id="engPartNotes"></textarea></div>
@@ -408,7 +408,7 @@
           <div class="siva-toolbar">
             <input id="mgrSearch" placeholder="بحث برقم الأوردر أو الغرفة أو المعدة..." />
             <select id="mgrShiftFilter"><option value="">كل الورديات</option><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option><option value="ليلي">ليلي</option></select>
-            <select id="mgrTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option></select>
+            <select id="mgrTradeFilter"><option value="">كل التخصصات</option><option value="كهرباء">كهرباء</option><option value="تبريد وتكييف">تبريد وتكييف</option><option value="نجارة">نجارة</option><option value="نقاشة">نقاشة</option><option value="لحام">لحام</option><option value="عمالة">عمالة</option><option>سباكة</option><option>معدات</option><option>مرمات</option></select>
           </div>
           <div class="siva-table-wrap"><table><thead><tr><th>الأوردر</th><th>التاريخ / الوردية</th><th>المصدر</th><th>الموقع</th><th>التخصص / المعدة</th><th>الأولوية</th><th>الفني</th><th>الحالة</th><th>سبب الإيقاف</th><th>حذف</th></tr></thead><tbody id="mgrTable"></tbody></table></div>
         </div>
