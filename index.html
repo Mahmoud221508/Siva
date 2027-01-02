@@ -436,7 +436,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, runTransaction, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
@@ -449,11 +449,7 @@
     };
 
     const PAGE_PASS = "8795";
-    const PANEL_PINS = { engineer: "8795@#", manager: "8795@#$" };
-    const SERVICE_ACCOUNTS = {
-      engineer: { email: "engineer@siva.local", password: PANEL_PINS.engineer },
-      manager:  { email: "manager@siva.local",  password: PANEL_PINS.manager }
-    };
+    const STAFF_EMAILS = { engineer: "engineer@siva.local", manager: "manager@siva.local" };
     const WA_PHONE = "201101115851";
     const CACHE_KEY = "siva_grand_pin_cache_v8795";
     const PREFS_KEY = "siva_notif_prefs_v8795";
@@ -527,26 +523,32 @@
       if (!audioCtx) return;
       try {
         const comp = audioCtx.createDynamicsCompressor();
-        comp.threshold.value = -10; comp.knee.value = 4; comp.ratio.value = 16; comp.attack.value = 0.002;
+        comp.threshold.value = -12; comp.ratio.value = 20; comp.attack.value = 0.002;
         comp.connect(audioCtx.destination);
-        const tone = (at, freq, dur, type, vol) => {
-          const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + at;
-          o.type = type; o.frequency.value = freq;
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-          g.gain.setValueAtTime(vol, t + dur * 0.7);
-          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-          o.connect(g).connect(comp); o.start(t); o.stop(t + dur);
+        const tone = (at, freq, dur, type, vol, to) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain(), s = audioCtx.currentTime + at;
+          o.type = type; o.frequency.setValueAtTime(freq, s);
+          if (to) o.frequency.linearRampToValueAtTime(to, s + dur);
+          g.gain.setValueAtTime(0.001, s);
+          g.gain.exponentialRampToValueAtTime(vol, s + 0.015);
+          g.gain.setValueAtTime(vol, s + dur * 0.75);
+          g.gain.exponentialRampToValueAtTime(0.001, s + dur);
+          o.connect(g).connect(comp); o.start(s); o.stop(s + dur);
         };
-        [1046.5, 1318.5, 1568].forEach((f, i) => { tone(i * 0.2, f, 0.35, "square", 0.6); tone(i * 0.2, f * 2, 0.35, "sine", 0.5); });
-        for (let i = 0; i < (isUrgent ? 10 : 4); i++) tone(0.8 + i * 0.16, i % 2 ? 1480 : 2093, 0.15, "square", 0.9);
-        if (navigator.vibrate) navigator.vibrate(isUrgent ? [500, 150, 500, 150, 800] : [350, 120, 350]);
+        if (isUrgent) {
+          for (let i = 0; i < 4; i++) { tone(i * 0.6, 700, 0.3, "sawtooth", 0.9, 1500); tone(i * 0.6 + 0.3, 1500, 0.3, "square", 0.7, 700); }
+        } else {
+          [0, 0.9].forEach(d => [880, 1109, 1319, 1760].forEach((f, i) => { tone(d + i * 0.16, f, 0.4, "triangle", 0.9); tone(d + i * 0.16, f * 2, 0.25, "square", 0.2); }));
+        }
+        navigator.vibrate?.(isUrgent ? [500, 150, 500, 150, 800] : [250, 100, 250]);
       } catch {}
     }
     function playRingtone(isUrgent = false) {
-      stopRing(); ringOnce(isUrgent);
-      let left = isUrgent ? 7 : 1;
-      ringTimer = setInterval(() => { ringOnce(isUrgent); if (--left <= 0) stopRing(); }, isUrgent ? 3500 : 1900);
+      stopRing();
+      if (isGuest()) return ringOnce(false);
+      ringOnce(isUrgent);
+      let left = isUrgent ? Infinity : 2; // الطارئ يستمر حتى لمس الشاشة
+      ringTimer = setInterval(() => { ringOnce(isUrgent); if (--left <= 0) stopRing(); }, isUrgent ? 2800 : 2600);
     }
 
     function syncPushBtnLabel() {
@@ -676,7 +678,7 @@
         applyTableLabels(); drawWall();
       }, onSnapErr));
 
-      if (roleAtSub === "engineer" || roleAtSub === "manager") {
+      if (!auth.currentUser.isAnonymous) {
         unsubs.push(onSnapshot(query(collection(db, "spare_parts"), orderBy("createdAt", "desc")), snap => {
           state.parts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderRibbon();
@@ -699,20 +701,31 @@
       }, onSnapErr));
     }
 
-    async function ensureServiceLogin(role) {
+    async function ensureServiceLogin() {
       if (!firebaseReady) return true;
-      const acc = SERVICE_ACCOUNTS[role];
-      if (!acc) return false;
-      if (auth.currentUser?.email === acc.email) return true;
-      await signInWithEmailAndPassword(auth, acc.email, acc.password);
+      await auth.authStateReady();
+      if (!auth.currentUser) await signInAnonymously(auth);
       return true;
     }
+    const isGuest = () => firebaseReady && (!auth.currentUser || auth.currentUser.isAnonymous);
+    async function staffLogin(role, pass, errBox) {
+      activeRole = role;
+      if (!firebaseReady) return true; // وضع تجربة محلي
+      try { await signInWithEmailAndPassword(auth, STAFF_EMAILS[role], pass); return true; }
+      catch { $(errBox).textContent = "كلمة المرور غير صحيحة أو لا يوجد اتصال"; return false; }
+    }
+    async function staffLogout() {
+      if (!firebaseReady || isGuest()) return;
+      unsubs.forEach(fn => fn()); unsubs = []; state.parts = []; state.reports = [];
+      await signOut(auth); await ensureServiceLogin();
+    }
+    async function keepAwake() { try { await navigator.wakeLock?.request("screen"); } catch {} }
 
     if (firebaseReady) {
       onAuthStateChanged(auth, user => {
         if (user) {
           setDbBadge(true, "متصل بـ Firestore");
-          $("#authUserLabel").textContent = activeRole === "manager" ? "مدير الصيانة" : "مهندس الوردية";
+          $("#authUserLabel").textContent = user.isAnonymous ? "قسم مُرسل" : user.email === STAFF_EMAILS.manager ? "مدير الصيانة" : "مهندس الوردية";
           subscribeDb();
         } else {
           setDbBadge(false, "بانتظار الدخول");
@@ -752,8 +765,7 @@
       if (prefs.wantPush && "Notification" in window && Notification.permission === "default") {
         try { await Notification.requestPermission(); syncPushBtnLabel(); } catch {}
       }
-      activeRole = "engineer";
-      try { await ensureServiceLogin("engineer"); } catch (err) { toast(explainDbError(err)); }
+      try { await ensureServiceLogin(); } catch (err) { toast(explainDbError(err)); }
       renderAll();
     };
 
@@ -779,22 +791,20 @@
 
     $("#engLock").onsubmit = async e => {
       e.preventDefault(); unlockAudio();
-      if ($("#engPass").value !== PANEL_PINS.engineer) { $("#engErr").textContent = "كلمة المرور غير صحيحة"; return; }
-      $("#engErr").textContent = ""; activeRole = "engineer";
-      try { await ensureServiceLogin("engineer"); } catch (err) { toast(explainDbError(err)); }
-      unlocked.engineer = true; $("#engPass").value = ""; syncViews(); renderAll();
+      $("#engErr").textContent = "";
+      if (!await staffLogin("engineer", $("#engPass").value, "#engErr")) return;
+      keepAwake(); unlocked.engineer = true; $("#engPass").value = ""; syncViews(); renderAll();
     };
 
     $("#mgrLock").onsubmit = async e => {
       e.preventDefault();
-      if ($("#mgrPass").value !== PANEL_PINS.manager) { $("#mgrErr").textContent = "كلمة المرور غير صحيحة"; return; }
-      $("#mgrErr").textContent = ""; activeRole = "manager";
-      try { await ensureServiceLogin("manager"); } catch (err) { toast(explainDbError(err)); }
+      $("#mgrErr").textContent = "";
+      if (!await staffLogin("manager", $("#mgrPass").value, "#mgrErr")) return;
       unlocked.manager = true; $("#mgrPass").value = ""; syncViews(); renderAll();
     };
 
-    $("#engLockBtn").onclick = () => { unlocked.engineer = false; syncViews(); };
-    $("#mgrLockBtn").onclick = () => { unlocked.manager = false; syncViews(); };
+    $("#engLockBtn").onclick = () => { unlocked.engineer = false; syncViews(); staffLogout(); };
+    $("#mgrLockBtn").onclick = () => { unlocked.manager = false; syncViews(); staffLogout(); };
     $("#printBtn").onclick = () => window.print();
 
     $("#orderForm").onsubmit = async e => {
@@ -805,14 +815,14 @@
       let id = "SIVA-" + (state.counter + 1);
       if (!firebaseReady) state.counter++;
       const order = {
-        id, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(), startedAt: null, doneAt: null,
+        id, date: new Date().toLocaleDateString("en-CA"), createdAt: Date.now(), startedAt: null, doneAt: null,
         source: $("#source").value, shift: $("#shift").value, location, roomStatus: $("#roomStatus").value,
         trade: $("#trade").value, assetType: $("#assetType").value.trim(), priority: $("#priority").value,
         description, status: "جديد", tech: "", stopReason: "", photo: svPhoto, ackAt: null, confirm: ""
       };
       if (firebaseReady) {
         try {
-          if (!auth.currentUser) await ensureServiceLogin("engineer");
+          if (!auth.currentUser) await ensureServiceLogin();
           await runTransaction(db, async tx => {
             const ref = doc(db, "config", "counter");
             const snap = await tx.get(ref);
@@ -843,7 +853,7 @@
         requestedBy: "مهندس الوردية", status: "قيد المراجعة"
       };
       if (firebaseReady) {
-        try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "spare_parts", id), item); }
+        try { await ensureServiceLogin(); await setDoc(doc(db, "spare_parts", id), item); }
         catch (err) { toast(explainDbError(err)); return; }
       } else { state.parts.unshift(item); saveCache(); }
       e.target.reset(); $("#engPartQty").value = "1"; renderEngineer(); renderManager(); toast("تم إضافة طلب الشراء " + id);
@@ -884,7 +894,7 @@
       b.querySelector("#delConfirm").onclick = async () => {
         closeModal();
         if (firebaseReady) {
-          try { await ensureServiceLogin("manager"); await deleteDoc(doc(db, "orders", id)); }
+          try { await ensureServiceLogin(); await deleteDoc(doc(db, "orders", id)); }
           catch (err) { toast(explainDbError(err)); return; }
         } else { state.orders = state.orders.filter(o => o.id !== id); saveCache(); }
         renderAll(); toast("تم حذف الأوردر " + id);
@@ -914,7 +924,7 @@
       if (!name || !name.trim()) return;
       state.technicians = [...new Set([name.trim(), ...state.technicians])];
       renderTechDatalist(); renderEngineer(); saveCache();
-      if (firebaseReady) { try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "config", "technicians"), { list: state.technicians }, { merge: true }); } catch {} }
+      if (firebaseReady) { try { await ensureServiceLogin(); await setDoc(doc(db, "config", "technicians"), { list: state.technicians }, { merge: true }); } catch {} }
       toast("تمت إضافة الفني");
     };
 
@@ -931,7 +941,7 @@
         shiftOrderIds: shiftOrders.map(o => o.id), notes
       };
       if (firebaseReady) {
-        try { await ensureServiceLogin("engineer"); await setDoc(doc(db, "shift_reports", repId), rep); }
+        try { await ensureServiceLogin(); await setDoc(doc(db, "shift_reports", repId), rep); }
         catch (err) { toast(explainDbError(err)); return; }
       } else { state.reports.unshift(rep); saveCache(); }
       $("#handoverNotes").value = ""; renderManager(); toast("تم حفظ تقرير الوردية");
@@ -1030,7 +1040,7 @@
         btn.onclick = async () => {
           const item = state.parts.find(x => x.id === id); if (!item) return;
           item.status = "معتمد للشراء";
-          if (firebaseReady) { try { await ensureServiceLogin("engineer"); await updateDoc(doc(db, "spare_parts", id), { status: "معتمد للشراء" }); } catch (err) { toast(explainDbError(err)); return; } }
+          if (firebaseReady) { try { await ensureServiceLogin(); await updateDoc(doc(db, "spare_parts", id), { status: "معتمد للشراء" }); } catch (err) { toast(explainDbError(err)); return; } }
           else saveCache();
           renderEngineer(); renderManager(); toast("تم اعتماد طلب الشراء " + id);
         };
@@ -1126,7 +1136,7 @@
       const cur = state.orders.find(x => x.id === id);
       if (!cur) return;
       if (firebaseReady) {
-        try { if (!auth.currentUser) await ensureServiceLogin("engineer"); await updateDoc(doc(db, "orders", id), patch); }
+        try { if (!auth.currentUser) await ensureServiceLogin(); await updateDoc(doc(db, "orders", id), patch); }
         catch (err) { toast(explainDbError(err)); return; }
       } else { Object.assign(cur, patch); saveCache(); renderAll(); }
     }
@@ -1308,5 +1318,19 @@ document.addEventListener('click',e=>{if(!e.target.closest('button'))return;cons
  setTimeout(()=>v.forEach(x=>{if(x&&x.offsetParent&&!x._on)x.classList.add('svp-enter');if(x){x._on=!!x.offsetParent;x.onanimationend=ev=>{if(ev.target===x)x.classList.remove('svp-enter')}}}),30)},true);
 apply()})();
 </script>
+<style id="sv-pro">
+#siva-maintenance-app :is(button,input,select,textarea):focus-visible{outline:3px solid #34d399;outline-offset:2px}
+#siva-maintenance-app :is(.siva-btn,.siva-tab){transition:transform .15s,filter .15s,box-shadow .25s}
+#siva-maintenance-app :is(.siva-btn,.siva-tab):hover{filter:brightness(1.08)}
+#siva-maintenance-app :is(.siva-btn,.siva-tab):active{transform:scale(.95)}
+#siva-maintenance-app .siva-panel.active{animation:svIn .35s cubic-bezier(.22,1,.36,1)}
+#siva-maintenance-app tbody tr:hover{background:#f0faf5}
+#siva-maintenance-app .sx-map .urg{position:relative;animation:svBeacon 1.4s ease-out infinite}
+.sv-modal{animation:svIn .3s cubic-bezier(.2,1.3,.4,1)}
+.sx-urg{animation:svBeacon 1s ease-out infinite}
+@keyframes svIn{from{opacity:0;translate:0 12px}}
+@keyframes svBeacon{0%{box-shadow:0 0 0 0 rgba(220,38,38,.75)}100%{box-shadow:0 0 0 16px rgba(220,38,38,0)}}
+@media (prefers-reduced-motion:reduce){#siva-maintenance-app *,.sx-urg,.sv-modal{animation:none!important;transition:none!important}}
+</style>
 </body>
 </html>
