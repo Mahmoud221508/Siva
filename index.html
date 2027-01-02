@@ -259,6 +259,8 @@
         <button type="button" class="siva-tab active" data-tab="requesters">1. مقدّمو الأوردرات</button>
         <button type="button" class="siva-tab" data-tab="engineer">2. مهندس الوردية 🔒</button>
         <button type="button" class="siva-tab" data-tab="manager">3. مدير الصيانة 🔒</button>
+<button type="button" class="siva-tab" data-tab="rooms">4. حالة الغرف</button>
+<button type="button" class="siva-tab" data-tab="handover">5. تسليم الوردية 🔒</button>
       </nav>
     </div>
 
@@ -374,7 +376,10 @@
     </section>
 
     <!-- 3. مدير الصيانة -->
-    <section id="manager" class="siva-panel">
+    <section id="rooms" class="siva-panel"><div class="siva-card"><div class="siva-card-head"><h2>حالة الغرف</h2><span class="siva-muted" id="roomsSum"></span></div><div id="roomsList"></div></div></section>
+<section id="handover" class="siva-panel"><div class="siva-card"><div class="siva-card-head"><h2>تسليم الوردية</h2></div><div id="hoLocked" class="siva-muted">افتح شاشة المهندس أو المدير بكلمة المرور أولًا.</div>
+<div id="hoBody" hidden><div id="hoSum"></div><div class="siva-field siva-mt"><label for="hoFrom">اسم المُسلِّم</label><input id="hoFrom"></div><div class="siva-field siva-mt"><label for="hoNotes">ملاحظات للوردية الجاية</label><textarea id="hoNotes"></textarea></div><button type="button" class="siva-btn siva-btn-ok siva-mt" id="hoSave">سلّم الوردية</button><div id="hoList" class="siva-mt"></div></div></div></section>
+<section id="manager" class="siva-panel">
       <form id="mgrLock" class="siva-lock">
         <h3>دخول مدير الصيانة</h3>
         <p class="siva-muted">أدخل كلمة المرور لفتح لوحة المدير</p>
@@ -1185,7 +1190,70 @@
         }
       });
     }, 3000);
-</script>
+
+    // ===== حالة الغرف وتسليم الوردية =====
+    let handovers = [], hoUnsub = null, hoUser = null, roomsSig = "", hoSig = "";
+    try { handovers = JSON.parse(localStorage.getItem("siva_handovers") || "[]"); } catch {}
+    const isStaff = () => unlocked.engineer || unlocked.manager;
+    const openOrders = () => state.orders.filter(o => o.status !== "تم الإنجاز");
+    const line = o => `<div class="siva-report"><b>${esc(o.location)}</b> — ${esc(o.trade)} <span class="siva-badge ${o.priority === "طارئ" ? "bg-urgent" : o.status === "متوقف" ? "bg-stop" : "bg-progress"}">${esc(o.priority === "طارئ" ? "طارئ" : o.status)}</span><div class="siva-muted">${esc(o.id)} · ${esc(o.description)}${o.stopReason ? " · سبب التوقف: " + esc(o.stopReason) : ""}</div></div>`;
+    function drawRooms() {
+      const today = new Date().toDateString();
+      const list = openOrders().sort((a, b) => (b.roomStatus === "مغلقة صيانة") - (a.roomStatus === "مغلقة صيانة"));
+      const back = state.orders.filter(o => o.roomStatus === "مغلقة صيانة" && o.status === "تم الإنجاز" && o.doneAt && new Date(o.doneAt).toDateString() === today);
+      const sig = JSON.stringify([list.map(o => [o.id, o.status, o.eta]), back.map(o => o.id), isStaff()]);
+      if (sig === roomsSig || document.activeElement?.dataset.eta) return;
+      roomsSig = sig;
+      $("#roomsSum").textContent = `مغلقة: ${list.filter(o => o.roomStatus === "مغلقة صيانة").length} · أوردرات مفتوحة: ${list.length}`;
+      $("#roomsList").innerHTML = (list.map(o => `<div class="siva-report"><div class="siva-report-head"><b>${esc(o.location)}</b><span class="siva-badge ${o.roomStatus === "مغلقة صيانة" ? "bg-ooo" : "bg-progress"}">${o.roomStatus === "مغلقة صيانة" ? "مغلقة صيانة" : "تحت الصيانة"}</span></div><div class="siva-muted">${esc(o.trade)} · ${esc(o.status)} · الرجوع المتوقع: ${o.eta ? new Date(o.eta).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" }) : "لم يحدد"}</div>${isStaff() ? `<div class="siva-field"><input type="datetime-local" data-eta="${esc(o.id)}" aria-label="ميعاد الرجوع المتوقع"></div>` : ""}</div>`).join("") || `<p class="siva-muted">لا توجد أوردرات مفتوحة.</p>`)
+        + back.map(o => `<div class="siva-report">✅ <b>${esc(o.location)}</b> رجعت للخدمة النهارده</div>`).join("");
+    }
+    $("#roomsList").onchange = e => {
+      const id = e.target.dataset.eta;
+      if (!id || !e.target.value) return;
+      const eta = new Date(e.target.value).getTime();
+      e.target.blur();
+      if (firebaseReady) updateDoc(doc(db, "orders", id), { eta }).catch(err => toast(explainDbError(err)));
+      else { const o = state.orders.find(x => x.id === id); if (o) { o.eta = eta; saveCache(); } }
+    };
+    function drawHandover() {
+      $("#hoLocked").hidden = isStaff(); $("#hoBody").hidden = !isStaff();
+      if (!isStaff()) { hoSig = ""; return; }
+      const list = openOrders();
+      const sig = JSON.stringify([list.map(o => [o.id, o.status]), handovers.slice(0, 5)]);
+      if (sig === hoSig) return;
+      hoSig = sig;
+      $("#hoSum").innerHTML = `<p><b>مفتوح: ${list.length} · طارئ: ${list.filter(o => o.priority === "طارئ").length} · متوقف: ${list.filter(o => o.status === "متوقف").length}</b></p>` + list.map(line).join("");
+      $("#hoList").innerHTML = handovers.slice(0, 5).map(h => `<div class="siva-report"><b>${esc(h.from)}</b> · ${new Date(h.createdAt).toLocaleString("ar-EG")}<div>${esc(h.notes)}</div><div class="siva-muted">أوردرات مفتوحة وقت التسليم: ${esc(h.open.join("، ") || "لا يوجد")}</div>${h.receivedBy ? `<div>✔ استلمها ${esc(h.receivedBy)}</div>` : `<button type="button" class="siva-btn siva-btn-navy siva-btn-sm" data-recv="${esc(h.id)}">استلمت الوردية</button>`}</div>`).join("");
+    }
+    async function putHandover(h) {
+      if (firebaseReady) await setDoc(doc(db, "handovers", h.id), h);
+      else { handovers = [h, ...handovers.filter(x => x.id !== h.id)]; try { localStorage.setItem("siva_handovers", JSON.stringify(handovers)); } catch {} }
+    }
+    $("#hoSave").onclick = async () => {
+      const from = $("#hoFrom").value.trim();
+      if (!from) return toast("اكتب اسم المُسلِّم");
+      try {
+        await putHandover({ id: "HO-" + Date.now(), createdAt: Date.now(), from, notes: $("#hoNotes").value.trim(), open: openOrders().map(o => o.id), receivedBy: "", receivedAt: null });
+        $("#hoNotes").value = ""; toast("تم تسليم الوردية");
+      } catch (err) { toast(explainDbError(err)); }
+    };
+    $("#hoList").onclick = async e => {
+      const h = handovers.find(x => x.id === e.target.dataset.recv);
+      if (!h) return;
+      const name = $("#hoFrom").value.trim();
+      if (!name) return toast("اكتب اسمك في خانة المُسلِّم الأول");
+      try { await putHandover({ ...h, receivedBy: name, receivedAt: Date.now() }); } catch (err) { toast(explainDbError(err)); }
+    };
+    setInterval(() => {
+      const uid = firebaseReady && !isGuest() && isStaff() ? auth.currentUser.uid : null;
+      if (uid !== hoUser) {
+        hoUnsub?.(); hoUnsub = null; hoUser = uid;
+        if (uid) hoUnsub = onSnapshot(query(collection(db, "handovers"), orderBy("createdAt", "desc")), s => { handovers = s.docs.map(d => d.data()); }, err => toast(explainDbError(err)));
+      }
+      drawRooms(); drawHandover();
+    }, 1000);
+  </script>
 
   <script>
     (() => {
@@ -1290,7 +1358,16 @@ tr.svf-late td{background:#dc262633!important}
 .svf-view{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#000d}.svf-view img{max-width:94vw;max-height:90vh}
 </style>
 <script id="sv-plus-js">
-(()=>{const D={"📷 صورة العطل (اختياري)":"📷 Fault photo (optional)","صورة العطل (اختياري)":"Fault photo (optional)","استلمت":"Received","تم الاستلام":"Received","الصورة":"Photo","أكّد القسم الإنجاز":"Confirmed by department","العطل مستمر":"Still faulty","تم التأكد":"Confirm fixed","دخول نظام سيفا جراند بيتش": "Siva Grand Beach sign in", "أدخل كلمة مرور الصفحة للمتابعة": "Enter the page password to continue", "دخول للنظام": "Sign in", "سيفا جراند بيتش — نظام الصيانة المتكامل": "Siva Grand Beach — Maintenance System", "Firebase Firestore • مقدّمو الأوردرات • مهندس الوردية • مدير الصيانة": "Firebase Firestore • Requesters • Shift engineer • Maintenance manager", "1. مقدّمو الأوردرات": "1. Requesters", "2. مهندس الوردية 🔒": "2. Shift engineer 🔒", "3. مدير الصيانة 🔒": "3. Maintenance manager 🔒", "جاري الاتصال...": "Connecting...", "وضع الوردية": "Shift mode", "سماح دائم بالإشعارات": "Allow notifications", "سماح دائم مفعّل": "Notifications allowed", "محظور من المتصفح": "Blocked by browser", "غير مدعوم": "Not supported", "شاشة العرض": "Wall display", "طارئ": "Urgent", "مغلقة صيانة (OOO)": "Out of order (OOO)", "متوقف": "On hold", "مفتوح": "Open", "منجز": "Done", "فتح أوردر صيانة جديد": "New maintenance order", "هاوس كيبنج • ريسبشن • أوردر تيكر • ديوتي": "Housekeeping • Reception • Order taker • Duty", "مصدر الطلب": "Request source", "المصدر": "Source", "هاوس كيبنج": "Housekeeping", "ريسبشن": "Reception", "أوردر تيكر": "Order taker", "ديوتي": "Duty", "الوردية": "Shift", "صباحي": "Morning", "مسائي": "Evening", "ليلي": "Night", "رقم الغرفة / المكان": "Room / location", "حالة الغرفة": "Room status", "شاغرة (Vacant)": "Vacant", "مشغولة (Occupied)": "Occupied", "التخصص الرئيسي": "Main trade", "التخصص": "Trade", "كهرباء": "Electrical", "تبريد وتكييف": "HVAC & refrigeration", "نجارة": "Carpentry", "نقاشة": "Painting", "لحام": "Welding", "عمالة": "Labour", "نوع المعدة / الأصل (اختياري)": "Equipment / asset (optional)", "الأولوية": "Priority", "عادي": "Normal", "مجدول": "Scheduled", "وصف العطل / المطلوب": "Fault description", "إرسال الأوردر الآن": "Send order", "تفريغ": "Clear", "متابعة الأوردرات المرسلة": "Sent orders", "كل المصادر": "All sources", "رقم الأوردر": "Order no.", "الموقع / حالة الغرفة": "Location / room status", "التخصص / المعدة": "Trade / equipment", "الحالة": "Status", "الفني": "Technician", "دخول مهندس الوردية": "Shift engineer sign in", "أدخل كلمة المرور لفتح لوحة التشغيل": "Enter password to open operations", "فتح الإدارة": "Open", "تشغيل وتوجيه الأوردرات": "Dispatch orders", "اختبار رنة": "Test ring", "الصوت شغال": "Sound on", "إدارة الفنيين": "Technicians", "قفل الإدارة": "Lock", "كل الورديات": "All shifts", "كل التخصصات": "All trades", "كل الحالات": "All statuses", "جديد": "New", "جاري العمل": "In progress", "تم الإنجاز": "Completed", "الأوردر": "Order", "الوردية / المصدر": "Shift / source", "الموقع": "Location", "توجيه لفني / عامل": "Assign to", "الحالة وسبب الإيقاف": "Status and hold reason", "إجراء": "Action", "طلبات شراء قطع الغيار — مهندس الوردية": "Spare part requests — shift engineer", "طلبات شراء قطع الغيار": "Spare part requests", "إضافة طلب مباشر مع ملاحظات واعتماد": "Add a request with notes and approval", "رقم الأوردر المرتبط (اختياري)": "Linked order (optional)", "اسم / رقم قطعة الغيار": "Part name / number", "الكمية": "Quantity", "ملاحظات الشراء": "Purchase notes", "إضافة طلب شراء": "Add request", "رقم الطلب": "Request no.", "القطعة": "Part", "الملاحظات": "Notes", "تقفيل الوردية وإرسال التقرير": "Close shift and send report", "اسم المهندس": "Engineer name", "ملاحظات التسليم": "Handover notes", "اعتماد وتقفيل الوردية": "Approve and close shift", "دخول مدير الصيانة": "Manager sign in", "أدخل كلمة المرور لفتح لوحة المدير": "Enter password to open the manager panel", "مؤشرات الأداء": "Performance", "تصدير Excel (شامل قطع الغيار)": "Export Excel (with spare parts)", "إرسال الكل واتساب": "Send all on WhatsApp", "رؤية شاملة لكل الطلبات": "All orders", "طباعة / PDF": "Print / PDF", "التاريخ / الوردية": "Date / shift", "سبب الإيقاف": "Hold reason", "حذف": "Delete", "سجل الغرف والأعطال المتكررة": "Room history and recurring faults", "المتكرر: 3 أعطال أو أكثر من نفس التخصص في آخر 30 يوم": "Recurring: 3+ faults of one trade in 30 days", "تقارير كل شفت (Shift Reports)": "Shift reports", "كلمة مرور المهندس": "Engineer password", "كلمة مرور المدير": "Manager password", "بحث برقم الأوردر أو الغرفة أو المعدة...": "Search order, room or equipment...", "إلغاء": "Cancel", "تأكيد الحذف": "Confirm delete", "حفظ": "Save", "تشغيل": "Start", "إنجاز": "Done", "إيقاف": "Hold", "اعتماد": "Approve", "لا توجد أعطال متكررة": "No recurring faults", "إرسال واتساب + CSV": "Send WhatsApp + CSV"},H=document.documentElement,L=localStorage,get=k=>{try{return L.getItem(k)}catch{return null}},set=(k,v)=>{try{L.setItem(k,v)}catch{}};
+(()=>{const D={"📷 صورة العطل (اختياري)":"📷 Fault photo (optional)","صورة العطل (اختياري)":"Fault photo (optional)","استلمت":"Received","تم الاستلام":"Received","الصورة":"Photo","أكّد القسم الإنجاز":"Confirmed by department","العطل مستمر":"Still faulty","تم التأكد":"Confirm fixed","دخول نظام سيفا جراند بيتش": "Siva Grand Beach sign in", "أدخل كلمة مرور الصفحة للمتابعة": "Enter the page password to continue", "دخول للنظام": "Sign in", "سيفا جراند بيتش — نظام الصيانة المتكامل": "Siva Grand Beach — Maintenance System", "Firebase Firestore • مقدّمو الأوردرات • مهندس الوردية • مدير الصيانة": "Firebase Firestore • Requesters • Shift engineer • Maintenance manager", "1. مقدّمو الأوردرات": "1. Requesters", "2. مهندس الوردية 🔒": "2. Shift engineer 🔒", "3. مدير الصيانة 🔒": "3. Maintenance manager 🔒", "جاري الاتصال...": "Connecting...", "وضع الوردية": "Shift mode", "سماح دائم بالإشعارات": "Allow notifications", "سماح دائم مفعّل": "Notifications allowed", "محظور من المتصفح": "Blocked by browser", "غير مدعوم": "Not supported", "شاشة العرض": "Wall display", "طارئ": "Urgent", "مغلقة صيانة (OOO)": "Out of order (OOO)", "متوقف": "On hold", "مفتوح": "Open", "منجز": "Done", "فتح أوردر صيانة جديد": "New maintenance order", "هاوس كيبنج • ريسبشن • أوردر تيكر • ديوتي": "Housekeeping • Reception • Order taker • Duty", "مصدر الطلب": "Request source", "المصدر": "Source", "هاوس كيبنج": "Housekeeping", "ريسبشن": "Reception", "أوردر تيكر": "Order taker", "ديوتي": "Duty", "الوردية": "Shift", "صباحي": "Morning", "مسائي": "Evening", "ليلي": "Night", "رقم الغرفة / المكان": "Room / location", "حالة الغرفة": "Room status", "شاغرة (Vacant)": "Vacant", "مشغولة (Occupied)": "Occupied", "التخصص الرئيسي": "Main trade", "التخصص": "Trade", "كهرباء": "Electrical", "تبريد وتكييف": "HVAC & refrigeration", "نجارة": "Carpentry", "نقاشة": "Painting", "لحام": "Welding", "عمالة": "Labour", "نوع المعدة / الأصل (اختياري)": "Equipment / asset (optional)", "الأولوية": "Priority", "عادي": "Normal", "مجدول": "Scheduled", "وصف العطل / المطلوب": "Fault description", "إرسال الأوردر الآن": "Send order", "تفريغ": "Clear", "متابعة الأوردرات المرسلة": "Sent orders", "كل المصادر": "All sources", "رقم الأوردر": "Order no.", "الموقع / حالة الغرفة": "Location / room status", "التخصص / المعدة": "Trade / equipment", "الحالة": "Status", "الفني": "Technician", "دخول مهندس الوردية": "Shift engineer sign in", "أدخل كلمة المرور لفتح لوحة التشغيل": "Enter password to open operations", "فتح الإدارة": "Open", "تشغيل وتوجيه الأوردرات": "Dispatch orders", "اختبار رنة": "Test ring", "الصوت شغال": "Sound on", "إدارة الفنيين": "Technicians", "قفل الإدارة": "Lock", "كل الوردي
+  — Maintenance System", "Firebase Firestore • مقدّمو الأوردرات • مهندس الوردية • مدير الصيانة": "Firebase Firestore • Requesters • Shift engineer • Maintenance manager", "1. مقدّمو الأوردرات": "1. Requesters", "2. مهندس الوردية 🔒": "2. Shift engineer 🔒", "3. مدير الصيانة 🔒": "3. Maintenance manager 🔒", "جاري الاتصال...": "Connecting...", "وضع الوردية": "Shift mode", "سماح دائم بالإشعارات": "Allow notifications", "سماح دائم مفعّل": "Notifications allowed", "محظور من المتصفح": "Blocked by 
+browser", "غير مدعوم": "Not supported", "شاشة العرض": "Wall display", "طارئ": "Urgent", "مغلقة صيانة (OOO)": "Out of order (OOO)", "متوقف": "On hold", "مفتوح": "Open", "منجز": "Done", "فتح أوردر صيانة جديد": "New maintenance order", "هاوس كيبنج • ريسبشن • أوردر تيكر • ديوتي": "Housekeeping • Reception • Order taker • Duty", "مصدر الطلب": "Request source", "المصدر": "Source", "هاوس كيبنج": "Housekeeping", "ريسبشن": "Reception", "أوردر تيكر": "Order taker", "ديوتي": "Duty", "الوردية": "Shift", 
+"صباحي": "Morning", "مسائي": "Evening", "ليلي": "Night", "رقم الغرفة / المكان": "Room / location", "حالة الغرفة": "Room status", "شاغرة (Vacant)": "Vacant", "مشغولة (Occupied)": "Occupied", "التخصص الرئيسي": "Main trade", "التخصص": "Trade", "كهرباء": "Electrical", "تبريد وتكييف": "HVAC & refrigeration", "نجارة": "Carpentry", "نقاشة": "Painting", "لحام": "Welding", "عمالة": "Labour", "نوع المعدة / الأصل (اختياري)": "Equipment / asset (optional)", "الأولوية": "Priority", "عادي": "Normal", 
+"مجدول": "Scheduled", "وصف العطل / المطلوب": "Fault description", "إرسال الأوردر الآن": "Send order", "تفريغ": "Clear", "متابعة الأوردرات المرسلة": "Sent orders", "كل المصادر": "All sources", "رقم الأوردر": "Order no.", "الموقع / حالة الغرفة": "Location / room status", "التخصص / المعدة": "Trade / equipment", "الحالة": "Status", "الفني": "Technician", "دخول مهندس الوردية": "Shift engineer sign in", "أدخل كلمة المرور لفتح لوحة التشغيل": "Enter password to open operations", "فتح الإدارة": "Open", 
+"تشغيل وتوجيه الأوردرات": "Dispatch orders", "اختبار رنة": "Test ring", "الصوت شغال": "Sound on", "إدارة الفنيين": "Technicians", "قفل الإدارة": "Lock", "كل الورديات": "All shifts", "كل التخصصات": "All trades", "كل الحالات": "All statuses", "جديد": "New", "جاري العمل": "In progress", "تم الإنجاز": "Completed", "الأوردر": "Order", "الوردية / المصدر": "Shift / source", "الموقع": "Location", "توجيه لفني / عامل": "Assign to", "الحالة وسبب الإيقاف": "Status and hold reason", "إجراء": "Action", 
+"طلبات شراء قطع الغيار — مهندس الوردية": "Spare part requests — shift engineer", "طلبات شراء قطع الغيار": "Spare part requests", "إضافة طلب مباشر مع ملاحظات واعتماد": "Add a request with notes and approval", "رقم الأوردر المرتبط (اختياري)": "Linked order (optional)", "اسم / رقم قطعة الغيار": "Part name / number", "الكمية": "Quantity", "ملاحظات الشراء": "Purchase notes", "إضافة طلب شراء": "Add request", "رقم الطلب": "Request no.", "القطعة": "Part", "الملاحظات": "Notes", "تقفيل الوردية وإرسال 
+التقرير": "Close shift and send report", "اسم المهندس": "Engineer name", "ملاحظات التسليم": "Handover notes", "اعتماد وتقفيل الوردية": "Approve and close shift", "دخول مدير الصيانة": "Manager sign in", "أدخل كلمة المرور لفتح لوحة المدير": "Enter password to open the manager panel", "مؤشرات الأداء": "Performance", "تصدير Excel (شامل قطع الغيار)": "Export Excel (with spare parts)", "إرسال الكل واتساب": "Send all on WhatsApp", "رؤية شاملة لكل الطلبات": "All orders", "طباعة / PDF": "Print / PDF", 
+"التاريخ / الوردية": "Date / shift", "سبب الإيقاف": "Hold reason", "حذف": "Delete", "سجل الغرف والأعطال المتكررة": "Room history and recurring faults", "المتكرر: 3 أعطال أو أكثر من نفس التخصص في آخر 30 يوم": "Recurring: 3+ faults of one trade in 30 days", "تقارير كل شفت (Shift Reports)": "Shift reports", "كلمة مرور المهندس": "Engineer password", "كلمة مرور المدير": "Manager password", "بحث برقم الأوردر أو الغرفة أو المعدة...": "Search order, room or equipment...", "إلغاء": "Cancel", "تأكيد 
+الحذف": "Confirm delete", "حفظ": "Save", "تشغيل": "Start", "إنجاز": "Done", "إيقاف": "Hold", "اعتماد": "Approve", "لا توجد أعطال متكررة": "No recurring faults", "إرسال واتساب + CSV": "Send WhatsApp + CSV"},H=document.documentElement,L=localStorage,get=k=>{try{return L.getItem(k)}catch{return null}},set=(k,v)=>{try{L.setItem(k,v)}catch{}};
 let lang=get('svLang')||'ar',theme=get('svTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),unread=0,seen=null;
 const bar=document.createElement('div');bar.className='svp-bar';bar.innerHTML='<button data-a="bell">🔔<span class="svp-n"></span></button><button data-a="theme"></button><button data-a="lang"></button>';
 const pan=document.createElement('div');pan.className='svp-panel';pan.hidden=true;pan.innerHTML='<b></b><div></div>';document.body.append(bar,pan);
